@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+{% block title %}{{s.nama}} | Wira Custom{% endblock %}
+{% block content %}
+<section class="service-detail-hero">
+  <div class="container">
+    <a class="detail-back" href="{{url_for('services')}}">← Kembali ke katalog</a>
+    <div class="service-detail-hero-grid">
+      <div>
+        <span class="detail-category">{{s.kategori}}</span>
+        <h1>{{s.nama}}</h1>
+        <p>{{s.deskripsi}}</p>
+      </div>
+      <div class="detail-service-number"><span>Layanan</span><strong>{{'%02d'|format(s.id)}}</strong></div>
+    </div>
+  </div>
+</section>
+
+<section class="service-detail-content">
+  <div class="container">
+    <div class="service-detail-grid">
+      <div class="service-detail-main">
+        <div class="detail-service-photo">
+          <img src="{{service_img(s)}}" alt="{{s.nama}}">
+        </div>
+        <div class="detail-section-heading"><span>01</span><div><small>INFORMASI LAYANAN</small><h2>Detail pekerjaan</h2></div></div>
+        <div class="detail-spec-grid">
+          <article><span>Spesifikasi</span><p>{{s.spesifikasi}}</p></article>
+          <article><span>Estimasi pengerjaan</span><strong>{{s.durasi or 'Dikonfirmasi saat konsultasi'}}</strong></article>
+          <article><span>Garansi</span><strong>{{s.garansi or 'Konfirmasi saat konsultasi'}}</strong></article>
+          <article>
+            <span>Kendaraan kompatibel</span>
+            {% if compat_vehicles %}
+            <p>{% for v in compat_vehicles %}{{v.merek}} {{v.model}}{{', ' if not loop.last}}{% endfor %}</p>
+            {% else %}
+            <p>Konfirmasi tipe kendaraan saat konsultasi</p>
+            {% endif %}
+          </article>
+        </div>
+      </div>
+
+      <aside class="service-price-card">
+        <span class="price-label">KISARAN HARGA</span>
+        <strong class="price-main">Rp{{"{:,.0f}".format(s.harga_min).replace(",",".")}}</strong>
+        <small>sampai Rp{{"{:,.0f}".format(s.harga_max).replace(",",".")}}</small>
+        <p>Harga dapat berubah sesuai jenis kendaraan, komponen, dan kondisi unit. Pastikan spesifikasi dengan tim Wira Custom.</p>
+        {% if me and me.role=='user' %}
+        <a class="detail-book-button" href="{{url_for('booking',sid=s.id)}}">Pesan sekarang <span>↗</span></a>
+        {% else %}
+        <a class="detail-book-button" href="{{url_for('login')}}">Masuk untuk booking <span>↗</span></a>
+        {% endif %}
+        <form method="post" action="{{url_for('favorite_toggle',sid=s.id)}}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% if me and me.role=='user' %}<button class="detail-favorite-button {{'is-fav' if is_fav}}" type="submit">{{'♥ Tersimpan di favorit · hapus' if is_fav else '♡ Simpan ke favorit'}}</button>{% endif %}</form>
+        <a class="detail-question-link" href="{{url_for('contact')}}">Tanya sebelum booking ↗</a>
+      </aside>
+    </div>
+
+    <section class="detail-reviews">
+      <div class="detail-section-heading"><span>02</span><div><small>PENGALAMAN PELANGGAN</small><h2>Ulasan layanan</h2></div></div>
+      <div class="row g-4">
+        {% for r in reviews %}
+        <div class="col-md-4"><article class="detail-review-card"><div class="stars">{{'★' * r.rating}}</div><blockquote>{{r.komentar}}</blockquote><strong>{{r.nama}}</strong></article></div>
+        {% else %}
+        <div class="col-12"><div class="detail-review-empty">Belum ada ulasan yang ditampilkan untuk layanan ini.</div></div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</section>
+{% endblock %}

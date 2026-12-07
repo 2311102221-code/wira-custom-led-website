@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% block title %}Foto Cepat Produk | Wira Custom{% endblock %}
+{% macro row(it, jenis, info) %}
+<div class="pq-row" data-url="{{url_for('photo_quick_save', jenis=jenis, item_id=it.id)}}" data-kode="{{it.kode|upper}}">
+  <div class="pq-thumb" title="Seret gambar ke sini"><img src="{{produk_img(it, jenis=='paket')}}" alt=""></div>
+  <div class="pq-name">
+    <strong>{{it.nama}}</strong>
+    <small>{{it.kode}} · {{info}}</small>
+    <a class="pq-search" target="_blank" rel="noopener" href="https://www.google.com/search?udm=2&q={{(it.nama ~ ' ' ~ (it.spesifikasi if jenis=='produk' else 'paket lampu skotlet'))|urlencode}}">Cari gambar ↗</a>
+  </div>
+  <div class="pq-input">
+    <input class="form-control form-control-sm pq-paste" placeholder="Klik di sini lalu Ctrl+V (gambar atau link gambar)">
+    <div class="pq-actions">
+      <label class="btn btn-outline-dark btn-sm mb-0">Pilih file<input type="file" accept="image/*" hidden class="pq-file"></label>
+      <button type="button" class="btn btn-outline-danger btn-sm pq-del" {{'hidden' if not it.photo}}>Hapus foto</button>
+      <span class="pq-status {{'ok' if it.photo}}">{{'✓ sudah ada foto asli' if it.photo else 'masih ilustrasi'}}</span>
+    </div>
+  </div>
+</div>
+{% endmacro %}
+{% block content %}
+<section class="service-admin-page">
+  <div class="container">
+    {% include 'admin_breadcrumb.html' %}
+    <header class="service-admin-heading">
+      <span class="dashboard-kicker">PANEL OPERASIONAL</span>
+      <h1>Foto cepat produk</h1>
+      <p>Tanpa download, tanpa ganti nama file. Setiap foto langsung tersimpan dan tampil di website.</p>
+    </header>
+
+    <div class="pq-guide">
+      <ol>
+        <li>Klik <b>Cari gambar ↗</b> pada produk (tab baru terbuka).</li>
+        <li>Klik kanan gambar yang cocok, lalu pilih <b>Salin gambar</b> (<i>Copy image</i>).</li>
+        <li>Kembali ke sini, klik kotak produk itu, lalu tekan <b>Ctrl+V</b>. Selesai, foto otomatis tersimpan.</li>
+      </ol>
+      <p>Cara lain: <b>seret</b> gambar ke kotak foto kiri, atau tempel <b>link gambar</b> (<i>Salin alamat gambar</i>).
+      Punya banyak foto di laptop? Beri nama file sesuai kode produk lalu pilih semuanya sekaligus:</p>
+      <label class="btn btn-primary btn-sm mb-0">Unggah banyak file (nama = kode)<input type="file" accept="image/*" multiple hidden id="pq-bulk"></label>
+      <span id="pq-bulk-status"></span>
+      <p class="pq-note">Utamakan foto sendiri atau foto dari supplier/distributor. Jangan memakai foto toko lain yang diberi watermark.</p>
+    </div>
+
+    <div class="pq-toolbar">
+      <strong><span id="pq-sisa">{{sisa}}</span> dari {{total}} produk & paket belum punya foto</strong>
+      <div>
+        <a class="btn btn-sm {{'btn-primary' if tampil!='semua' else 'btn-outline-dark'}}" href="{{url_for('photo_quick')}}">Belum ada foto</a>
+        <a class="btn btn-sm {{'btn-primary' if tampil=='semua' else 'btn-outline-dark'}}" href="{{url_for('photo_quick', tampil='semua')}}">Semua</a>
+      </div>
+    </div>
+
+    <section class="service-admin-panel">
+      <div class="service-admin-panel-heading"><div><small>PRODUK SATUAN</small><h2>{{products|length}} produk</h2></div></div>
+      {% for p in products %}{{ row(p, 'produk', p.kategori) }}{% else %}<p class="pq-empty">Semua produk sudah punya foto. 🎉</p>{% endfor %}
+    </section>
+    <section class="service-admin-panel">
+      <div class="service-admin-panel-heading"><div><small>PAKET TERIMA BERES</small><h2>{{packages|length}} paket</h2></div></div>
+      {% for k in packages %}{{ row(k, 'paket', 'Paket ' ~ k.lini) }}{% else %}<p class="pq-empty">Semua paket sudah punya foto. 🎉</p>{% endfor %}
+    </section>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  const csrf=document.querySelector('meta[name="csrf-token"]').content;
+  const sisaEl=document.getElementById('pq-sisa');
+  function setStatus(row,text,cls){const s=row.querySelector('.pq-status');s.textContent=text;s.className='pq-status '+(cls||'');}
+  async function send(row,payload){
+    const hadPhoto=row.classList.contains('has-photo')||row.querySelector('.pq-status').classList.contains('ok');
+    const fd=new FormData();fd.append('csrf_token',csrf);
+    for(const [k,v] of Object.entries(payload))fd.append(k,v);
+    setStatus(row,'⏳ menyimpan…','busy');row.classList.add('is-busy');
+    try{
+      const r=await fetch(row.dataset.url,{method:'POST',body:fd,headers:{'X-CSRF-Token':csrf}});
+      const j=await r.json().catch(()=>({error:'Gagal menyimpan (ukuran maks 5 MB).'}));
+      if(!r.ok||!j.ok)throw new Error(j.error||'Gagal menyimpan.');
+      row.querySelector('.pq-thumb img').src=j.src;
+      row.querySelector('.pq-paste').value='';
+      row.querySelector('.pq-del').hidden=!!j.hapus;
+      if(j.hapus){setStatus(row,'foto dihapus','');row.classList.remove('has-photo');if(hadPhoto)sisaEl.textContent=+sisaEl.textContent+1;}
+      else{setStatus(row,'✓ tersimpan','ok');row.classList.add('has-photo');if(!hadPhoto)sisaEl.textContent=Math.max(0,+sisaEl.textContent-1);}
+      return true;
+    }catch(e){setStatus(row,'✗ '+e.message,'err');return false;}
+    finally{row.classList.remove('is-busy');}
+  }
+  function urlFrom(dt){
+    const uri=(dt.getData('text/uri-list')||'').split('\n').find(l=>l&&!l.startsWith('#'));
+    const html=dt.getData('text/html');
+    const m=html&&html.match(/<img[^>]+src="([^"]+)"/i);
+    const src=m?m[1].replace(/&amp;/g,'&'):'';
+    return src||uri||(dt.getData('text/plain')||'').trim();
+  }
+  document.querySelectorAll('.pq-row').forEach(row=>{
+    const box=row.querySelector('.pq-paste');
+    box.addEventListener('paste',e=>{
+      const file=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));
+      if(file){e.preventDefault();send(row,{photo:file});return;}
+      const text=(e.clipboardData.getData('text')||'').trim();
+      if(/^(https?:|data:image\/)/i.test(text)){e.preventDefault();send(row,{url:text});}
+    });
+    box.addEventListener('keydown',e=>{if(e.key==='Enter'&&box.value.trim()){e.preventDefault();send(row,{url:box.value.trim()});}});
+    row.querySelector('.pq-file').addEventListener('change',e=>{if(e.target.files[0])send(row,{photo:e.target.files[0]});e.target.value='';});
+    row.querySelector('.pq-del').addEventListener('click',()=>{if(confirm('Hapus foto produk ini?'))send(row,{hapus:'1'});});
+    row.addEventListener('dragover',e=>{e.preventDefault();row.classList.add('is-drop');});
+    row.addEventListener('dragleave',()=>row.classList.remove('is-drop'));
+    row.addEventListener('drop',e=>{
+      e.preventDefault();row.classList.remove('is-drop');
+      const file=[...e.dataTransfer.files].find(f=>f.type.startsWith('image/'));
+      if(file)return send(row,{photo:file});
+      const url=urlFrom(e.dataTransfer);
+      if(url)send(row,{url});
+    });
+  });
+  const bulk=document.getElementById('pq-bulk'),bulkStatus=document.getElementById('pq-bulk-status');
+  const rows={};document.querySelectorAll('.pq-row').forEach(r=>rows[r.dataset.kode]=r);
+  bulk.addEventListener('change',async()=>{
+    const files=[...bulk.files];let ok=0,unknown=[];
+    for(const [i,f] of files.entries()){
+      bulkStatus.textContent=` ⏳ ${i+1}/${files.length}…`;
+      const kode=f.name.replace(/\.[^.]+$/,'').trim().toUpperCase();
+      const row=rows[kode];
+      if(!row){unknown.push(f.name);continue;}
+      if(await send(row,{photo:f}))ok++;
+    }
+    bulkStatus.textContent=` ✓ ${ok} foto tersimpan`+(unknown.length?` · ${unknown.length} nama file tidak cocok dengan kode: ${unknown.slice(0,5).join(', ')}${unknown.length>5?'…':''}`:'');
+    bulk.value='';
+  });
+})();
+</script>
+{% endblock %}

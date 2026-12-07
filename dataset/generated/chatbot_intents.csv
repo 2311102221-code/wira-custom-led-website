@@ -1,0 +1,841 @@
+text,intent,template_id
+mau tanya bayarnya pakai apa gan,pembayaran,pembayaran-1
+"halo kak, bisa ganti ban motor matic min",di_luar_layanan,di_luar_layanan-12
+"permisi, pagi min dong",salam,salam-10
+ada stok bohlam led untuk mobil,stok,stok-6
+min baik kak trims banyak,terima_kasih,terima_kasih-12
+"motor bebek saya pengen tampilan keren, solusinya apa ya",rekomendasi,rekomendasi-2
+"permisi, garansinya pemasangan atau barang bang",garansi,garansi-11
+maaf mau tanya ada google maps nya??,lokasi,lokasi-7
+gan booking skotlet carbon untuk ertiga gimana caranya,booking,booking-14
+min jaminan kalau mika berembun,garansi,garansi-7
+gan cara pesan jasa pasang?,booking,booking-10
+budget 250rb dpat apa utk motor matic?,rekomendasi,rekomendasi-4
+min saran lampu buat ertiga budget 250rb??,rekomendasi,rekomendasi-3
+min makasih kak?,terima_kasih,terima_kasih-1
+PAKET TOURING ADA GAK KAK,paket_promo,paket_promo-8
+biaya ganti luxioms berapa gan,harga,harga-18
+"halo kak, halo admin",salam,salam-13
+min lampu sein avanza kena berapa min,harga,harga-15
+"min sip, makasih ya kak",terima_kasih,terima_kasih-8
+estimasi waktu pasang skotlet chrome bang,durasi,durasi-5
+promo pasang projektor biled,paket_promo,paket_promo-9
+lampu tembak d2 jazz kena berapa,harga,harga-15
+"halo kak, budget buat skotlet lembayung kira kira berapa gan",harga,harga-17
+maaf mau tanya biaya ganti skotlet bunglon brp ya,harga,harga-18
+"permisi, skotlet saya ngelupas kak",keluhan,keluhan-3
+min malam gak keliatan gimana solusinya,rekomendasi,rekomendasi-7
+"permisi, biaya pasang retrofit brp dong",harga,harga-3
+"halo kak, skotlet yang bagus untuk scoopy apa?",rekomendasi,rekomendasi-10
+MAAF MAU TANYA PASANG FOGLAMP DI BRIO HABIS BERAPA,harga,harga-6
+skotlet yang bagus untuk beat apa min,rekomendasi,rekomendasi-10
+"permisi, gnti busi bisa kak",di_luar_layanan,di_luar_layanan-18
+mau tanya makasih kak??,terima_kasih,terima_kasih-1
+MIN MINI PROJIE H4 WARNA LAIN ADA KAK,stok,stok-10
+makasih infonya,terima_kasih,terima_kasih-2
+mau tanya ppf anti gores bergaransi gak?,garansi,garansi-3
+retrofit buth waktu berapa hari,durasi,durasi-11
+alamatnya dimana gan,lokasi,lokasi-1
+kak vixion enaknya dipasang apa biar terang min,rekomendasi,rekomendasi-16
+"halo kak, mau touring, enaknya pasang apa",rekomendasi,rekomendasi-1
+kak mau booking pasang lampu stop?,booking,booking-1
+paket terima beres ada bang,paket_promo,paket_promo-5
+MAU TANYA ADA DSIKON BANG,paket_promo,paket_promo-4
+"permisi, makasih infonya",terima_kasih,terima_kasih-2
+maaf mau tanya jam kerja bengkel,jam_buka,jam_buka-11
+min ada jual mini projie h4 saja tanpa pasang ya,stok,stok-12
+maaf mau tanya lama pengerjaan projie,durasi,durasi-1
+gan selamat sore,salam,salam-7
+maaf mau tanya lebih bagus retrofit atau bilde bang,rekomendasi,rekomendasi-13
+mau tanya skotlet smoke warna lain ada gan,stok,stok-10
+jaminan kalau mika berembun?,garansi,garansi-7
+yang paling terang buat jazz apa bang,rekomendasi,rekomendasi-9
+"permisi, metdoe pembayaran apa saja?",pembayaran,pembayaran-10
+maaf mau tanya bisa qris bang,pembayaran,pembayaran-2
+klaim garansi gimana carnaya,garansi,garansi-10
+maaf mau tanya proses pasang mini projie h4 lama ga??,durasi,durasi-9
+paket lampu led h6 ada?,paket_promo,paket_promo-6
+kak mau pesan jadwal pasang??,booking,booking-4
+biaya gnti foglamp berapa kak,harga,harga-18
+kak di sokaraja sebelah mana min,lokasi,lokasi-10
+duomotor d2 ada garansi resmi,garansi,garansi-8
+min oke kak nanit saya kabari bang,terima_kasih,terima_kasih-6
+gan bisa spooring balancing min,di_luar_layanan,di_luar_layanan-15
+mau tanya bisa perbaiki ac mobil dong,di_luar_layanan,di_luar_layanan-9
+"permisi, lampu tembak teredia gak min",stok,stok-5
+mau tanya bisa spooring balancing gan,di_luar_layanan,di_luar_layanan-15
+maaf mau tanya posisi bengkel dimana dong,lokasi,lokasi-12
+maaf mau tanya kisaran harga bohlam led??,harga,harga-5
+mau tanya rekomendsai paket unuk beat bang,rekomendasi,rekomendasi-14
+"permisi, mau vixion keliatan keren, saran dong ya",rekomendasi,rekomendasi-11
+kak berapa ongkos pasang osram t19?,harga,harga-8
+maaf mau tanya lampu sein jadi cepat kedipnya min,keluhan,keluhan-7
+"halo kak, booking skotelt smoke buat agya gimana caranya ya",booking,booking-14
+kak innova enaknya dipasang apa biar terang bang,rekomendasi,rekomendasi-16
+kak halo bang kak,salam,salam-16
+terima tune up,di_luar_layanan,di_luar_layanan-6
+maaf mau tanya paket wrapping full body ada,paket_promo,paket_promo-6
+mau tanya lampu utama ready stok,stok,stok-1
+estimasi waktu pasang lampu tembak d2 ya,durasi,durasi-5
+"permisi, budget buat lampu led h6 kira kira brp ya",harga,harga-17
+"halo kak, ganti busi bisa bang",di_luar_layanan,di_luar_layanan-18
+sore kak,salam,salam-11
+kak pagi min,salam,salam-10
+gan promo pasang osram t19??,paket_promo,paket_promo-9
+min slot hari ini masih ada ya,booking,booking-12
+brapa jam pengerjaannya min,durasi,durasi-2
+kecewa sama hasilnya,keluhan,keluhan-9
+gan mau pesan jadwal pasang,booking,booking-4
+mau antri psang skotlet di vario kak,booking,booking-11
+mau tanya harga retrofit brp,harga,harga-1
+"permisi, thx min",terima_kasih,terima_kasih-4
+maaf mau tanya siap terima kasih,terima_kasih,terima_kasih-5
+"PERMISI, MINI PROJIE H4 WARNA LAIN ADA YA",stok,stok-10
+gan garansi pemasangan ada ya,garansi,garansi-4
+paket toring ada gak kak,paket_promo,paket_promo-8
+mau tanya minta harga projie dong,harga,harga-16
+maaf mau tanya bisa cuci motor gan,di_luar_layanan,di_luar_layanan-3
+aki saya jadi tekor dong,keluhan,keluhan-6
+gan mau upgrade lampu vario tapi bingung??,rekomendasi,rekomendasi-8
+mau tanya bisa cat ulang body xenia,di_luar_layanan,di_luar_layanan-5
+"permisi, jadwal kosong kapan",booking,booking-7
+mau tanya kok lampunya jadi redpu lagi min,keluhan,keluhan-4
+maaf mau tanya lampu yang cocok utk aerox apa bang,rekomendasi,rekomendasi-5
+lokasi wira custom dimana?,lokasi,lokasi-5
+ganti kampas rem bisa gak??,di_luar_layanan,di_luar_layanan-4
+kak ada jual oram t19 saja tanpa pasang min,stok,stok-12
+min skotlet lampu yang dibeli rusak dong,keluhan,keluhan-8
+hai ya,salam,salam-1
+SIANG GAN GAN,salam,salam-18
+"halo kak, ganti kamaps rem bisa gak bang",di_luar_layanan,di_luar_layanan-4
+masih ada skotlet carbon bang,stok,stok-7
+alamat workshop dimana dong,lokasi,lokasi-11
+"halo kak, kapan restock projektor biled dong",stok,stok-9
+kak baik kak terima kasih banyak gan,terima_kasih,terima_kasih-12
+bisa ganti aki kak,di_luar_layanan,di_luar_layanan-7
+mau tanya siap terima kasih min,terima_kasih,terima_kasih-5
+cara pesan jasa pasang,booking,booking-10
+mau tanya bayarnya pakai apa,pembayaran,pembayaran-1
+jual sparepart mesin ya,di_luar_layanan,di_luar_layanan-8
+min saya mau datang hari sabu bisa,booking,booking-8
+maaf mau tanya relay set ready stok gan,stok,stok-1
+kak mau antri pasang wrapping kap mesin di avanza,booking,booking-11
+lama pengerjaan wrapping kap mesin dong,durasi,durasi-1
+"sip, makasih ya min",terima_kasih,terima_kasih-8
+hallo min ya,salam,salam-3
+"halo kak, ada price list stiker lis velg ya",harga,harga-11
+gan haga ppf anti gores berapa bang,harga,harga-1
+maaf mau tanya pilihan terbaik dengan budget 300k,rekomendasi,rekomendasi-12
+garansi pemasangan ada min,garansi,garansi-4
+ongkos ganti lampu utama,harga,harga-20
+mau tanya foglamp yg dibeli rusak,keluhan,keluhan-8
+MINTA ALAMAT LENGKAP,lokasi,lokasi-4
+min realy set brapaan ya,harga,harga-2
+kira kira selesai jam brapa kalau datang pagi,durasi,durasi-10
+kak bisa ganti aki,di_luar_layanan,di_luar_layanan-7
+ASSALAMUALAIKUM GAN,salam,salam-9
+"mau tanya mau motor keliatan keren, saran dong dong",rekomendasi,rekomendasi-11
+kak jauh gak dari purwokerto ya,lokasi,lokasi-9
+min bayarnya pakai apa dong,pembayaran,pembayaran-1
+rekomendasi paket untuk ertiga,rekomendasi,rekomendasi-14
+gan mantap terima kasih kak,terima_kasih,terima_kasih-7
+maaf mau tanya buka jam brapa??,jam_buka,jam_buka-1
+"halo kak, bokoing mini projie h4 untuk ertiga gmn caranya bang",booking,booking-14
+"halo kak, lamup tembak bergaransi gak ya",garansi,garansi-3
+"halo kak, budget buat retrofit kira kira berapa ya",harga,harga-17
+hasil pasang kurang rapi ya,keluhan,keluhan-5
+"permisi, alamatnya dimana",lokasi,lokasi-1
+min paket full body motor matic berapa,paket_promo,paket_promo-10
+mau tanya bisa reservasi dulu??,booking,booking-5
+di sokaraja sebelah mana,lokasi,lokasi-10
+gan biaya ganti lampu sein berapa,harga,harga-18
+"PERMISI, SARAN LAMPU BUAT XENIA BUDGET 2 JUTA GAN",rekomendasi,rekomendasi-3
+"permisi, kabelnya panas",keluhan,keluhan-11
+kak halo kak,salam,salam-2
+gan bisa cat ulang body supra gan,di_luar_layanan,di_luar_layanan-5
+"mau nmax keliatan keren, saran dong gan",rekomendasi,rekomendasi-11
+"maaf mau tanya infonya membantu, makasih gan",terima_kasih,terima_kasih-13
+mau tanya minta alamat lengkap gan,lokasi,lokasi-4
+mau tanya tempatnya sebealh mana,lokasi,lokasi-6
+"halo kak, jadwal kosong kapan?",booking,booking-7
+MAU TANYA MAU BOOKING PASANG SKOTLET BUNGLON?,booking,booking-1
+"halo kak, halo kak",salam,salam-0
+tarif jasa pasang bohlam led berapa,harga,harga-12
+"permisi, osram t19 warna lain ada bang",stok,stok-10
+"permisi, mau booking pasang skotlet carbon??",booking,booking-1
+min promo akhir tahun ada kak,paket_promo,paket_promo-13
+mau tanya ganti devil eye di innova habis brapa?,harga,harga-19
+pembayaran bisa cash,pembayaran,pembayaran-5
+bisa ganti aki dong,di_luar_layanan,di_luar_layanan-7
+garansi pemasangan ada ya,garansi,garansi-4
+lokasi bengkel dmn ya,lokasi,lokasi-0
+"halo kak, di sokaraja sebelah mana min",lokasi,lokasi-10
+"permisi, pasang lampu alis berapa lama",durasi,durasi-0
+kak daftar antrian gimana bang,booking,booking-3
+min lebih bagus lampu utama atau biled kak,rekomendasi,rekomendasi-13
+min masih ada skotlet chrome,stok,stok-7
+oke kak nanti saya kabari dong,terima_kasih,terima_kasih-6
+maaf mau tanya hraga lampu senja plus pasang berapa,harga,harga-7
+MAAF MAU TANYA BISA GANTI OLI KAK,di_luar_layanan,di_luar_layanan-0
+min osram t19 kosong ya,stok,stok-8
+kak servis meisn mio bisa dong,di_luar_layanan,di_luar_layanan-1
+"halo kak, promo pasang bohlam led bang",paket_promo,paket_promo-9
+hari minggu buka min,jam_buka,jam_buka-3
+brio enaknya dipasang apa biar terang min,rekomendasi,rekomendasi-16
+kak lampu senja warna lain ada min,stok,stok-10
+maaf mau tanya kisaran harga vinyx q4x min,harga,harga-5
+gan proo akhir tahun ada??,paket_promo,paket_promo-13
+maaf mau tanya rekomendasi lampu utk vario bang,rekomendasi,rekomendasi-0
+"permisi, kalau lampu mati bisa diganti??",garansi,garansi-5
+maaf mau tanya siagn gan ya,salam,salam-18
+kalau lampu mati bisa diganti??,garansi,garansi-5
+gan ada jual foglamp saja tanpa pasng,stok,stok-12
+kalau ruska bisa klaim??,garansi,garansi-2
+maaf mau tanya ada stok drl buat brio,stok,stok-6
+paket aes turbo ada dong,paket_promo,paket_promo-6
+biled ada barnagnya?,stok,stok-3
+"permisi, skotlet mneggelembung dong",keluhan,keluhan-12
+maaf mau tanya biaya ganti skotlet berapa,harga,harga-18
+min paket relay set ada ya,paket_promo,paket_promo-6
+stok luximos msih ada?,stok,stok-2
+kak terima kasih kak,terima_kasih,terima_kasih-0
+maaf mau tanya minta harga ppf anti goers dong bang,harga,harga-16
+min masih ada skotlet carbon gan,stok,stok-7
+maaf mau tanya booking lamup led h6 utk beat gimana caranya min,booking,booking-14
+kak skotlet chrome ada barangnya gan,stok,stok-3
+jual sparepart mesin bang,di_luar_layanan,di_luar_layanan-8
+gan kalau skotlet ngelpuas garansi gak gan,garansi,garansi-9
+"permisi, paket full body avanza berapa",paket_promo,paket_promo-10
+malam masih buka,jam_buka,jam_buka-7
+bagusnya pasang apa di nmax ya,rekomendasi,rekomendasi-6
+gan posisi bengkel dimana dong,lokasi,lokasi-12
+gan bisa ganti ban motor??,di_luar_layanan,di_luar_layanan-12
+mau tanya vinyx q4x yang dibeli rusak dong,keluhan,keluhan-8
+mau tanya tq gan ya,terima_kasih,terima_kasih-10
+"permisi, ganti kampas rem bisa gak?",di_luar_layanan,di_luar_layanan-4
+gan total biaya stiker lis velg terima beres brapa kak,harga,harga-13
+bisa reervasi dulu ya,booking,booking-5
+SKOTLET SAYA NGELUPAS,keluhan,keluhan-3
+mau tanya garansi toko berapa bluan dong,garansi,garansi-6
+MIN LAMPU SEJNA HARGAYNA BRAPA YA GAN,harga,harga-9
+"halo kak, oke makasih??",terima_kasih,terima_kasih-3
+maaf mau tanya cocoknay devil eye atau yg lain untuk agya??,rekomendasi,rekomendasi-15
+gan brp harga vinyx q4x utk scoopy bang,harga,harga-4
+tes ya,salam,salam-14
+mau tanya ada diskon,paket_promo,paket_promo-4
+"permisi, oke makasih ya",terima_kasih,terima_kasih-3
+harus booking dulu atau langusng datang min,booking,booking-9
+kak ada paket utk mobil??,paket_promo,paket_promo-7
+gan promo pasang bohlam led bang,paket_promo,paket_promo-9
+bagusya pasang apa di varo gan,rekomendasi,rekomendasi-6
+kisaran harga duomotor d2??,harga,harga-5
+mau tanya mantap terima kasih ya,terima_kasih,terima_kasih-7
+"permisi, list harga stiekr lis velg min",harga,harga-10
+gan list harga wrapping kap mesin bang,harga,harga-10
+assalamuaalikum kak,salam,salam-9
+bisa resrvasi dulu?,booking,booking-5
+luximos innova kena berapa ya,harga,harga-15
+gan lampu yang cocok untuk innova apa?,rekomendasi,rekomendasi-5
+jaminan kalau mika berembun kak,garansi,garansi-7
+"permisi, servis mesin beat bisa kak",di_luar_layanan,di_luar_layanan-1
+kisaran harga salkar stang bang,harga,harga-5
+"permisi, promo bulan ini apa kak",paket_promo,paket_promo-2
+maaf mau tanya brio enaknya dipasang apa biar terang??,rekomendasi,rekomendasi-16
+gan pasag lampu stop di scoopy habis brp,harga,harga-6
+"halo kak, garansinya pemasangn atau barang bang",garansi,garansi-11
+halo kak gan,salam,salam-2
+lampu alis ada garansi resmi gan,garansi,garansi-8
+min ada stok foglamp utk agya??,stok,stok-6
+"min malam gak keliatan, enaknya pasang apa gan",rekomendasi,rekomendasi-1
+"permisi, skotlet chrome tersedia gak ya",stok,stok-5
+gan thx min kak,terima_kasih,terima_kasih-4
+skotlet chrome ada barangnya,stok,stok-3
+gan osram t19 saya kedpi kedip gan,keluhan,keluhan-1
+besok buka bang,jam_buka,jam_buka-8
+harga skotlet plus pasang brpa ya,harga,harga-7
+min bisa booking untuk besok kak,booking,booking-2
+"halo kak, lampu kurang terang, enakya pasang apa kak",rekomendasi,rekomendasi-1
+mau tanya ganti lampu senja di aerox habis berapa?,harga,harga-19
+mau tanya cocoknya drl atau yang lain utk beat dong,rekomendasi,rekomendasi-15
+bengkelnya di mana bang,lokasi,lokasi-2
+"halo kak, kisaran harga lampu tembak",harga,harga-5
+mau tanya besok buka kak,jam_buka,jam_buka-8
+kak servs cvt bisa min,di_luar_layanan,di_luar_layanan-13
+min mau anti pasang skotlet lembayung di innova bang,booking,booking-11
+min halo admin dong,salam,salam-13
+mika lampu jadi berembun??,keluhan,keluhan-2
+"permisi, harga skotlet smoke brapa",harga,harga-1
+min alamat workshop dimana bang,lokasi,lokasi-11
+gan siang gan gan,salam,salam-18
+mau tanya sekarnag masih buka bang,jam_buka,jam_buka-13
+LUXIMOS SELESAI BERAPA JAM BANG,durasi,durasi-4
+"halo kak, terima servis injeksi bang",di_luar_layanan,di_luar_layanan-19
+maaf mau tanya selamat malam??,salam,salam-8
+pilihan terbaik dengan budget 100rb gan,rekomendasi,rekomendasi-12
+kak jam operasional bengkel,jam_buka,jam_buka-5
+kak buka jam brapa ya,jam_buka,jam_buka-1
+min met malam ya,salam,salam-17
+ada google maps nya,lokasi,lokasi-7
+skotlet menggelembung,keluhan,keluhan-12
+kak bagusna pasang apa di nmax gan,rekomendasi,rekomendasi-6
+"permisi, kok lampunya jadi redup lagi dong",keluhan,keluhan-4
+"halo kak, skotlet lampu ada barangnya",stok,stok-3
+bisa booking buat besok dong,booking,booking-2
+min luximos tersedia gak,stok,stok-5
+"halo kak, selamat siang",salam,salam-6
+gan kapan restock lampu senja,stok,stok-9
+skotlet yg bagus untuk beat apa min,rekomendasi,rekomendasi-10
+"permisi, mantap terima ksih?",terima_kasih,terima_kasih-7
+"permisi, teriam kasih?",terima_kasih,terima_kasih-0
+min lampu tembak d2 selesai brapa jam gan,durasi,durasi-4
+yang paling terang buat xenia apa,rekomendasi,rekomendasi-9
+min lebih bagus skotlet lembayung atau biled??,rekomendasi,rekomendasi-13
+maaf mau tanya lebaran buka gak,jam_buka,jam_buka-10
+maaf mau tanya bisa perbaiki ac mobil bang,di_luar_layanan,di_luar_layanan-9
+total biaya aes turbo terima beres berapa,harga,harga-13
+maaf mau tanya lokasi bengkel dimana dong,lokasi,lokasi-0
+min kalau rusak bisa klaim ya,garansi,garansi-2
+ongkos gani projektor bilde,harga,harga-20
+maaf mau tanya garansinya berapa lama??,garansi,garansi-1
+kak estimasi waktu pasang lampu sein kak,durasi,durasi-5
+min bengkelnya di mana dong,lokasi,lokasi-2
+maaf mau tanya hari mniggu buka,jam_buka,jam_buka-3
+"permisi, pasang skotlet berapa lama dong",durasi,durasi-0
+mau tanya ada garansi,garansi,garansi-0
+tarif jasa pasang lampu stop berapa min,harga,harga-12
+"PERMISI, PROJIE READY STOK??",stok,stok-1
+kak kabelnya panas?,keluhan,keluhan-11
+"halo kak, list harga skotlet bunglon min",harga,harga-10
+saran lampu buat agya budget 150k??,rekomendasi,rekomendasi-3
+min garansi toko berapa bulan gan,garansi,garansi-6
+maaf mau tanya kok lampunya jadi redup lagi bang,keluhan,keluhan-4
+min thx min,terima_kasih,terima_kasih-4
+sehari jadi gak kak,durasi,durasi-7
+"halo kak, kalau wrapping full body lama gak dong",durasi,durasi-6
+brp harga aes turbo,harga,harga-0
+mau tanya ppf anti gores berapaan ya,harga,harga-2
+"halo kak, sekarang masih buka gan",jam_buka,jam_buka-13
+maaf mau tanya tq gan min,terima_kasih,terima_kasih-10
+min booking lewat mana kak,booking,booking-6
+mau tanya thank you,terima_kasih,terima_kasih-9
+slot hari ini masih ada kak,booking,booking-12
+bisa ganti oli min,di_luar_layanan,di_luar_layanan-0
+gan tambal ban bisa,di_luar_layanan,di_luar_layanan-2
+MIN RETROFIT BUTUH WAKTU BERAPA HARI KAK,durasi,durasi-11
+gan ada garansi ya,garansi,garansi-0
+"permisi, oke noted min",terima_kasih,terima_kasih-11
+mau tanya hallo min gan,salam,salam-3
+osram t19 ada garansi resmi bang,garansi,garansi-8
+"halo kak, tes gan",salam,salam-14
+tes,salam,salam-14
+list harga stiker lis velg??,harga,harga-10
+min mika lampu jadi berembun ya,keluhan,keluhan-2
+kak promo pasang lampu stop,paket_promo,paket_promo-9
+"PERMISI, PEMBAYARAN BISA CASH",pembayaran,pembayaran-5
+"permisi, bisa bayar pakai ewallet ya",pembayaran,pembayaran-6
+tarif jasa pasang skotlet lampu berapa?,harga,harga-12
+"halo kak, kalau skotlet ngelupas garasi gak",garansi,garansi-9
+min promo bulan ini apa?,paket_promo,paket_promo-2
+tarif jasa pasang vinyx q4x berapa bang,harga,harga-12
+paket full body motor matic berapa min,paket_promo,paket_promo-10
+maaf mau tanya bohlam led ada barangnya min,stok,stok-3
+budget 150k dapat apa buat brio??,rekomendasi,rekomendasi-4
+kak tutup jam brapa min,jam_buka,jam_buka-2
+"permisi, aalmatnya dmana",lokasi,lokasi-1
+kak kecewa sama hasilnya,keluhan,keluhan-9
+"halo kak, selamat pagi",salam,salam-5
+maaf mau tanya hai min,salam,salam-1
+min patokan lokasinya apa dong,lokasi,lokasi-8
+kak budet 500rb dapat apa untuk pcx kak,rekomendasi,rekomendasi-4
+malam masih buka dong,jam_buka,jam_buka-7
+"halo kak, jual skoltet lembayung gak?",stok,stok-11
+"permisi, paket skotlet chrme ada ya",paket_promo,paket_promo-6
+kak bisa ganti oli kak,di_luar_layanan,di_luar_layanan-0
+mau tanya saya mau datang hari sabtu bisa ya,booking,booking-8
+kecewa sama hasilnya min,keluhan,keluhan-9
+kak daftar antrian gimana?,booking,booking-3
+min motor matic enaknya dipasang apa biar terang kak,rekomendasi,rekomendasi-16
+mau tanya bisa ditunggu gak,durasi,durasi-3
+hallo min?,salam,salam-3
+"mau tanya saran lampu buat mio budget 1,5 juta dong",rekomendasi,rekomendasi-3
+kak selamat sore??,salam,salam-7
+"permisi, patokan lokasinya apa",lokasi,lokasi-8
+"permisi, ganti skotlet smoke di mio habis breapa",harga,harga-19
+ppf anti gores tersedia gak?,stok,stok-5
+mau tanya transfer ke rekening mana ya,pembayaran,pembayaran-11
+kak jual motor bekas,di_luar_layanan,di_luar_layanan-14
+bisa ditunggu gak kak,durasi,durasi-3
+share lokasi dong dong,lokasi,lokasi-3
+maaf mau tanya bisa cicil,pembayaran,pembayaran-4
+gan minta hrg lampu senja dong gan,harga,harga-16
+"maaf mau tanya mau touring, enaknya pasang apa",rekomendasi,rekomendasi-1
+maaf mau tanya oke noted kak,terima_kasih,terima_kasih-11
+maaf mau tanya bisa booking untuk besok?,booking,booking-2
+mau tanya hari minggu buka gan,jam_buka,jam_buka-3
+skotlet lampu bergaransi gak,garansi,garansi-3
+min yg paling terang utk motor apa ya,rekomendasi,rekomendasi-9
+"permisi, total biaya vinyx q4x terima beres berapa ya",harga,harga-13
+paket full body jazz breapa bang,paket_promo,paket_promo-10
+"permisi, paket full body brio berapa min",paket_promo,paket_promo-10
+mau tanya brapa ongkos pasang stiker lis velg?,harga,harga-8
+siap terima kasih kak,terima_kasih,terima_kasih-5
+mau tanya paket hemat motr matic bang,paket_promo,paket_promo-12
+kak garansinya brp lama ya,garansi,garansi-1
+KAK MAU UPGRADE LAMPU MOTOR MATIC TAPI BINGUNG DONG,rekomendasi,rekomendasi-8
+"PERMISI, MAKASIH INFONYA?",terima_kasih,terima_kasih-2
+"halo kak, kalau lampu mati bisa diganti",garansi,garansi-5
+"permisi, harga jual mini projie h4",harga,harga-14
+maaf mau tanya cat kuasm gimana solusinya gan,rekomendasi,rekomendasi-7
+jual retrofit gak min,stok,stok-11
+mau tanya devil eye bergaransi gak bang,garansi,garansi-3
+"KENA HUJAN GELAP, ENAKNYA PASANG APA MIN",rekomendasi,rekomendasi-1
+thank you min,terima_kasih,terima_kasih-9
+gan bayar setelah selesai bisa,pembayaran,pembayaran-8
+kak mini projie h4 berapaan bang,harga,harga-2
+kak biaya pasang skotlet carbon brp bang,harga,harga-3
+gan bisa bayar transfer?,pembayaran,pembayaran-0
+gan skotlet yg bagus untuk motor apa,rekomendasi,rekomendasi-10
+"mau tanya malam gak keliatan, enaknya pasang apa??",rekomendasi,rekomendasi-1
+kak halo,salam,salam-0
+"PERMISI, BISA LAS KNALPOT",di_luar_layanan,di_luar_layanan-17
+maaf mau tanya bukanya dari jam berapa??,jam_buka,jam_buka-12
+"permisi, flasher saya kedip kedip?",keluhan,keluhan-1
+maaf mau tanya malam masih buka min,jam_buka,jam_buka-7
+skotlet chrome selesai brapa jam,durasi,durasi-4
+estimasi waktu pasang lampu alis ya,durasi,durasi-5
+mau upgrade lampu supra tapi bingung dong,rekomendasi,rekomendasi-8
+paket terima beres ada,paket_promo,paket_promo-5
+"PERMISI, DUOMOTOR D2 BERAPAAN MIN",harga,harga-2
+"permisi, rekoemndasi lampu utk mobil",rekomendasi,rekomendasi-0
+gan lampu led h6 tersedia gak kak,stok,stok-5
+harus booking dulu atau langsung datang,booking,booking-9
+"halo kak, bisa qris?",pembayaran,pembayaran-2
+maaf mau tanya mau touring gmiana solusinya??,rekomendasi,rekomendasi-7
+maaf mau tanya cocoknya wrapping full body atau yang lain untuk motor matic,rekomendasi,rekomendasi-15
+maaf mau tanya stok aes turbo masih ada kak,stok,stok-2
+maaf mau tanya harga relay set plus pasang berapa bang,harga,harga-7
+masih ada luximos dong,stok,stok-7
+mau tanya bohlam led bergaransi gak??,garansi,garansi-3
+MAU TANYA LAMPU MATI SEBELAH SETELAH DIPASANG,keluhan,keluhan-10
+gan projektor biled kosong ya?,stok,stok-8
+kalau mau datang ke mana,lokasi,lokasi-13
+bagusnya pasang apa di aerox,rekomendasi,rekomendasi-6
+lampu yg kemarin dipasang mati ya,keluhan,keluhan-0
+maaf mau tanya lebih bagus skotlet bunglon atau biled?,rekomendasi,rekomendasi-13
+"halo kak, lebih bagus lampu utmaa atau biled bang",rekomendasi,rekomendasi-13
+maaf mau tanya lama pengerjaan lampu sein dong,durasi,durasi-1
+p ya,salam,salam-15
+gan tempatnya sebeah mana min,lokasi,lokasi-6
+maaf mau tanya kaalu mau datang ke mana bang,lokasi,lokasi-13
+mau tanya projektor biled ada garansi resmi??,garansi,garansi-8
+kak lampu yang cocok untuk motor apa?,rekomendasi,rekomendasi-5
+osram t19 supra kena brapa dong,harga,harga-15
+terima servis injeksi,di_luar_layanan,di_luar_layanan-19
+"halo kak, bisa cicil??",pembayaran,pembayaran-4
+brp harga saklar stang?,harga,harga-0
+"halo, ada orang? bang",salam,salam-19
+mau tanya jual projie gak,stok,stok-11
+PASANG KACA FILM MOBIL BISA?,di_luar_layanan,di_luar_layanan-16
+"infonya membantu, makasih bang",terima_kasih,terima_kasih-13
+proses pasang skotlet lembayung lama ga,durasi,durasi-9
+"permisi, bullaes d3 yang dibeli rusak kak",keluhan,keluhan-8
+min ada promo,paket_promo,paket_promo-0
+min berapa jam pengerjaannya gan,durasi,durasi-2
+"permisi, tarif jasa pasang luximos berapa?",harga,harga-12
+pilihan trbaik dengan bugdet Rp400.000 dong,rekomendasi,rekomendasi-12
+kak servis mesin pcx bisa bang,di_luar_layanan,di_luar_layanan-1
+"halo kak, bisa ditinggal dulu motornya??",durasi,durasi-8
+turun mesin bisa,di_luar_layanan,di_luar_layanan-10
+gan harga skotlet chrome plus pasang berapa,harga,harga-7
+gan biaya pasang lampu utama berapa,harga,harga-3
+mau tanya ada paket untuk mio min,paket_promo,paket_promo-7
+lampu utama saya kedip kedip min,keluhan,keluhan-1
+gan total baya skotlet lampu terima beres berapa??,harga,harga-13
+ada jual skotlet smoke saja tanpa pasang,stok,stok-12
+kak halo bang,salam,salam-16
+"halo kak, lampu yang kemarin dipasang mati min",keluhan,keluhan-0
+"halo kak, harus booking dulu atau langsung datang",booking,booking-9
+gan pasang kaca film mobil bisa,di_luar_layanan,di_luar_layanan-16
+kak kalau wrapping full body lama gak dong,durasi,durasi-6
+COCOKNYA SKOTLET LEMBAYUNG ATAU YG LAIN UNTUK BEAT BANG,rekomendasi,rekomendasi-15
+gan ada google maps nya,lokasi,lokasi-7
+maaf mau tanya tambal ban bisa bang,di_luar_layanan,di_luar_layanan-2
+"permisi, pasang projektor biled di xenia habis berapa min",harga,harga-6
+kalau mau datang ke mana??,lokasi,lokasi-13
+bisa qris kak,pembayaran,pembayaran-2
+"permisi, pasang biled di jazz habis berapa min",harga,harga-6
+gan libur hari apa gan,jam_buka,jam_buka-9
+min lampu yg cocok untuk agya apa,rekomendasi,rekomendasi-5
+min cocoknya foglamp atau yang lain utk vario,rekomendasi,rekomendasi-15
+min selamat siang kak,salam,salam-6
+ada price list lampu led h6 ya,harga,harga-11
+"permisi, paket hemat motor matic??",paket_promo,paket_promo-12
+rekomendasi paket untuk pcx gan,rekomendasi,rekomendasi-14
+min sbtu buka sampai jam berapa??,jam_buka,jam_buka-6
+bisa cuci motor,di_luar_layanan,di_luar_layanan-3
+"halo kak, permisi dong",salam,salam-4
+"permisi, jam kerja bengkel??",jam_buka,jam_buka-11
+"permisi, bukanya dari jam brapa??",jam_buka,jam_buka-12
+maaf mau tanya pilihan terbaik dengan budget 150k gan,rekomendasi,rekomendasi-12
+gan patokan lokasinya apa?,lokasi,lokasi-8
+"permisi, selamat malam gan",salam,salam-8
+ada prmoo kak,paket_promo,paket_promo-0
+"halo kak, ada price list saklar stang",harga,harga-11
+lamup senja brgaransi gak,garansi,garansi-3
+hai wira custom kak,salam,salam-12
+tarif jasa pasang lampu led h6 berapa,harga,harga-12
+"mau tanya scoopy saya body baret, solusinya apa ya",rekomendasi,rekomendasi-2
+"mau aerox keliatan keren, sarna dong",rekomendasi,rekomendasi-11
+kak ganti busi bisa,di_luar_layanan,di_luar_layanan-18
+"halo kak, cara booking gimana dong",booking,booking-0
+min skotlet lembayung ready stok gan,stok,stok-1
+"permisi, lmpu reudp gimana solusinya gan",rekomendasi,rekomendasi-7
+maaf mau tanya pasang duomotor d2 brp lama kak,durasi,durasi-0
+"halo kak, ada pakt hemat?",paket_promo,paket_promo-1
+aes turbo ready stok?,stok,stok-1
+gan berapa ongkos pasang skotlet lembayung dong,harga,harga-8
+kak brp harga projektor biled untuk beat ya,harga,harga-4
+mau tanya cara pesan jasa pasang?,booking,booking-10
+min ada stok lampu tembak d2 untuk motor,stok,stok-6
+mau tanya share lokasi dong,lokasi,lokasi-3
+gan mau pesna jadwal pasang?,booking,booking-4
+yang paling terng buat scoopy apa gan,rekomendasi,rekomendasi-9
+kak hrg lampu alis berapa?,harga,harga-1
+bisa bayar pakai ewallet?,pembayaran,pembayaran-6
+mau tanya ada price list foglapm dong,harga,harga-11
+jauh gak dari purwokerto dong,lokasi,lokasi-9
+kira kira selesai jam berapa kalau datang pagi gan,durasi,durasi-10
+"halo, ada orang???",salam,salam-19
+mau tanya stok lampu led h6 masih ada,stok,stok-2
+maaf mau tanya ongkos ganti lamup sein?,harga,harga-20
+maaf mau tanya metoe pembayaran apa saja bang,pembayaran,pembayaran-10
+min mau upgrade lampu beat tapi bingung ya,rekomendasi,rekomendasi-8
+min selamat pagi bang,salam,salam-5
+kak brp harga projie untuk vixion??,harga,harga-4
+"permisi, cocoknya foglamp biled atau yang lain untuk mio ya",rekomendasi,rekomendasi-15
+budget 2 juta dapat apa untuk mobil?,rekomendasi,rekomendasi-4
+terima tune up kak,di_luar_layanan,di_luar_layanan-6
+mau tanya turun mesin bisa gan,di_luar_layanan,di_luar_layanan-10
+"permisi, harga jual retrofit ya",harga,harga-14
+mau tanya lampu stop berapaan,harga,harga-2
+"HALO KAK, KALAU RUSAK BISA KLAIM",garansi,garansi-2
+kak total biaya skotlet lampu terima beres berapa?,harga,harga-13
+pilihan terbaik dengan budegt 500rb bang,rekomendasi,rekomendasi-12
+kak paket full body avanza berapa min,paket_promo,paket_promo-10
+"halo kak, skotlet smoke kosong ya min",stok,stok-8
+mau tanya kapan restock biled ya,stok,stok-9
+"permisi, barangnya ready gak kak",stok,stok-4
+mau tanya bisa cat ualng body vario kak,di_luar_layanan,di_luar_layanan-5
+kak retrofit butuh waktu berapa hari,durasi,durasi-11
+maaf mau tanya bisa spooring balancing?,di_luar_layanan,di_luar_layanan-15
+min p ya,salam,salam-15
+"halo kak, lampu mati sebelah setelah dipasang kak",keluhan,keluhan-10
+"halo kak, rertofit harganya berapa ya gan",harga,harga-9
+maaf mau tanya ada paket unuk motor,paket_promo,paket_promo-7
+gan ada price list lampu led h6 bang,harga,harga-11
+"permisi, selamat pagi",salam,salam-5
+min prses pasang saklar stagn lama ga ya,durasi,durasi-9
+kak halo bang min,salam,salam-16
+kak bisa ganti ban motor matic?,di_luar_layanan,di_luar_layanan-12
+"halo kak, kira kira selesai jam berapa kalau datang pagi??",durasi,durasi-10
+min barangnya ready gak ya,stok,stok-4
+"halo kak, berapa jam pengerjaannya kak",durasi,durasi-2
+gan yang paling terang utnuk supra apa?,rekomendasi,rekomendasi-9
+bisa ganti ban scoopy min,di_luar_layanan,di_luar_layanan-12
+ongkos ganti skotlet bunglon,harga,harga-20
+selamat malam kak,salam,salam-8
+servis cvt bisa ya,di_luar_layanan,di_luar_layanan-13
+"halo kak, booking leat mana dong",booking,booking-6
+"permisi, alamat workshop dimana",lokasi,lokasi-11
+rekomendasi lampu untuk supra dong,rekomendasi,rekomendasi-0
+maaf mau tanya hai wira custom,salam,salam-12
+gan tuun mesin bisa,di_luar_layanan,di_luar_layanan-10
+min jam buka kapan kak,jam_buka,jam_buka-0
+gan pasang lampu alis brp lama ya,durasi,durasi-0
+kak jual helm gak bang,di_luar_layanan,di_luar_layanan-11
+mau tanya bayar seteah selesai bisa?,pembayaran,pembayaran-8
+maaf mau tanya transfer ke rekening mana kak,pembayaran,pembayaran-11
+maaf mau tanya relay set motor matic kena berapa kak,harga,harga-15
+bisa pakai kartu debit kak,pembayaran,pembayaran-9
+lampu sein jadi cepat kedipnya,keluhan,keluhan-7
+"halo kak, sehari jadi gak",durasi,durasi-7
+"permisi, jual helm gak gan",di_luar_layanan,di_luar_layanan-11
+kak aki saya jadi tekor?,keluhan,keluhan-6
+jual helm gak dong,di_luar_layanan,di_luar_layanan-11
+list harga drl ya,harga,harga-10
+ada stok biled untuk beat?,stok,stok-6
+mau tanya berapa ongkos pasang lampu tembak??,harga,harga-8
+kak skotlet bunglon ada barangnya,stok,stok-3
+maaf mau tanya ada stok flasher untuk supra,stok,stok-6
+"permisi, ada paket hemat gan",paket_promo,paket_promo-1
+harga skotlet lembayung brp bang,harga,harga-1
+gan ongkos ganti skotlet lembayung??,harga,harga-20
+maaf mau tanya barangnya ready gak ya,stok,stok-4
+brapa harga vinx q4x kak,harga,harga-0
+maaf mau tanya mau booking pasang osram t19,booking,booking-1
+maaf mau tanya mau booking pasang prjie,booking,booking-1
+min lampu alis berapaan,harga,harga-2
+gan met malam gan,salam,salam-17
+maaf mau tanya berapa ongkos pasang lampu tembak,harga,harga-8
+kak learan buka gak,jam_buka,jam_buka-10
+maaf mau tanya bisa cat ulang body xenia ya,di_luar_layanan,di_luar_layanan-5
+"halo kak, budget buat lampu stop kira kira berpaa",harga,harga-17
+bisa bayar pakai ewallet,pembayaran,pembayaran-6
+"permisi, projie saya kedip kedip ya",keluhan,keluhan-1
+kak halo kak bang,salam,salam-2
+maaf mau tanya ada potongan hrg ya,paket_promo,paket_promo-11
+hai wira custom bang,salam,salam-12
+min mau antri pasang saklar stang di jazz??,booking,booking-11
+"kak budget 1,5 juta dapat apa untuk mio gan",rekomendasi,rekomendasi-4
+maaf mau tanya pilihan terbaik dengan budget 250rb bang,rekomendasi,rekomendasi-12
+"halo kak, ada jual bullaes d3 saja tanpa pasang dong",stok,stok-12
+aes turbo ready stok dong,stok,stok-1
+masih ada lampu led h6 bang,stok,stok-7
+mau tanya kapan restock lampu senja min,stok,stok-9
+mau tanya lampu yang cocok utk xenai apa,rekomendasi,rekomendasi-5
+"mau beat keliatan keren, saran dong ya",rekomendasi,rekomendasi-11
+CARA BOOKING GMIANA DONG,booking,booking-0
+kak brapa ongkos pasang osram t19 kak,harga,harga-8
+kak paket touring ada gak gan,paket_promo,paket_promo-8
+hasil pasang kurang rapi,keluhan,keluhan-5
+min skotlet carbon ada garansi resmi?,garansi,garansi-8
+gan saklar stang selesai berapa jam?,durasi,durasi-4
+maaf mau tanya harga lampu tembak plus pasagn berapa,harga,harga-7
+gan hrg lampu led h6 plus pasang berapa??,harga,harga-7
+bisa las knalpot,di_luar_layanan,di_luar_layanan-17
+gan servis mesin vario bisa min,di_luar_layanan,di_luar_layanan-1
+maaf mau tanya jual aes turbo gak gan,stok,stok-11
+MAAF MAU TANYA TEMPATNYA SEBELAH MANA,lokasi,lokasi-6
+booking ppf anti gores utk vixion gmn caranya,booking,booking-14
+mau tanya beat enaknya dipasang apa biar terang min,rekomendasi,rekomendasi-16
+gan harga jual skotlet bunglon ya,harga,harga-14
+maaf mau tanya biaya pasang foglamp brapa,harga,harga-3
+"permisi, bayar setelah selesai bisa min",pembayaran,pembayaran-8
+foglamp kosong ya min,stok,stok-8
+pasang lampu sein di xenia habis berapa kak,harga,harga-6
+mau tanya jual sparepart mesin bang,di_luar_layanan,di_luar_layanan-8
+lampu sein moibl kena brp min,harga,harga-15
+luximos kosong ya min,stok,stok-8
+mau upgrade lampu supra tapi binung,rekomendasi,rekomendasi-8
+kak skolet yg bagus buat motor bebek apa,rekomendasi,rekomendasi-10
+"halo kak, libur hari apa bang",jam_buka,jam_buka-9
+biaya pasagn projektor biled berapa min,harga,harga-3
+maaf mau tanya total biaya retrofit terima beres berapa dong,harga,harga-13
+min minta harga flasher dong,harga,harga-16
+jadwal ksoong kaan?,booking,booking-7
+kak saran lampu buat pcx budget 100rb dong,rekomendasi,rekomendasi-3
+"halo kak, cara booking gimana gan",booking,booking-0
+hasil pasang kurang rapi gan,keluhan,keluhan-5
+mau tanya brp harga biled utk motor bebek,harga,harga-4
+kak lebaran buka gak dong,jam_buka,jam_buka-10
+mau tanya jual motor bekas,di_luar_layanan,di_luar_layanan-14
+gan paket terima beres ada dong,paket_promo,paket_promo-5
+kak lapu mati sebelah setelah dipasang??,keluhan,keluhan-10
+maaf mau tanya ganti retrofit di xenia habis brp??,harga,harga-19
+gan kabelnya panas bang,keluhan,keluhan-11
+kak ada promo,paket_promo,paket_promo-0
+"halo kak, servis cvt bisa",di_luar_layanan,di_luar_layanan-13
+jual wrapping full body gak kak,stok,stok-11
+pembayaran bisa cash ya,pembayaran,pembayaran-5
+gan bisa cat ulang body motor min,di_luar_layanan,di_luar_layanan-5
+hari ini buka gak??,jam_buka,jam_buka-4
+kak bisa ganti ban mobil gan,di_luar_layanan,di_luar_layanan-12
+prosse pasang drl lama ga??,durasi,durasi-9
+bagusnya pasang apa di aerx?,rekomendasi,rekomendasi-6
+bisa bayar transfer?,pembayaran,pembayaran-0
+saya mau datang hari sabtu bisa,booking,booking-8
+mau tanya estimasi waktu pasang retrofit,durasi,durasi-5
+"halo kak, hrg lampu utama berapa gan",harga,harga-1
+gan rekomendasi lampu utk supra ya,rekomendasi,rekomendasi-0
+kak bullaes d3 saya kedip kedip?,keluhan,keluhan-1
+skotlet carbon kosong ya,stok,stok-8
+"halo kak, jam buka kapan dong",jam_buka,jam_buka-0
+"halo kak, rekomendasi lampu untuk avanza gan",rekomendasi,rekomendasi-0
+"halo kak, ada paket untuk avanza?",paket_promo,paket_promo-7
+mau tanya rekomendasi paket untuk aerox kak,rekomendasi,rekomendasi-14
+"permisi, ada diskon ya",paket_promo,paket_promo-4
+"permisi, bukanya dari jam berapa",jam_buka,jam_buka-12
+maaf mau tanya biled yang dibeli rusak,keluhan,keluhan-8
+mau tanya jauh gak dari purwokerto?,lokasi,lokasi-9
+lampu yang cocok untuk ertiga apa gan,rekomendasi,rekomendasi-5
+jual lampu senja gak,stok,stok-11
+gan ada jual lampu tembak d2 saja tanpa pasang,stok,stok-12
+"permisi, yang paling terang utk moil apa min",rekomendasi,rekomendasi-9
+buka jam berapa dong,jam_buka,jam_buka-1
+kak hari ini buka gak,jam_buka,jam_buka-4
+"permisi, ongkos ganti osram t19",harga,harga-20
+terima tune up ya,di_luar_layanan,di_luar_layanan-6
+"permisi, promo akhir tahun ada bang",paket_promo,paket_promo-13
+"halo kak, pasang lampu sein berapa lama dong",durasi,durasi-0
+"halo kak, loaksi wira custom dimana??",lokasi,lokasi-5
+bisa ditinggal dulu motornya,durasi,durasi-8
+ada paket hemat dong,paket_promo,paket_promo-1
+"halo kak, pasang kaca film mbil bisa min",di_luar_layanan,di_luar_layanan-16
+gan servis mesin xenia bisa dong,di_luar_layanan,di_luar_layanan-1
+min skotlet yg dibeli rusk,keluhan,keluhan-8
+maaf mau tanya luximos warna lain ada??,stok,stok-10
+MAU TANYA BISA PAKAI KARTU DEBIT GAN,pembayaran,pembayaran-9
+paket bundling apa saja gan,paket_promo,paket_promo-3
+harus dp brp dong,pembayaran,pembayaran-7
+klaim garansi gimana caranya?,garansi,garansi-10
+"halo kak, stok mini projie h4 masih ada?",stok,stok-2
+"halo kak, sip, makasih ya ya",terima_kasih,terima_kasih-8
+"maaf mau tanya mobil saya lampu kurang terang, solusinya apa bang",rekomendasi,rekomendasi-2
+"permisi, skotlte smoke harganya beraa ya ya",harga,harga-9
+garansinya brapa lama?,garansi,garansi-1
+maaf mau tanya sore kak??,salam,salam-11
+gan graansi toko brapa bulan?,garansi,garansi-6
+mau tanya ada price list relay set kak,harga,harga-11
+mau tanya paket lampu stop ada,paket_promo,paket_promo-6
+"permisi, metode pembayaran apa saja gan",pembayaran,pembayaran-10
+min harus dp berapa??,pembayaran,pembayaran-7
+kak bisa cat ulagn body motor beek bang,di_luar_layanan,di_luar_layanan-5
+min oke noted bang,terima_kasih,terima_kasih-11
+maaf mau tanya lampu utama reay bang,stok,stok-0
+"permisi, vario saya kena hujan gelap, solusinya apa bang",rekomendasi,rekomendasi-2
+stok vinyx q4x masih ada bang,stok,stok-2
+"permisi, bisa bayar transfer bang",pembayaran,pembayaran-0
+mau tanya bisa ambil jadwal minggu depan,booking,booking-13
+min kalau skotlet ngelupas garansi gak,garansi,garansi-9
+mau tanya mika lampu jadi berembun bang,keluhan,keluhan-2
+budget buat dveil eye kira kira berapa dong,harga,harga-17
+sabtu buka sampai jam brapa min,jam_buka,jam_buka-6
+maaf mau tanya besok buka??,jam_buka,jam_buka-8
+harus dp brp,pembayaran,pembayaran-7
+ganti drl di motor habis brapa?,harga,harga-19
+min hai,salam,salam-1
+promo bulan ini apa?,paket_promo,paket_promo-2
+lampu sein jadi cepat kedipnya dong,keluhan,keluhan-7
+maaf mau tanya kapan resock lampu sein,stok,stok-9
+vinyx q4x ada garansi resmi,garansi,garansi-8
+kak ada potongan harga,paket_promo,paket_promo-11
+maaf mau tanya baik kak makasih banyak min,terima_kasih,terima_kasih-12
+min stok bohlam led masih ada bang,stok,stok-2
+jam kerja bengkel bang,jam_buka,jam_buka-11
+min sehari jadi gak??,durasi,durasi-7
+p,salam,salam-15
+pagi min??,salam,salam-10
+minta harga lampu alis dong?,harga,harga-16
+gan kisaran harga duomotor d2,harga,harga-5
+mau tanya assalamualaikum kak,salam,salam-9
+skotlet saya ngelupas dong,keluhan,keluhan-3
+maaf mau tanya rekomendasi lampu buat beat gan,rekomendasi,rekomendasi-0
+min luximos selesai bearpa jam ya,durasi,durasi-4
+kak tutup jam brp bang,jam_buka,jam_buka-2
+"permisi, skotlet yg bagus buat mobil apa ya",rekomendasi,rekomendasi-10
+mau booking pasang lampu tembak d2,booking,booking-1
+"permisi, promo pasang flasher min",paket_promo,paket_promo-9
+"permisi, sabtu buka sampai jam brapa min",jam_buka,jam_buka-6
+"permisi, skotlet tersedia gak kak",stok,stok-5
+"permisi, kalau wrapping full body lama gak gan",durasi,durasi-6
+min pasang mini projie h4 di aerox habis brp kak,harga,harga-6
+terima ksaih?,terima_kasih,terima_kasih-0
+min psaang relay set berapa lama,durasi,durasi-0
+kak paket bundling apa saja gan,paket_promo,paket_promo-3
+brp harga lampu alis untuk vixion?,harga,harga-4
+bisa ganti ban innoa ya,di_luar_layanan,di_luar_layanan-12
+ada garansi dong,garansi,garansi-0
+mau tanya makasih kak?,terima_kasih,terima_kasih-1
+"permisi, permisi??",salam,salam-4
+projektor blied hrgnya berapa ya,harga,harga-9
+halo admin dong,salam,salam-13
+estimasi waktu pasang wrapping full body kak,durasi,durasi-5
+tutup jam berapa,jam_buka,jam_buka-2
+maaf mau tanya harga jual wrapping full body??,harga,harga-14
+maaf mau tanya ganti devil eye di xenia habis berapa,harga,harga-19
+min met malam,salam,salam-17
+bengkelnya di mana min,lokasi,lokasi-2
+kak bisa pakai kartu debit min,pembayaran,pembayaran-9
+mau tanya transfer ke rekening mana,pembayaran,pembayaran-11
+"maaf mau tanya mau mio keliatan keren, saran dong",rekomendasi,rekomendasi-11
+bisa dp dulu ya,pembayaran,pembayaran-3
+"permisi, saran lampu buat xenia budget 200 ribu??",rekomendasi,rekomendasi-3
+min lampu yang kemarin dipasang mati kak,keluhan,keluhan-0
+kak bisa ambil jadwal minggu depan ya,booking,booking-13
+mau anri pasang lampu tembak di beat,booking,booking-11
+treima servis injeksi kak,di_luar_layanan,di_luar_layanan-19
+bagusnya pasang apa di innova kak,rekomendasi,rekomendasi-6
+minta harga flasher dong min,harga,harga-16
+"halo kak, rerofit harganya berpaa ya?",harga,harga-9
+gan kalim garansi gimana caranya,garansi,garansi-10
+bullaes d3 saya kedip kedip,keluhan,keluhan-1
+"permisi, libur hari apa ya",jam_buka,jam_buka-9
+min bisa cicil??,pembayaran,pembayaran-4
+kak lama pengerjaan mini projie h4 bang,durasi,durasi-1
+brapa hrg flasher?,harga,harga-0
+duomotor d2 ready bang,stok,stok-0
+kak jam operasional bngkel??,jam_buka,jam_buka-5
+halo,salam,salam-0
+maaf mau tanya bisa cuci motor??,di_luar_layanan,di_luar_layanan-3
+maaf mau tanya relay set ready kak,stok,stok-0
+mau tanya oke kak nanti saya kabari,terima_kasih,terima_kasih-6
+"halo kak, budget buat duomotor d2 kira kira berapa?",harga,harga-17
+maaf mau tanya sore kak kak,salam,salam-11
+proses pasang lampu alis lama ga,durasi,durasi-9
+"permisi, daftar antrian gimana bang",booking,booking-3
+mau antri pasang projie di motor matic ya,booking,booking-11
+kak posisi bengkel dimana bang,lokasi,lokasi-12
+tq gan gan,terima_kasih,terima_kasih-10
+mau tanya shrae lokasi dong ya,lokasi,lokasi-3
+"permisi, devil eye ready bang",stok,stok-0
+mau tanya lokasi wira custom dimana??,lokasi,lokasi-5
+servis mesin scoopy bisa gan,di_luar_layanan,di_luar_layanan-1
+"halo kak, supra saya malam gak keliaan, solusinya apa gan",rekomendasi,rekomendasi-2
+permisi dong,salam,salam-4
+rekomendasi paket untuk avanza min,rekomendasi,rekomendasi-14
+masih ada lapu stop gan,stok,stok-7
+gan jam operasional bengkel kak,jam_buka,jam_buka-5
+mika lampu buram gmn solusinya dong,rekomendasi,rekomendasi-7
+list harga mini projie h4,harga,harga-10
+"permisi, bisa las knalpot",di_luar_layanan,di_luar_layanan-17
+paket bundling apa saja,paket_promo,paket_promo-3
+kak bisa ditunggu gak??,durasi,durasi-3
+jual motor bekas gan,di_luar_layanan,di_luar_layanan-14
+bisa ditinggal dulu motornya?,durasi,durasi-8
+"gan xeia saya lampu kurang terang, solusinya apa gan",rekomendasi,rekomendasi-2
+saklar sang ready min,stok,stok-0
+lampu alis ready gan,stok,stok-0
+maaf mau tanya paket hemat motor matic kak,paket_promo,paket_promo-12
+kak harga jual flasher gan,harga,harga-14
+tambal ban bisa bang,di_luar_layanan,di_luar_layanan-2
+bisa dp dulu gan,pembayaran,pembayaran-3
+maaf mau tanya lama pengerjaan lampu alis gan,durasi,durasi-1
+ada potongan harga kak,paket_promo,paket_promo-11
+proses pasang flasher lama ga kak,durasi,durasi-9
+"maaf mau tanya halo, ada orang???",salam,salam-19
+lama pengerjaan lampu stop ya,durasi,durasi-1
+min garansinya pemasangan atau barang min,garansi,garansi-11
+min aki saya jadi tekor??,keluhan,keluhan-6
+"halo kak, budget 300k dapat apa untuk jazz",rekomendasi,rekomendasi-4
+"halo kak, selamat sore?",salam,salam-7
+"halo kak, rekomendasi paekt untuk scoopy?",rekomendasi,rekomendasi-14
+bisa ambil jadwal minggu depan gan,booking,booking-13
+projektor biled harganya berpaa ya bang,harga,harga-9
+mau tanya mau upgrade lampu pcx tapi bingugn?,rekomendasi,rekomendasi-8
+kak harga jual ppf anti gores min,harga,harga-14
+gan hari ini buka gak,jam_buka,jam_buka-4
+"permisi, bisa perbaiki ac mobil??",di_luar_layanan,di_luar_layanan-9
+maaf mau tanya sekarang masih buka,jam_buka,jam_buka-13
+maaf mau tanya projektor biled selesai brapa jam bang,durasi,durasi-4
+minta alamat lengkap ya,lokasi,lokasi-4
+skotlet menggelembung dong,keluhan,keluhan-12
+min lebih bagus projektor biled atau biled,rekomendasi,rekomendasi-13
+gan ada paket untuk scoopy gan,paket_promo,paket_promo-7
+brp harga skotlet untuk ertiga bang,harga,harga-4
+"permisi, ada paket buat motor kak",paket_promo,paket_promo-7
+"infonya membantu, makasih gan",terima_kasih,terima_kasih-13
+gan jam buka kapan dong,jam_buka,jam_buka-0
+thank you kak,terima_kasih,terima_kasih-9
+min slot hari ini masih ada kak,booking,booking-12
+lokasi bengkel dimana,lokasi,lokasi-0
+biaya ganti wrapping kap mesin berapa min,harga,harga-18
+"permisi, booking lampu sein utk ertiga gimana caranya ya",booking,booking-14
+biaya pasang skotlet bunglon brapa bang,harga,harga-3
+kapan restock devil eye dong,stok,stok-9
+kak selamat siang dong,salam,salam-6
+bisa dp dulu min,pembayaran,pembayaran-3
+"halo kak, oke makasih",terima_kasih,terima_kasih-3
+"halo kak, berapa harga lampu senja",harga,harga-0
+mau tanya kena hujan gelap gimana solusinay gan,rekomendasi,rekomendasi-7
+gan booking lewat mana gan,booking,booking-6
+min brapa harga aes turbo bang,harga,harga-0

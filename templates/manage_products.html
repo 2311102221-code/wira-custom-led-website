@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+{% block title %}Kelola Produk | Wira Custom{% endblock %}
+{% macro rp(n) %}Rp{{"{:,.0f}".format(n or 0).replace(",",".")}}{% endmacro %}
+{% block content %}
+<section class="service-admin-page">
+  <div class="container">
+    {% include 'admin_breadcrumb.html' %}
+    <header class="service-admin-heading">
+      <span class="dashboard-kicker">PANEL OPERASIONAL</span>
+      <h1>Kelola produk & paket</h1>
+      <p>Ubah harga, stok, foto, dan status tayang produk. Perubahan langsung dipakai halaman Produk, Rekomendasi, dan chatbot.</p>
+    </header>
+
+    <div class="product-admin-info">
+      <div><strong>{{products|length}}</strong><span>produk</span></div>
+      <div><strong>{{packages|length}}</strong><span>paket</span></div>
+    </div>
+
+    <details class="service-admin-panel product-add-panel">
+      <summary class="service-admin-panel-heading"><div><small>PRODUK BARU</small><h2>Tambah produk</h2></div><span>Klik untuk membuka formulir ▾</span></summary>
+      <form method="post" enctype="multipart/form-data" class="service-admin-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="product-form-grid">
+          <label>Kode produk<input name="kode" class="form-control" required placeholder="SKU-LED-010" pattern="[A-Za-z0-9-]{3,30}"></label>
+          <label>Lini<select name="lini" class="form-select"><option>Lampu</option><option>Skotlet</option></select></label>
+          <label>Kategori<input name="kategori" class="form-control" list="kategori-list" required placeholder="Pilih atau ketik baru"></label>
+          <label class="span-2">Nama produk<input name="nama" class="form-control" required></label>
+          <label>Kendaraan<select name="kendaraan" class="form-select">{% for k in kendaraan_options %}<option>{{k}}</option>{% endfor %}</select></label>
+          <label class="span-3">Spesifikasi<input name="spesifikasi" class="form-control" placeholder="mis. Soket H4, 50W, 6000K"></label>
+          <label class="span-3">Cocok untuk<input name="peruntukan" class="form-control" placeholder="mis. Headlamp motor matic"></label>
+          <label>Harga modal (Rp)<input name="harga_modal" class="form-control" inputmode="numeric" placeholder="100.000"></label>
+          <label>Harga jual (Rp)<input name="harga_jual" class="form-control" inputmode="numeric" required placeholder="150.000"></label>
+          <label>Stok<input name="stok" type="number" min="0" class="form-control" value="0"></label>
+          <label class="span-2">Jasa pemasangan<select name="kode_jasa" class="form-select"><option value="">— tanpa jasa —</option>{% for j in jasa %}<option value="{{j.kode}}">{{j.kode}} · {{j.nama}}</option>{% endfor %}</select></label>
+          <label>Ongkos pasang (Rp)<input name="jasa" class="form-control" inputmode="numeric" placeholder="50.000"></label>
+          <label>Estimasi waktu pasang<input name="waktu" class="form-control" placeholder="30 - 60 Menit"></label>
+          <label class="span-2">Foto produk<input type="file" name="photo" class="form-control" accept=".png,.jpg,.jpeg,.webp"></label>
+        </div>
+        <datalist id="kategori-list">{% for k in kategori %}<option value="{{k}}">{% endfor %}</datalist>
+        <button class="btn btn-primary mt-3">Simpan produk</button>
+      </form>
+    </details>
+
+    <section class="service-admin-panel service-catalog-panel">
+      <div class="service-admin-panel-heading">
+        <div><small>DAFTAR PRODUK</small><h2>Produk satuan</h2></div>
+        <form class="product-admin-search">
+          <input name="q" value="{{cari}}" class="form-control form-control-sm" placeholder="Cari nama/kode/kategori">
+          <select name="lini" class="form-select form-select-sm"><option value="">Semua lini</option>{% for x in ['Lampu','Skotlet'] %}<option {{'selected' if lini==x}}>{{x}}</option>{% endfor %}</select>
+          <button class="btn btn-sm btn-primary">Cari</button>
+        </form>
+      </div>
+      <div class="product-admin-list">
+        {% for p in products %}
+        <details class="product-admin-row {{'is-off' if p.status!='aktif'}}" id="produk-{{p.id}}">
+          <summary>
+            <img src="{{produk_img(p)}}" alt="">
+            <div class="pa-name"><strong>{{p.nama}}</strong><small>{{p.kode}} · {{p.kategori}} · {{p.kendaraan}}</small></div>
+            <div class="pa-num"><small>Jual</small>{{rp(p.harga_jual)}}</div>
+            <div class="pa-num"><small>Jasa</small>{{rp(p.jasa)}}</div>
+            <div class="pa-num"><small>Stok</small><span class="{{'text-danger' if p.stok<=0 else ('text-warning' if p.stok<=5)}}">{{p.stok}}</span></div>
+            <span class="service-state {{'service-state-active' if p.status=='aktif' else 'service-state-inactive'}}">{{p.status|capitalize}}</span>
+            <span class="pa-edit">Edit ▾</span>
+          </summary>
+          <form method="post" action="{{url_for('product_edit', pid=p.id, q=cari, lini=lini)}}" enctype="multipart/form-data" class="product-form-grid">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label class="span-2">Nama produk<input name="nama" class="form-control" value="{{p.nama}}" required></label>
+            <label>Kategori<input name="kategori" class="form-control" value="{{p.kategori}}" list="kategori-list" required></label>
+            <label class="span-2">Spesifikasi<input name="spesifikasi" class="form-control" value="{{p.spesifikasi}}"></label>
+            <label>Kendaraan<select name="kendaraan" class="form-select">{% for k in kendaraan_options %}<option {{'selected' if p.kendaraan==k}}>{{k}}</option>{% endfor %}</select></label>
+            <label class="span-3">Cocok untuk<input name="peruntukan" class="form-control" value="{{p.peruntukan}}"></label>
+            <label>Harga modal (Rp)<input name="harga_modal" class="form-control" inputmode="numeric" value="{{p.harga_modal}}"></label>
+            <label>Harga jual (Rp)<input name="harga_jual" class="form-control" inputmode="numeric" value="{{p.harga_jual}}" required></label>
+            <label>Stok<input name="stok" type="number" min="0" class="form-control" value="{{p.stok}}"></label>
+            <label class="span-2">Jasa pemasangan<select name="kode_jasa" class="form-select"><option value="">— tanpa jasa —</option>{% for j in jasa %}<option value="{{j.kode}}" {{'selected' if p.kode_jasa==j.kode}}>{{j.kode}} · {{j.nama}}</option>{% endfor %}</select></label>
+            <label>Ongkos pasang (Rp)<input name="jasa" class="form-control" inputmode="numeric" value="{{p.jasa}}"></label>
+            <label>Estimasi waktu pasang<input name="waktu" class="form-control" value="{{p.waktu}}"></label>
+            <label class="span-2">Ganti foto<input type="file" name="photo" class="form-control" accept=".png,.jpg,.jpeg,.webp"></label>
+            {% if p.photo %}<label class="pa-check"><input type="checkbox" name="remove_photo" value="1"> Hapus foto (kembali ke ilustrasi)</label>{% endif %}
+            <div class="span-3 pa-actions">
+              <button class="btn btn-primary btn-sm">Simpan perubahan</button>
+              <button class="btn btn-outline-dark btn-sm" formaction="{{url_for('product_status', pid=p.id)}}" formenctype="application/x-www-form-urlencoded" formnovalidate>{{'Nonaktifkan (sembunyikan)' if p.status=='aktif' else 'Aktifkan kembali'}}</button>
+              {% if p.harga_modal %}<small>Margin: {{rp(p.harga_jual - p.harga_modal)}} ({{ ((p.harga_jual - p.harga_modal) / p.harga_jual * 100)|round(1) if p.harga_jual else 0 }}%)</small>{% endif %}
+            </div>
+          </form>
+        </details>
+        {% else %}
+        <div class="service-catalog-empty"><strong>Tidak ada produk</strong><span>Ubah kata kunci pencarian.</span></div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="service-admin-panel service-catalog-panel">
+      <div class="service-admin-panel-heading"><div><small>PAKET BUNDLING</small><h2>Paket terima beres</h2></div><span>{{packages|length}} paket</span></div>
+      <div class="product-admin-list">
+        {% for k in packages %}
+        <details class="product-admin-row {{'is-off' if k.status!='aktif'}}" id="paket-{{k.id}}">
+          <summary>
+            <img src="{{produk_img(k, True)}}" alt="">
+            <div class="pa-name"><strong>{{k.nama}}</strong><small>{{k.kode}} · {{k.kendaraan}} · {{k.komposisi}}</small></div>
+            <div class="pa-num"><small>Normal</small>{{rp(k.harga_normal)}}</div>
+            <div class="pa-num"><small>Paket</small>{{rp(k.harga_paket)}}</div>
+            <div class="pa-num"><small>Waktu</small>{{k.waktu}}</div>
+            <span class="service-state {{'service-state-active' if k.status=='aktif' else 'service-state-inactive'}}">{{k.status|capitalize}}</span>
+            <span class="pa-edit">Edit ▾</span>
+          </summary>
+          <form method="post" action="{{url_for('package_edit', kid=k.id)}}" enctype="multipart/form-data" class="product-form-grid">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <label class="span-2">Nama paket<input name="nama" class="form-control" value="{{k.nama}}" required></label>
+            <label>Estimasi pengerjaan<input name="waktu" class="form-control" value="{{k.waktu}}"></label>
+            <label class="span-3">Rincian isi paket<input name="rincian" class="form-control" value="{{k.rincian}}"></label>
+            <label>Harga normal (Rp)<input name="harga_normal" class="form-control" inputmode="numeric" value="{{k.harga_normal}}" required></label>
+            <label>Harga paket (Rp)<input name="harga_paket" class="form-control" inputmode="numeric" value="{{k.harga_paket}}" required></label>
+            <label>Ganti foto<input type="file" name="photo" class="form-control" accept=".png,.jpg,.jpeg,.webp"></label>
+            {% if k.photo %}<label class="pa-check"><input type="checkbox" name="remove_photo" value="1"> Hapus foto</label>{% endif %}
+            <div class="span-3 pa-actions">
+              <button class="btn btn-primary btn-sm">Simpan perubahan</button>
+              <button class="btn btn-outline-dark btn-sm" formaction="{{url_for('package_status', kid=k.id)}}" formenctype="application/x-www-form-urlencoded" formnovalidate>{{'Nonaktifkan (sembunyikan)' if k.status=='aktif' else 'Aktifkan kembali'}}</button>
+            </div>
+          </form>
+        </details>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</section>
+{% endblock %}

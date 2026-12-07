@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Kontak | Wira Custom{% endblock %}
+{% block content %}
+<section class="contact-hero">
+  <div class="container">
+    <span class="section-kicker light">HUBUNGI WIRA CUSTOM</span>
+    <div class="contact-hero-grid">
+      <div>
+        <h1>Konsultasi dulu,<br>baru tentukan upgrade.</h1>
+      </div>
+      <p>Konfirmasi kebutuhan kendaraan, estimasi pengerjaan, dan ketersediaan jadwal langsung bersama tim Wira Custom.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact-section">
+  <div class="container contact-grid">
+    <div class="contact-details">
+      <div class="contact-detail">
+        <span class="contact-icon" aria-hidden="true">⌖</span>
+        <div><small>Alamat bengkel</small><h2>{{site.kota}}</h2><p>{{site.alamat}}</p></div>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-icon" aria-hidden="true">W</span>
+        <div><small>WhatsApp</small><h2>{{site.whatsapp}}</h2><p>Konfirmasi jadwal dan ketersediaan sebelum datang.</p></div>
+      </div>
+      <div class="contact-detail">
+        <span class="contact-icon" aria-hidden="true">◷</span>
+        <div><small>Jam operasional</small><h2>Jadwal bengkel</h2><p>{{site.jam_buka}}</p></div>
+      </div>
+      <div class="contact-actions">
+        <a class="button button-primary" href="https://wa.me/{{site.whatsapp_wa}}?text=Halo%20Wira%20Custom%2C%20saya%20ingin%20konsultasi" target="_blank">Chat WhatsApp ↗</a>
+        <a class="button button-outline-dark" href="{{site.maps_url}}" target="_blank">Buka Google Maps ↗</a>
+      </div>
+    </div>
+    <a class="contact-map" href="{{site.maps_url}}" target="_blank" aria-label="Buka lokasi {{site.nama_bengkel}} di Google Maps">
+      <span class="map-ring ring-one"></span>
+      <span class="map-ring ring-two"></span>
+      <span class="map-pin">W</span>
+      <div><small>{{site.nama_bengkel|upper}}</small><strong>{{site.kota}}</strong><span>Buka di Google Maps ↗</span></div>
+    </a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block title %}Transaksi | Wira Custom{% endblock %}
+{% block content %}
+<section class="service-admin-page">
+  <div class="container">
+    {% include 'admin_breadcrumb.html' %}
+    <header class="service-admin-heading">
+      <span class="dashboard-kicker">PANEL OPERASIONAL</span>
+      <h1>Input & rekonsiliasi transaksi</h1>
+      <p>Catat transaksi walk-in/manual atau sesuaikan nominal aktual dari booking yang telah selesai.</p>
+    </header>
+
+    <section class="service-admin-panel" aria-labelledby="add-trx-heading">
+      <div class="service-admin-panel-heading">
+        <div>
+          <small>TRANSAKSI BARU</small>
+          <h2 id="add-trx-heading">Input transaksi manual</h2>
+        </div>
+      </div>
+      <form method="post" class="service-admin-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="service-admin-fields">
+          <div class="service-field">
+            <label for="trx-service">Layanan</label>
+            <select id="trx-service" name="service" class="form-select" required>
+              {% for s in services %}<option value="{{s.id}}">{{s.nama}}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="service-field">
+            <label for="trx-vehicle">Kendaraan</label>
+            <select id="trx-vehicle" name="vehicle" class="form-select" required>
+              {% for v in vehicles %}<option value="{{v.id}}">{{v.jenis}} {{v.merek}} {{v.model}}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="service-field">
+            <label for="trx-total">Total aktual (Rp)</label>
+            <input id="trx-total" type="text" inputmode="numeric" name="total" class="form-control" required>
+          </div>
+          <div class="service-field">
+            <label for="trx-date">Tanggal</label>
+            <input id="trx-date" type="date" name="tanggal" class="form-control" value="{{today}}" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary service-submit">Simpan transaksi</button>
+      </form>
+    </section>
+
+    <section class="service-admin-panel service-catalog-panel" aria-labelledby="trx-list-heading">
+      <div class="service-admin-panel-heading">
+        <div>
+          <small>RIWAYAT TERBARU</small>
+          <h2 id="trx-list-heading">Transaksi tercatat</h2>
+        </div>
+        <span>{{rows|length}} transaksi</span>
+      </div>
+      <div class="table-responsive service-catalog-table-wrap">
+        <table class="table service-catalog-table">
+          <thead>
+            <tr><th>Tanggal</th><th>Sumber / Pelanggan</th><th>Layanan</th><th>Total</th><th>Aksi</th></tr>
+          </thead>
+          <tbody>
+            {% for r in rows %}
+            <tr>
+              <td data-label="Tanggal">{{r.tanggal}}</td>
+              <td data-label="Sumber">
+                <strong>{{r.pelanggan}}</strong>
+                <small class="d-block text-muted">{% if r.booking_id %}Booking #{{r.booking_id}}{% else %}Input Manual{% endif %}</small>
+              </td>
+              <td data-label="Layanan">{{r.layanan}}</td>
+              <td data-label="Total"><strong>Rp{{"{:,.0f}".format(r.total).replace(",",".")}}</strong></td>
+              <td data-label="Aksi">
+                <details class="admin-inline-edit">
+                  <summary class="btn btn-sm btn-outline-primary">Edit nominal</summary>
+                  <form method="post" action="{{url_for('transaction_edit',tid=r.id)}}" class="admin-inline-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div class="service-admin-fields">
+                      <div class="service-field">
+                        <label>Total aktual (Rp)</label>
+                        <input type="text" inputmode="numeric" name="total" class="form-control form-control-sm" value="{{r.total}}" required>
+                      </div>
+                      <div class="service-field">
+                        <label>Tanggal</label>
+                        <input type="date" name="tanggal" class="form-control form-control-sm" value="{{r.tanggal}}" required>
+                      </div>
+                    </div>
+                    <button type="submit" class="btn btn-sm btn-primary mt-2">Simpan</button>
+                  </form>
+                </details>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5"><div class="service-catalog-empty"><strong>Belum ada transaksi</strong><span>Transaksi manual atau booking selesai akan tampil di sini.</span></div></td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</section>
+{% endblock %}

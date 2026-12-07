@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}Rekomendasi Layanan | Wira Custom{% endblock %}
+{% block content %}
+<section class="recommendation-hero">
+  <div class="container">
+    <span class="eyebrow blue">SERVICE FINDER</span>
+    <h1>Rekomendasi yang<br>berangkat dari kebutuhan.</h1>
+    <p>Isi kendaraan, ceritakan kebutuhan, dan tentukan anggaranmu.</p>
+  </div>
+</section>
+
+<section class="recommendation-section">
+  <div class="container">
+    <div class="recommendation-layout">
+      <div class="recommendation-form-wrap">
+        <form method="post" class="recommendation-form form-panel">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <div class="recommendation-form-title">
+            <span>01</span>
+            <div>
+              <small>CEK KEBUTUHANMU</small>
+              <strong>Isi detail kendaraan</strong>
+            </div>
+          </div>
+          <label for="vehicle">Kendaraan</label>
+          <select class="form-select" id="vehicle" name="vehicle" required>
+            {% for v in vehicles %}
+            <option value="{{v.id}}" {% if request.form.vehicle == (v.id|string) %}selected{% endif %}>{{v.jenis}} · {{v.merek}} {{v.model}}</option>
+            {% endfor %}
+          </select>
+          <label for="kebutuhan">Kebutuhan</label>
+          <textarea class="form-control" id="kebutuhan" name="kebutuhan" rows="4" required maxlength="500" placeholder="Contoh: lampu utama kurang terang saat malam, atau body motor mau warna hitam doff">{{ request.form.kebutuhan or '' }}</textarea>
+          <label for="budget">Budget (Rp)</label>
+          <div class="budget-input">
+            <span>Rp</span>
+            <input class="form-control" id="budget" name="budget" type="text" inputmode="numeric" required placeholder="500.000" value="{{ request.form.budget or '' }}">
+          </div>
+          <button class="recommendation-submit" type="submit">Temukan rekomendasi <span>↗</span></button>
+        </form>
+      </div>
+
+      <div class="recommendation-results results-panel">
+        <div class="results-heading">
+          <span>02</span>
+          <div>
+            <small>HASIL PENCARIAN</small>
+            <h2>Hasil rekomendasi</h2>
+          </div>
+        </div>
+        {% if not results and explain %}
+          <p class="results-explain">{{explain}}</p>
+        {% endif %}
+        {% if results %}
+          <p class="results-explain">{{explain}}</p>
+          {% for r in results %}
+          <article class="result-row">
+            <div class="result-number">0{{loop.index}}</div>
+            <img class="result-thumb" src="{{produk_img(r, r.tipe == 'Paket')}}" alt="" loading="lazy">
+            <div class="flex-grow-1">
+              <span class="category-tag">{{r.tipe}} · {{r.kategori}}</span>
+              <h3>{{r.nama}}</h3>
+              <p>{{r.detail}}</p>
+              <p class="result-reason">{{r.alasan}} · skor kecocokan {{"%.0f"|format(r.score*100)}}%</p>
+              <div class="result-price">
+                {% if r.tipe == 'Paket' %}
+                <span>Paket terima beres</span>
+                {% else %}
+                <span>Barang Rp{{"{:,.0f}".format(r.harga_barang).replace(",",".")}} + jasa Rp{{"{:,.0f}".format(r.jasa).replace(",",".")}}</span>
+                {% endif %}
+                <strong>Rp{{"{:,.0f}".format(r.total).replace(",",".")}}</strong>
+                <small>± {{r.waktu}}</small>
+              </div>
+            </div>
+            {% if r.service_id %}
+            <a class="round-link" href="{{url_for('service_detail',sid=r.service_id)}}" aria-label="Lihat jasa pemasangan {{r.nama}}" title="Lihat jasa pemasangan & booking">↗</a>
+            {% endif %}
+          </article>
+          {% endfor %}
+          <p class="results-disclaimer">Skor kecocokan adalah kemiripan teks kebutuhan dengan deskripsi katalog, bukan jaminan kecocokan teknis. Harga terima beres = barang + estimasi jasa pasang; konfirmasi kompatibilitas dengan bengkel.</p>
+        {% else %}
+          <div class="empty-state">
+            <div class="empty-symbol">✳</div>
+            <b>Hasil akan muncul di sini.</b>
+            <p>Lengkapi formulir untuk mendapatkan pilihan layanan yang paling relevan.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

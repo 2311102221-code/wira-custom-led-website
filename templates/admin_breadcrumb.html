@@ -1,0 +1,33 @@
+{% set breadcrumb_labels = {
+  'manage_services': 'Katalog',
+  'manage_products': 'Produk & paket',
+  'photo_quick': 'Foto cepat',
+  'edit_service': 'Edit layanan',
+  'manage_gallery': 'Galeri',
+  'manage_bookings': 'Booking',
+  'moderate_reviews': 'Moderasi ulasan',
+  'faq_admin': 'FAQ chatbot',
+  'customers': 'Pelanggan',
+  'vehicle_admin': 'Kendaraan',
+  'manual_transaction': 'Transaksi',
+  'accounts': 'Akun admin',
+  'report': 'Laporan & analitik',
+  'model_page': 'Model ML',
+  'audit_page': 'Audit log',
+  'settings_admin': 'Pengaturan bengkel'
+} %}
+<nav class="admin-breadcrumb" aria-label="Breadcrumb">
+  {% if request.endpoint == 'dashboard' %}
+    <a href="{{url_for('dashboard')}}" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <strong>Dashboard</strong>
+    </a>
+  {% else %}
+    <a href="{{url_for('dashboard')}}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Dashboard</span>
+    </a>
+    <span class="admin-breadcrumb-separator" aria-hidden="true">&gt;</span>
+    <strong aria-current="page">{{breadcrumb_labels.get(request.endpoint, 'Operasional')}}</strong>
+  {% endif %}
+</nav>

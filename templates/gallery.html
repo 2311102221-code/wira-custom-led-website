@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% block title %}Galeri | Wira Custom{% endblock %}
+{% block content %}
+<section class="gallery-hero catalog-hero">
+  <div class="container catalog-heading">
+    <div>
+      <span class="section-kicker light">GALERI WIRA CUSTOM</span>
+      <h1><span>Inspirasi</span><br>pencahayaan kendaraan.</h1>
+      <p>Ikuti proses pengerjaan dan dokumentasi hasil modifikasi lampu kendaraan.</p>
+    </div>
+    <div class="catalog-badge"><strong>{{items|length}}</strong><small>dokumentasi tersedia</small></div>
+  </div>
+</section>
+
+<section class="gallery-section">
+  <div class="container">
+    <div class="gallery-intro">
+      <div>
+        <span class="section-kicker">PORTOFOLIO</span>
+        <h2>Dokumentasi pekerjaan yang rapi.</h2>
+      </div>
+      <p>Setiap foto hasil kerja ditampilkan berdasarkan dokumentasi resmi bengkel dan persetujuan pelanggan.</p>
+    </div>
+
+    <div class="gallery-filter-bar" role="navigation" aria-label="Filter tahap pengerjaan">
+      <a class="gallery-filter-pill {{'active' if not tahap_filter}}" href="{{url_for('gallery')}}">Semua</a>
+      {% for stage in tahap_options %}
+      <a class="gallery-filter-pill {{'active' if tahap_filter==stage}}" href="{{url_for('gallery',tahap=stage)}}">{{stage}}</a>
+      {% endfor %}
+    </div>
+
+    {% if items %}
+    <div class="row g-4 gallery-grid">
+      {% for item in items %}
+      <div class="col-md-6 col-lg-4">
+        <article class="gallery-card">
+          <div class="gallery-photo-wrap">
+            <span class="gallery-step">{{item.tahap|upper}}</span>
+            <img src="{{url_for('static',filename=item.photo)}}" alt="{{item.judul}}">
+          </div>
+          <div class="gallery-card-content">
+            <div class="gallery-card-tags">
+              {% if item.kendaraan %}<span class="gallery-status">{{item.kendaraan}}</span>{% endif %}
+              {% if item.layanan %}<span class="gallery-service-tag">{{item.layanan}}</span>{% endif %}
+            </div>
+            <h3>{{item.judul}}</h3>
+            <p>{{item.deskripsi or 'Dokumentasi pengerjaan resmi Wira Custom LED.'}}</p>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="row g-4 gallery-grid">
+      <div class="col-md-6">
+        <article class="gallery-card">
+          <div class="gallery-visual">
+            <span class="gallery-step">01 / WORKSHOP</span>
+            <div class="gallery-placeholder">
+              <span class="gallery-placeholder-icon">WC</span>
+              <small>FOTO KONDISI KENDARAAN</small>
+            </div>
+          </div>
+          <div class="gallery-card-content">
+            <span class="gallery-status">SEBELUM PENGERJAAN</span>
+            <h3>Detail kondisi awal</h3>
+            <p>Dokumentasi kondisi lampu, kebutuhan pelanggan, dan area yang akan dikerjakan.</p>
+          </div>
+        </article>
+      </div>
+      <div class="col-md-6">
+        <article class="gallery-card">
+          <div class="gallery-visual gallery-visual-blue">
+            <span class="gallery-step">02 / FINISHING</span>
+            <div class="gallery-placeholder">
+              <span class="gallery-placeholder-icon">W+</span>
+              <small>FOTO HASIL PENGERJAAN</small>
+            </div>
+          </div>
+          <div class="gallery-card-content">
+            <span class="gallery-status">SETELAH PENGERJAAN</span>
+            <h3>Hasil finishing kendaraan</h3>
+            <p>Dokumentasi hasil final yang sudah melalui pemeriksaan dan persetujuan pelanggan.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="gallery-empty">
+      <span>PORTOFOLIO BELUM TERSEDIA</span>
+      <p>{% if tahap_filter %}Belum ada foto untuk tahap "{{tahap_filter}}".{% else %}Belum ada foto hasil pekerjaan yang dapat ditampilkan secara resmi.{% endif %}</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

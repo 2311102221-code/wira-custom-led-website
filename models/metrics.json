@@ -1,0 +1,448 @@
+{
+  "dilatih_pada": "2026-12-04T17:19:39",
+  "catatan_data": "Katalog produk/jasa/paket: data riil dari dataset Excel bengkel. Pertanyaan chatbot, skenario uji rekomendasi, dan riwayat booking s.d. 2026-11-29: DATA SIMULASI (dataset/generated). Booking riil dari aplikasi otomatis ikut dilatih setelahnya.",
+  "chatbot": {
+    "model_terpilih": "Logistic Regression",
+    "cv_macro_f1": {
+      "Multinomial Naive Bayes": 0.7383,
+      "Logistic Regression": 0.7924,
+      "Linear SVM (terkalibrasi)": 0.7665
+    },
+    "jumlah_data_latih": 840,
+    "jumlah_data_uji_manual": 75,
+    "jumlah_intent": 14,
+    "akurasi_uji": 0.96,
+    "macro_f1_uji": 0.9569,
+    "ambang_keyakinan": 0.4,
+    "cakupan_di_atas_ambang": 0.92,
+    "akurasi_di_atas_ambang": 1.0,
+    "per_intent": {
+      "booking": {
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1-score": 0.8
+      },
+      "di_luar_layanan": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0
+      },
+      "durasi": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0
+      },
+      "garansi": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1-score": 0.889
+      },
+      "harga": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0
+      },
+      "jam_buka": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0
+      },
+      "keluhan": {
+        "precision": 0.833,
+        "recall": 1.0,
+        "f1-score": 0.909
+      },
+      "lokasi": {
+        "precision": 0.833,
+        "recall": 1.0,
+        "f1-score": 0.909
+      },
+      "paket_promo": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0
+      },
+      "pembayaran": {
+        "precision": 1.0,
+        "recall": 0.8,
+        "f1-score": 0.889
+      },
+      "rekomendasi": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0
+      },
+      "salam": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0
+      },
+      "stok": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0
+      },
+      "terima_kasih": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "booking",
+        "di_luar_layanan",
+        "durasi",
+        "garansi",
+        "harga",
+        "jam_buka",
+        "keluhan",
+        "lokasi",
+        "paket_promo",
+        "pembayaran",
+        "rekomendasi",
+        "salam",
+        "stok",
+        "terima_kasih"
+      ],
+      "matrix": [
+        [
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          8,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ]
+      ]
+    },
+    "salah_prediksi": [
+      {
+        "text": "perlu janjian dulu gak sebelum ke bengkel",
+        "asli": "booking",
+        "prediksi": "lokasi",
+        "keyakinan": 0.299
+      },
+      {
+        "text": "kalau ada masalah setelah dipasang bisa balik lagi?",
+        "asli": "garansi",
+        "prediksi": "keluhan",
+        "keyakinan": 0.279
+      },
+      {
+        "text": "lunas di akhir boleh?",
+        "asli": "pembayaran",
+        "prediksi": "booking",
+        "keyakinan": 0.16
+      }
+    ]
+  },
+  "rekomendasi": {
+    "k": 5,
+    "jumlah_item": 76,
+    "jumlah_skenario_uji": 30,
+    "model_aktif": "TF-IDF kata + karakter + ekspansi sinonim",
+    "varian": {
+      "Acak (hanya filter, tanpa ML)": {
+        "precision": 0.0931,
+        "recall": 0.1656,
+        "ndcg": 0.1322,
+        "hit_rate": 0.4022,
+        "mrr": 0.2407
+      },
+      "TF-IDF kata": {
+        "precision": 0.4533,
+        "recall": 0.7565,
+        "ndcg": 0.811,
+        "hit_rate": 1.0,
+        "mrr": 0.9667
+      },
+      "TF-IDF kata + karakter": {
+        "precision": 0.4733,
+        "recall": 0.7779,
+        "ndcg": 0.8322,
+        "hit_rate": 1.0,
+        "mrr": 0.9667
+      },
+      "TF-IDF kata + karakter + ekspansi sinonim": {
+        "precision": 0.5267,
+        "recall": 0.8278,
+        "ndcg": 0.8889,
+        "hit_rate": 1.0,
+        "mrr": 1.0
+      }
+    }
+  },
+  "prediksi_booking": {
+    "model_terpilih": "Random Forest",
+    "cv_mae": {
+      "Ridge Regression": 8.916,
+      "Random Forest": 7.908,
+      "Gradient Boosting": 8.874
+    },
+    "minggu_uji": 26,
+    "jumlah_minggu": 152,
+    "minggu_data_aplikasi": 0,
+    "periode": [
+      "2024-01-07",
+      "2026-11-29"
+    ],
+    "perbandingan_uji": {
+      "Random Forest (model)": {
+        "MAE": 7.16,
+        "RMSE": 8.61,
+        "MAPE": 18.05
+      },
+      "Naive (minggu lalu)": {
+        "MAE": 10.08,
+        "RMSE": 11.94,
+        "MAPE": 28.55
+      },
+      "Seasonal naive (tahun lalu)": {
+        "MAE": 8.27,
+        "RMSE": 9.87,
+        "MAPE": 21.34
+      },
+      "Rata-rata 4 minggu": {
+        "MAE": 7.39,
+        "RMSE": 9.09,
+        "MAPE": 20.1
+      }
+    },
+    "std_residual": 7.27,
+    "pengaruh_fitur": {
+      "tren": 0.2358,
+      "hari_mudik": 0.225,
+      "hari_gajian": 0.1036,
+      "lag_1": 0.0636,
+      "woy_cos": 0.0535,
+      "std_4": 0.0465,
+      "ma_4": 0.0438,
+      "woy_sin": 0.04,
+      "lag_2": 0.0392,
+      "ma_8": 0.0348,
+      "lag_4": 0.034,
+      "lag_3": 0.0336,
+      "bulan": 0.024,
+      "hari_akhir_tahun": 0.0112,
+      "hari_libur_lebaran": 0.0104,
+      "musim_hujan": 0.001
+    }
+  }
+}

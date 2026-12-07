@@ -1,0 +1,30 @@
+{# Panel prediksi booking mingguan. Butuh variabel `forecast` dari forecast_view(). #}
+<div class="dashboard-panel forecast-panel" id="prediksi-booking">
+  <div class="dashboard-panel-heading">
+    <div><small>Machine learning · {{forecast.model}}</small><h2>Prediksi booking mingguan</h2></div>
+    {% if request.endpoint != 'model_page' %}<a href="{{url_for('model_page')}}#prediksi-booking">Detail model ↗</a>{% endif %}
+  </div>
+  <div class="forecast-summary">
+    <div>
+      <small>Minggu depan ({{forecast.berikut.minggu_mulai[8:10]}}/{{forecast.berikut.minggu_mulai[5:7]}}–{{forecast.berikut.minggu_akhir[8:10]}}/{{forecast.berikut.minggu_akhir[5:7]}})</small>
+      <strong>± {{"%.0f"|format(forecast.berikut.prediksi)}} booking</strong>
+      <span>Rentang wajar {{"%.0f"|format(forecast.berikut.batas_bawah)}}–{{"%.0f"|format(forecast.berikut.batas_atas)}}{% if forecast.perubahan is not none %} · {{'+' if forecast.perubahan >= 0 else ''}}{{forecast.perubahan}}% dari minggu terakhir{% endif %}</span>
+    </div>
+    <div>
+      <small>Minggu tersibuk (8 minggu ke depan)</small>
+      <strong>{{forecast.puncak.minggu_mulai[8:10]}}/{{forecast.puncak.minggu_mulai[5:7]}}/{{forecast.puncak.minggu_mulai[:4]}}</strong>
+      <span>± {{"%.0f"|format(forecast.puncak.prediksi)}} booking — siapkan stok & teknisi</span>
+    </div>
+    <div>
+      <small>Galat rata-rata saat diuji</small>
+      <strong>{{forecast.mape}}%</strong>
+      <span>MAPE pada 26 minggu data uji</span>
+    </div>
+  </div>
+  <div class="forecast-chart-wrap"><canvas id="forecastChart" aria-label="Grafik riwayat dan prediksi booking mingguan" role="img"></canvas></div>
+  <script type="application/json" id="forecastData">{{ forecast.chart|tojson }}</script>
+  <p class="forecast-note">
+    {% if forecast.ada_data_aplikasi %}Model memakai riwayat simulasi ditambah booking riil dari aplikasi.{% else %}Riwayat yang dipakai masih <b>data simulasi</b> (dataset/generated); booking riil dari aplikasi otomatis ikut dilatih saat model dilatih ulang.{% endif %}
+    Dilatih {{forecast.dibuat|replace('T',' ')}}.
+  </p>
+</div>

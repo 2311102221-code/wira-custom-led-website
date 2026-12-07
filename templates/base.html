@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <meta name="description" content="Wira Custom — bengkel modifikasi lampu motor dan mobil di Sokaraja. Projector, Bi-LED, DRL, dan retrofit.">
+  <title>{% block title %}Wira Custom LED{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg site-nav sticky-top">
+  <div class="container">
+    <a class="navbar-brand site-logo" href="{{url_for('index')}}" aria-label="Wira Custom LED">
+      <img class="brand-icon" src="{{url_for('static',filename='images/logo-wira.png')}}" alt="" aria-hidden="true">
+      <span class="brand-copy">
+        <strong>WIRA CUSTOM</strong>
+        <small>LED</small>
+      </span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Buka navigasi">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto align-items-lg-center">
+        <li><a class="nav-link" href="{{url_for('products_page')}}">Produk</a></li>
+        <li><a class="nav-link" href="{{url_for('services')}}">Layanan</a></li>
+        <li><a class="nav-link" href="{{url_for('recommend')}}">Rekomendasi</a></li>
+        <li><a class="nav-link" href="{{url_for('gallery')}}">Galeri</a></li>
+        <li><a class="nav-link" href="{{url_for('contact')}}">Kontak</a></li>
+      </ul>
+      <div class="nav-actions">
+        {% if me %}
+          <a class="nav-profile" href="{{url_for('profile')}}" title="Profil & kata sandi">👤 {{ ((me['nama'] or 'Profil').split(' ')[0])[:14] }}</a>
+          <a class="nav-login" href="{{url_for('dashboard')}}">Dashboard</a>
+          <form method="post" action="{{url_for('logout')}}" style="display:inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="nav-logout">Keluar</button></form>
+        {% else %}
+          <a class="nav-login" href="{{url_for('login')}}">Masuk Akun</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</nav>
+<main>
+  {% with messages=get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="container pt-3">{% for cat,msg in messages %}<div class="alert alert-{{cat}} alert-dismissible fade show">{{msg}}<button class="btn-close" data-bs-dismiss="alert"></button></div>{% endfor %}</div>
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-main">
+      <div>
+        <a class="navbar-brand footer-brand site-logo" href="{{url_for('index')}}" aria-label="Wira Custom LED"><img src="{{url_for('static',filename='wira-custom-wordmark.svg')}}" alt="Wira Custom LED"></a>
+        <p>Penerangan kendaraan yang lebih terang, presisi, dan aman untuk kebutuhan harianmu.</p>
+      </div>
+      <div><h3>Eksplorasi</h3><a href="{{url_for('products_page')}}">Produk</a><a href="{{url_for('services')}}">Layanan</a><a href="{{url_for('recommend')}}">Rekomendasi</a><a href="{{url_for('gallery')}}">Galeri</a></div>
+      <div><h3>Kunjungi</h3><p>{{site.alamat}}</p><a class="footer-wa" href="https://wa.me/{{site.whatsapp_wa}}" target="_blank">Chat WhatsApp ↗</a></div>
+    </div>
+    <div class="footer-bottom"><span>© {{year}} {{site.nama_bengkel}}</span><span>Custom lighting specialist · {{site.kota}}</span></div>
+  </div>
+</footer>
+<a class="floating-chat" href="{{url_for('chat')}}" aria-label="Buka chatbot">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a8.5 8.5 0 0 1-8.5 8.5H5l-3 2 1-4.2A8.5 8.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg>
+</a>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{% block scripts %}{% endblock %}
+<script src="{{url_for('static',filename='app.js')}}"></script>
+</body>
+</html>

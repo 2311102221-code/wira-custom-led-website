@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Profil & Keamanan | Wira Custom{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-panel wide">
+    <span class="auth-kicker">PENGATURAN AKUN</span>
+    <h1>Profil & kata sandi</h1>
+    <p class="auth-copy">Perbarui informasi kontak Anda atau ganti kata sandi secara berkala.</p>
+
+    <form method="post" class="auth-form mb-4">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="profile">
+      <label for="prof-nama">Nama</label>
+      <input id="prof-nama" class="form-control mb-3" name="nama" value="{{me.nama}}" required>
+      <label for="prof-email">Email</label>
+      <input id="prof-email" class="form-control mb-3" value="{{me.email}}" disabled>
+      <label for="prof-hp">Nomor HP / WhatsApp</label>
+      <input id="prof-hp" class="form-control mb-3" name="no_hp" value="{{me.no_hp or ''}}">
+      <button class="btn btn-primary w-100" type="submit">Simpan profil</button>
+    </form>
+
+    <hr class="my-4">
+    <h2 class="h5 mb-3">Ganti kata sandi</h2>
+    <form method="post" class="auth-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="action" value="password">
+      <label for="cur-pw">Kata sandi saat ini</label>
+      <input id="cur-pw" class="form-control mb-3" type="password" name="current_password" required>
+      <label for="new-pw">Kata sandi baru (min. 8 karakter, huruf &amp; angka)</label>
+      <input id="new-pw" class="form-control mb-3" type="password" name="new_password" minlength="8" required>
+      <label for="conf-pw">Konfirmasi kata sandi baru</label>
+      <input id="conf-pw" class="form-control mb-3" type="password" name="confirm_password" minlength="8" required>
+      <button class="btn btn-outline-dark w-100" type="submit">Perbarui kata sandi</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

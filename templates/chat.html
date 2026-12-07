@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% block title %}Chat dengan Wira Assistant{% endblock %}
+{% block content %}
+<section class="chat-page">
+  <div class="chat-shell">
+    <header class="chat-header">
+      <div class="chat-avatar">W</div>
+      <div>
+        <strong>Wira Assistant</strong>
+        <span class="chat-status-online"><i></i> Online · Asisten otomatis</span>
+      </div>
+      <a class="chat-header-action" href="https://wa.me/{{site.whatsapp_wa}}" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-8.8 8.4 9.5 9.5 0 0 1-4.1-.9L3 20l1.1-4a8.1 8.1 0 0 1-1-4 8.4 8.4 0 0 1 8.9-8.5 8.4 8.4 0 0 1 9 8Z"/><path d="M8 8.5c.8 2 2.5 3.7 4.5 4.5"/></svg>
+      </a>
+    </header>
+    <div class="chat-messages" id="chatMessages" aria-live="polite">
+      <div class="chat-day">Hari ini</div>
+      <div class="chat-row assistant">
+        <div class="chat-avatar small">W</div>
+        <div>
+          <div class="chat-bubble">Halo! Saya Wira Assistant. Tanya harga lampu & skotlet, minta rekomendasi sesuai kendaraan dan budget, cek paket, lokasi, atau cara booking.</div>
+          <time>Sekarang</time>
+        </div>
+      </div>
+    </div>
+    <form class="chat-composer" id="chatForm">
+      <textarea id="chatInput" rows="1" maxlength="1000" required placeholder="Ketik pesan..." aria-label="Pesan"></textarea>
+      <button type="submit" aria-label="Kirim pesan">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7Z"/><path d="M22 2 11 13"/></svg>
+      </button>
+    </form>
+  </div>
+</section>
+<script>
+(() => {
+  const form = document.getElementById('chatForm');
+  const input = document.getElementById('chatInput');
+  const messages = document.getElementById('chatMessages');
+  messages.scrollTop = messages.scrollHeight;
+
+  function escapeText(text) {
+    const span = document.createElement('span');
+    span.textContent = text;
+    return span.innerHTML;
+  }
+
+  // Link panjang (Google Maps, WhatsApp) ditampilkan sebagai tombol pendek yang bisa diklik.
+  function linkify(html) {
+    return html.replace(/https?:\/\/[^\s"'<]+/g, (url) => {
+      const clean = url.replace(/[.,)]+$/, '');
+      const tail = url.slice(clean.length);
+      let label = 'Buka tautan ↗';
+      if (/google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps/i.test(clean)) label = '📍 Buka di Google Maps ↗';
+      else if (/wa\.me|whatsapp\.com/i.test(clean)) label = '💬 Chat WhatsApp ↗';
+      return `<a class="chat-link" href="${clean}" target="_blank" rel="noopener noreferrer">${label}</a>${tail}`;
+    });
+  }
+
+  const showMlDebug = {{ 'true' if show_ml_debug else 'false' }};
+  const modeLabels = {faq: 'FAQ admin', ml: 'Model intent', llm: 'LLM', fallback: 'Dialihkan ke WhatsApp'};
+
+  function appendMessage(role, text, meta) {
+    const row = document.createElement('div');
+    row.className = `chat-row ${role}`;
+    const label = role === 'assistant' ? '<div class="chat-avatar small">W</div>' : '';
+    let info = '';
+    if (meta && showMlDebug && meta.intent) {
+      info = `<div class="chat-ml-meta">${escapeText(modeLabels[meta.mode] || meta.mode)} · intent: ${escapeText(meta.intent_label)} (${Math.round(meta.confidence * 100)}%)</div>`;
+    }
+    row.innerHTML = `${label}<div><div class="chat-bubble">${role === 'assistant' ? linkify(escapeText(text)) : escapeText(text)}</div>${info}<time>Sekarang</time></div>`;
+    messages.appendChild(row);
+    messages.scrollTop = messages.scrollHeight;
+    return row;
+  }
+
+  function setTyping(show) {
+    document.querySelector('.typing-row')?.remove();
+    if (!show) return;
+    const row = document.createElement('div');
+    row.className = 'chat-row assistant typing-row';
+    row.innerHTML = '<div class="chat-avatar small">W</div><div class="chat-bubble typing"><i></i><i></i><i></i></div>';
+    messages.appendChild(row);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  input.addEventListener('input', () => {
+    input.style.height = 'auto';
+    input.style.height = `${Math.min(input.scrollHeight, 120)}px`;
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    appendMessage('user', text);
+    input.value = '';
+    input.style.height = 'auto';
+    const button = form.querySelector('button');
+    button.disabled = true;
+    setTyping(true);
+    try {
+      const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content || '';
+      const response = await fetch('/chat', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken},
+        body: JSON.stringify({question: text})
+      });
+      const data = await response.json();
+      setTyping(false);
+      appendMessage('assistant', data.answer || data.error || 'Maaf, respons belum dapat diterima.', data);
+    } catch (error) {
+      setTyping(false);
+      appendMessage('assistant', 'Maaf, terjadi gangguan koneksi. Silakan coba lagi.');
+    } finally {
+      button.disabled = false;
+      input.focus();
+    }
+  });
+})();
+</script>
+{% endblock %}

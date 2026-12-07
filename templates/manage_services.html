@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% block title %}Kelola Layanan | Wira Custom{% endblock %}
+{% block content %}
+<section class="service-admin-page">
+  <div class="container">
+    {% include 'admin_breadcrumb.html' %}
+    <header class="service-admin-heading">
+      <span class="dashboard-kicker">PANEL OPERASIONAL</span>
+      <h1>Kelola katalog layanan</h1>
+      <p>Atur layanan yang tersedia, foto layanan, kisaran harga, kompatibilitas kendaraan, dan status publikasi katalog.</p>
+    </header>
+
+    <section class="service-admin-panel" aria-labelledby="add-service-heading">
+      <div class="service-admin-panel-heading">
+        <div>
+          <small>LAYANAN BARU</small>
+          <h2 id="add-service-heading">Tambah layanan</h2>
+        </div>
+      </div>
+      <form method="post" enctype="multipart/form-data" class="service-admin-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="service-admin-fields">
+          <div class="service-field">
+            <label for="service-name">Nama layanan</label>
+            <input id="service-name" name="nama" class="form-control" required>
+          </div>
+          <div class="service-field">
+            <label for="service-category">Kategori</label>
+            <select id="service-category" class="form-select" name="category_id" required>
+              {% for c in categories %}<option value="{{c.id}}">{{c.nama}}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="service-field service-field-wide">
+            <label for="service-description">Deskripsi</label>
+            <textarea id="service-description" name="deskripsi" class="form-control" rows="3" required></textarea>
+          </div>
+          <div class="service-field service-field-wide">
+            <label for="service-specification">Spesifikasi</label>
+            <textarea id="service-specification" name="spesifikasi" class="form-control" rows="3"></textarea>
+          </div>
+          <div class="service-field">
+            <label for="service-price-min">Harga minimum</label>
+            <input id="service-price-min" type="text" inputmode="numeric" name="harga_min" class="form-control" required>
+          </div>
+          <div class="service-field">
+            <label for="service-price-max">Harga maksimum</label>
+            <input id="service-price-max" type="text" inputmode="numeric" name="harga_max" class="form-control" required>
+          </div>
+          <div class="service-field">
+            <label for="service-duration">Durasi</label>
+            <input id="service-duration" name="durasi" class="form-control">
+          </div>
+          <div class="service-field">
+            <label for="service-warranty">Garansi</label>
+            <input id="service-warranty" name="garansi" class="form-control">
+          </div>
+          <div class="service-field service-field-wide">
+            <label for="service-photo">Foto layanan (opsional · PNG, JPG, JPEG, WEBP · maks 5 MB)</label>
+            <input id="service-photo" type="file" name="photo" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" class="form-control">
+          </div>
+          <div class="service-field service-field-wide">
+            <label>Kompatibilitas kendaraan (dipakai pada fitur Rekomendasi)</label>
+            <div class="compat-checkbox-grid">
+              {% for v in vehicles %}
+              <label class="compat-check-item">
+                <input type="checkbox" name="vehicle_ids" value="{{v.id}}" checked>
+                <span>{{v.jenis}} · {{v.merek}} {{v.model}}</span>
+              </label>
+              {% else %}
+              <span class="text-muted small">Belum ada data kendaraan.</span>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary service-submit">Tambah layanan</button>
+      </form>
+    </section>
+
+    <section class="service-admin-panel service-catalog-panel" aria-labelledby="service-catalog-heading">
+      <div class="service-admin-panel-heading">
+        <div>
+          <small>DAFTAR KATALOG</small>
+          <h2 id="service-catalog-heading">Layanan terdaftar</h2>
+        </div>
+        <span>{{services|length}} layanan</span>
+      </div>
+      <div class="table-responsive service-catalog-table-wrap">
+        <table class="table service-catalog-table">
+          <thead>
+            <tr><th>Layanan</th><th>Kategori</th><th>Kisaran harga</th><th>Status</th><th>Aksi</th></tr>
+          </thead>
+          <tbody>
+            {% for s in services %}
+            <tr>
+              <td data-label="Layanan">
+                <div class="service-row-title">
+                  {% if s.photo %}
+                  <img class="service-row-thumb" src="{{url_for('static',filename=s.photo)}}" alt="{{s.nama}}">
+                  {% else %}
+                  <span class="service-row-thumb-empty">NO IMG</span>
+                  {% endif %}
+                  <div>
+                    <strong>{{s.nama}}</strong>
+                    <small class="d-block text-muted">{{s.jumlah_kendaraan}} kendaraan kompatibel</small>
+                  </div>
+                </div>
+              </td>
+              <td data-label="Kategori">{{s.kategori}}</td>
+              <td data-label="Kisaran harga">Rp{{"{:,.0f}".format(s.harga_min).replace(",",".")}}–{{"{:,.0f}".format(s.harga_max).replace(",",".")}}</td>
+              <td data-label="Status"><span class="service-state {{'service-state-active' if s.status=='aktif' else 'service-state-inactive'}}">{{s.status|capitalize}}</span></td>
+              <td data-label="Aksi">
+                <div class="service-row-actions">
+                  <a class="btn btn-sm btn-outline-primary" href="{{url_for('edit_service',sid=s.id)}}">Edit</a>
+                  <form method="post" action="{{url_for('service_status',sid=s.id)}}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn btn-sm btn-outline-dark service-toggle">{{'Nonaktifkan' if s.status=='aktif' else 'Aktifkan'}}</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5"><div class="service-catalog-empty"><strong>Belum ada layanan</strong><span>Tambahkan layanan menggunakan formulir di atas.</span></div></td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</section>
+{% endblock %}

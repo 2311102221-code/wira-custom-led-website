@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% block title %}Data Kendaraan | Wira Custom{% endblock %}
+{% block content %}
+<section class="service-admin-page">
+  <div class="container">
+    {% include 'admin_breadcrumb.html' %}
+    <header class="service-admin-heading">
+      <span class="dashboard-kicker">PANEL OPERASIONAL</span>
+      <h1>Data kendaraan</h1>
+      <p>Kelola daftar motor dan mobil yang didukung untuk booking dan rekomendasi layanan.</p>
+    </header>
+
+    <section class="service-admin-panel" aria-labelledby="add-vehicle-heading">
+      <div class="service-admin-panel-heading">
+        <div>
+          <small>KENDARAAN BARU</small>
+          <h2 id="add-vehicle-heading">Tambah kendaraan</h2>
+        </div>
+      </div>
+      <form method="post" class="service-admin-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="service-admin-fields">
+          <div class="service-field">
+            <label for="vehicle-type">Jenis kendaraan</label>
+            <select id="vehicle-type" name="jenis" class="form-select">
+              <option value="Motor">Motor</option>
+              <option value="Mobil">Mobil</option>
+            </select>
+          </div>
+          <div class="service-field">
+            <label for="vehicle-brand">Merek</label>
+            <input id="vehicle-brand" name="merek" class="form-control" placeholder="Contoh: Honda" required>
+          </div>
+          <div class="service-field">
+            <label for="vehicle-model">Model / tipe</label>
+            <input id="vehicle-model" name="model" class="form-control" placeholder="Contoh: Vario 150" required>
+          </div>
+          <div class="service-field">
+            <label>Rentang tahun (opsional)</label>
+            <div class="d-flex gap-2">
+              <input name="tahun_awal" type="number" min="1980" max="2100" class="form-control" placeholder="Tahun awal">
+              <input name="tahun_akhir" type="number" min="1980" max="2100" class="form-control" placeholder="Tahun akhir">
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary service-submit">Tambah kendaraan</button>
+      </form>
+    </section>
+
+    <section class="service-admin-panel service-catalog-panel" aria-labelledby="vehicle-list-heading">
+      <div class="service-admin-panel-heading">
+        <div>
+          <small>DAFTAR KENDARAAN</small>
+          <h2 id="vehicle-list-heading">Kendaraan terdaftar</h2>
+        </div>
+        <span>{{vehicles|length}} kendaraan</span>
+      </div>
+      <div class="table-responsive service-catalog-table-wrap">
+        <table class="table service-catalog-table">
+          <thead>
+            <tr><th>Jenis</th><th>Merek</th><th>Model</th><th>Rentang tahun</th><th>Aksi</th></tr>
+          </thead>
+          <tbody>
+            {% for v in vehicles %}
+            <tr>
+              <td data-label="Jenis"><strong>{{v.jenis}}</strong></td>
+              <td data-label="Merek">{{v.merek}}</td>
+              <td data-label="Model">{{v.model}}</td>
+              <td data-label="Rentang tahun">{{v.tahun_awal or '-'}}–{{v.tahun_akhir or '-'}}</td>
+              <td data-label="Aksi">
+                <div class="service-row-actions">
+                  <details class="admin-inline-edit">
+                    <summary class="btn btn-sm btn-outline-primary">Edit</summary>
+                    <form method="post" action="{{url_for('vehicle_edit',vid=v.id)}}" class="admin-inline-form">
+                      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                      <div class="service-admin-fields">
+                        <div class="service-field">
+                          <label>Jenis</label>
+                          <select name="jenis" class="form-select form-select-sm">
+                            <option value="Motor" {{'selected' if v.jenis=='Motor'}}>Motor</option>
+                            <option value="Mobil" {{'selected' if v.jenis=='Mobil'}}>Mobil</option>
+                          </select>
+                        </div>
+                        <div class="service-field">
+                          <label>Merek</label>
+                          <input name="merek" class="form-control form-control-sm" value="{{v.merek}}" required>
+                        </div>
+                        <div class="service-field">
+                          <label>Model</label>
+                          <input name="model" class="form-control form-control-sm" value="{{v.model}}" required>
+                        </div>
+                        <div class="service-field">
+                          <label>Tahun awal – akhir</label>
+                          <div class="d-flex gap-2">
+                            <input name="tahun_awal" type="number" min="1980" max="2100" class="form-control form-control-sm" value="{{v.tahun_awal or ''}}" placeholder="Awal">
+                            <input name="tahun_akhir" type="number" min="1980" max="2100" class="form-control form-control-sm" value="{{v.tahun_akhir or ''}}" placeholder="Akhir">
+                          </div>
+                        </div>
+                      </div>
+                      <button type="submit" class="btn btn-sm btn-primary mt-2">Simpan</button>
+                    </form>
+                  </details>
+                  <form method="post" action="{{url_for('vehicle_delete',vid=v.id)}}" onsubmit="return confirm('Hapus kendaraan ini?')">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn btn-sm btn-outline-danger">Hapus</button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5"><div class="service-catalog-empty"><strong>Belum ada kendaraan</strong><span>Tambahkan kendaraan menggunakan formulir di atas.</span></div></td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</section>
+{% endblock %}

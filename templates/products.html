@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% block title %}Produk Lampu & Skotlet | Wira Custom{% endblock %}
+{% block content %}
+<section class="catalog-hero">
+  <div class="container catalog-heading">
+    <div>
+      <span class="section-kicker light">PRODUK & PAKET</span>
+      <h1><span>Lampu & skotlet</span><br>siap pasang.</h1>
+      <p>Harga barang, estimasi jasa pasang, dan total terima beres dalam satu tampilan. Pesan lewat WhatsApp atau langsung booking pemasangan.</p>
+    </div>
+    <div class="catalog-badge"><strong>{{jumlah.produk + jumlah.paket}}</strong><small>produk & paket</small></div>
+  </div>
+</section>
+
+<section class="catalog-section">
+  <div class="container">
+    <nav class="product-tabs" aria-label="Jenis katalog">
+      <a href="{{url_for('products_page', jenis='produk')}}" class="{{'active' if jenis!='paket'}}">Produk satuan <span>{{jumlah.produk}}</span></a>
+      <a href="{{url_for('products_page', jenis='paket')}}" class="{{'active' if jenis=='paket'}}">Paket terima beres <span>{{jumlah.paket}}</span></a>
+    </nav>
+
+    <form class="catalog-filter row g-3 align-items-end">
+      <input type="hidden" name="jenis" value="{{jenis}}">
+      <div class="col-md-6 col-lg-3">
+        <label for="f-q">Cari</label>
+        <input id="f-q" class="form-control" name="q" value="{{cari}}" placeholder="mis. projie, carbon, H4">
+      </div>
+      <div class="col-6 col-lg-2">
+        <label for="f-lini">Lini</label>
+        <select id="f-lini" class="form-select" name="lini">
+          <option value="">Semua</option>
+          {% for x in ['Lampu','Skotlet'] %}<option {{'selected' if lini==x}}>{{x}}</option>{% endfor %}
+        </select>
+      </div>
+      {% if jenis != 'paket' %}
+      <div class="col-6 col-lg-3">
+        <label for="f-kat">Kategori</label>
+        <select id="f-kat" class="form-select" name="kategori">
+          <option value="">Semua kategori</option>
+          {% for grp in kategori_list|groupby('lini') %}
+          <optgroup label="{{grp.grouper}}">
+            {% for k in grp.list %}<option value="{{k.kategori}}" {{'selected' if kategori==k.kategori}}>{{k.kategori}} ({{k.n}})</option>{% endfor %}
+          </optgroup>
+          {% endfor %}
+        </select>
+      </div>
+      {% endif %}
+      <div class="col-6 col-lg-2">
+        <label for="f-kend">Kendaraan</label>
+        <select id="f-kend" class="form-select" name="kendaraan">
+          <option value="">Semua</option>
+          {% for x in ['Motor','Mobil'] %}<option {{'selected' if kendaraan==x}}>{{x}}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-6 col-lg-2">
+        <label for="f-urut">Urutkan</label>
+        <select id="f-urut" class="form-select" name="urut">
+          <option value="">Kategori</option>
+          <option value="murah" {{'selected' if urut=='murah'}}>Termurah</option>
+          <option value="mahal" {{'selected' if urut=='mahal'}}>Termahal</option>
+        </select>
+      </div>
+      <div class="col-12 d-flex gap-2 justify-content-end">
+        {% if cari or lini or kategori or kendaraan or urut %}<a class="btn btn-link" href="{{url_for('products_page', jenis=jenis)}}">Reset filter</a>{% endif %}
+        <button class="catalog-filter-button product-filter-btn">Terapkan filter ↗</button>
+      </div>
+    </form>
+
+    <p class="product-count">{{rows|length}} {{'paket' if jenis=='paket' else 'produk'}} ditemukan</p>
+
+    <div class="row g-4">
+      {% for p in rows %}
+      {% set is_paket = jenis == 'paket' %}
+      {% set total = p.harga_paket if is_paket else p.harga_jual + p.jasa %}
+      <div class="col-sm-6 col-lg-4">
+        <article class="product-card">
+          <div class="product-photo">
+            <img src="{{produk_img(p, is_paket)}}" alt="{{p.nama}}" loading="lazy">
+            <span class="product-chip">{{('Paket ' ~ p.lini) if is_paket else p.kategori}}</span>
+            {% if not is_paket %}
+              {% if p.stok <= 0 %}<span class="product-stock out">Stok habis</span>
+              {% elif p.stok <= 5 %}<span class="product-stock low">Sisa {{p.stok}}</span>
+              {% else %}<span class="product-stock">Tersedia</span>{% endif %}
+            {% endif %}
+          </div>
+          <div class="product-body">
+            <small class="product-code">{{p.kode}} · {{p.kendaraan}}</small>
+            <h2>{{p.nama}}</h2>
+            <p>{{p.rincian if is_paket else p.spesifikasi}}</p>
+            {% if not is_paket and p.peruntukan %}<p class="product-for">Cocok untuk: {{p.peruntukan}}</p>{% endif %}
+            <dl class="product-price">
+              {% if is_paket %}
+                {% if p.harga_normal > p.harga_paket %}<div><dt>Harga normal</dt><dd><s>Rp{{"{:,.0f}".format(p.harga_normal).replace(",",".")}}</s></dd></div>{% endif %}
+                <div><dt>Estimasi pengerjaan</dt><dd>{{p.waktu or 'Konsultasi'}}</dd></div>
+              {% else %}
+                <div><dt>Harga barang</dt><dd>Rp{{"{:,.0f}".format(p.harga_jual).replace(",",".")}}</dd></div>
+                <div><dt>Jasa pasang (± {{p.waktu or 'konsultasi'}})</dt><dd>Rp{{"{:,.0f}".format(p.jasa).replace(",",".")}}</dd></div>
+              {% endif %}
+              <div class="product-total"><dt>{{'Harga paket' if is_paket else 'Total terima beres'}}</dt><dd>Rp{{"{:,.0f}".format(total).replace(",",".")}}</dd></div>
+            </dl>
+            <div class="product-actions">
+              <a class="product-btn primary" href="{{wa_order_link(p.nama, p.kode)}}" target="_blank" rel="noopener">Pesan via WhatsApp ↗</a>
+              {% if service_ids.get(p.kode_jasa) %}
+              <a class="product-btn" href="{{url_for('service_detail', sid=service_ids[p.kode_jasa])}}">Booking pasang</a>
+              {% endif %}
+            </div>
+          </div>
+        </article>
+      </div>
+      {% else %}
+      <div class="col-12"><div class="catalog-empty">Belum ada produk yang cocok dengan filter. <a href="{{url_for('products_page', jenis=jenis)}}">Reset filter</a></div></div>
+      {% endfor %}
+    </div>
+    <p class="product-disclaimer">Harga dapat berubah sesuai kondisi kendaraan. Gambar berlabel "ILUSTRASI" adalah gambar kategori, bukan foto produk asli. Bingung memilih? Coba <a href="{{url_for('recommend')}}">Rekomendasi</a> atau <a href="{{url_for('chat')}}">tanya Wira Assistant</a>.</p>
+  </div>
+</section>
+{% endblock %}

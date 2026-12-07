@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Pengaturan Bengkel | Wira Custom{% endblock %}
+{% block content %}
+<section class="service-admin-page">
+  <div class="container">
+    {% include 'admin_breadcrumb.html' %}
+    <header class="service-admin-heading">
+      <span class="dashboard-kicker">PANEL OPERASIONAL</span>
+      <h1>Pengaturan bengkel</h1>
+      <p>Atur informasi resmi bengkel. Data ini langsung digunakan pada halaman Kontak, footer, dashboard, dan chatbot.</p>
+    </header>
+
+    <section class="service-admin-panel" aria-labelledby="settings-heading">
+      <div class="service-admin-panel-heading">
+        <div>
+          <small>SINGLE SOURCE OF TRUTH</small>
+          <h2 id="settings-heading">Identitas & operasional</h2>
+        </div>
+      </div>
+      <form method="post" class="service-admin-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="service-admin-fields">
+          <div class="service-field">
+            <label for="set-nama">Nama bengkel</label>
+            <input id="set-nama" name="nama_bengkel" class="form-control" value="{{s.nama_bengkel}}" required>
+          </div>
+          <div class="service-field">
+            <label for="set-kota">Wilayah / kota singkat</label>
+            <input id="set-kota" name="kota" class="form-control" value="{{s.kota}}" placeholder="Contoh: Wiradadi, Sokaraja">
+          </div>
+          <div class="service-field service-field-wide">
+            <label for="set-alamat">Alamat lengkap bengkel</label>
+            <textarea id="set-alamat" name="alamat" class="form-control" rows="2" required>{{s.alamat}}</textarea>
+          </div>
+          <div class="service-field">
+            <label for="set-wa">Nomor WhatsApp</label>
+            <input id="set-wa" name="whatsapp" class="form-control" value="{{s.whatsapp}}" placeholder="0812-1522-1829" required>
+          </div>
+          <div class="service-field">
+            <label for="set-ambang">Ambang booking padat per hari</label>
+            <input id="set-ambang" type="number" min="1" name="ambang_booking_padat" class="form-control" value="{{s.ambang_booking_padat_int}}" required>
+          </div>
+          <div class="service-field service-field-wide">
+            <label for="set-jam">Jam operasional</label>
+            <input id="set-jam" name="jam_buka" class="form-control" value="{{s.jam_buka}}" placeholder="Contoh: Senin–Sabtu, 09.00–17.00 WIB">
+          </div>
+          <div class="service-field service-field-wide">
+            <label for="set-maps">Tautan Google Maps (opsional)</label>
+            <input id="set-maps" type="url" name="maps_url" class="form-control" value="{{s.maps_url}}" placeholder="https://maps.google.com/...">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary service-submit">Simpan pengaturan</button>
+      </form>
+    </section>
+  </div>
+</section>
+{% endblock %}

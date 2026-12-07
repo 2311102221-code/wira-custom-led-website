@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Moderasi Ulasan | Wira Custom{% endblock %}
+{% block content %}
+<section class="dashboard-page">
+  <div class="container">
+    {% include 'admin_breadcrumb.html' %}
+    <div class="dashboard-heading">
+      <div>
+        <span class="dashboard-kicker">OWNER / CUSTOMER FEEDBACK</span>
+        <h1>Moderasi ulasan.</h1>
+        <p>Tinjau rating dan komentar pelanggan sebelum ditampilkan di website.</p>
+      </div>
+      <a class="dashboard-primary-action" href="{{url_for('dashboard')}}">Kembali dashboard <span>↗</span></a>
+    </div>
+
+    <div class="dashboard-metrics moderation-metrics">
+      <article><span class="metric-icon">01</span><small>Total ulasan</small><strong>{{reviews|length}}</strong><p>Semua komentar masuk</p></article>
+      <article class="metric-accent"><span class="metric-icon">02</span><small>Menunggu tinjauan</small><strong>{{reviews|selectattr('status','equalto','menunggu')|list|length}}</strong><p>Belum dipublikasikan</p></article>
+      <article><span class="metric-icon">03</span><small>Disetujui</small><strong>{{reviews|selectattr('status','equalto','disetujui')|list|length}}</strong><p>Tampil di website</p></article>
+    </div>
+
+    <div class="dashboard-panel moderation-panel">
+      <div class="dashboard-panel-heading">
+        <div><small>Feedback pelanggan</small><h2>Daftar ulasan</h2></div>
+      </div>
+      <div class="table-responsive">
+        <table class="dashboard-table moderation-table">
+          <thead><tr><th>Pelanggan</th><th>Layanan</th><th>Rating</th><th>Komentar</th><th>Status / aksi</th></tr></thead>
+          <tbody>
+          {% for r in reviews %}
+          <tr>
+            <td><strong>{{r.nama}}</strong></td>
+            <td>{{r.layanan}}</td>
+            <td><span class="review-rating">★ {{r.rating}}/5</span></td>
+            <td class="review-comment">{{r.komentar}}</td>
+            <td>
+              <span class="dashboard-status review-status-{{r.status}}">{{r.status}}</span>
+              <form method="post" action="{{url_for('review_status',rid=r.id)}}" class="review-actions">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" name="status" value="disetujui">Setujui</button>
+                <button type="submit" name="status" value="ditolak">Tolak</button>
+              </form>
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="dashboard-empty">Belum ada ulasan.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

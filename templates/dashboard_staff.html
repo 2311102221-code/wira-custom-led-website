@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard Operasional | Wira Custom{% endblock %}
+{% block content %}
+<section class="dashboard-page">
+  <div class="container">
+    <div class="dashboard-heading">
+      <div>
+        <span class="dashboard-kicker">{{me.role.upper()}} / OVERVIEW</span>
+        <h1>Ringkasan operasional.</h1>
+        <p>Selamat bekerja, <strong>{{me.nama}}</strong>. Pantau aktivitas bengkel dari satu tempat.</p>
+      </div>
+    </div>
+    {% include 'admin_breadcrumb.html' %}
+
+    <div class="dashboard-workspace">
+      <aside class="dashboard-sidebar" aria-label="Menu operasional">
+        <span>MENU OPERASIONAL</span>
+        <nav>
+          <a href="{{url_for('manage_products')}}">Produk & paket</a>
+          <a href="{{url_for('photo_quick')}}">Foto cepat produk</a>
+          <a href="{{url_for('manage_services')}}">Katalog jasa</a>
+          <a href="{{url_for('manage_gallery')}}">Galeri</a>
+          <a href="{{url_for('manage_bookings')}}">Booking</a>
+          <a href="{{url_for('moderate_reviews')}}">Moderasi ulasan</a>
+          <a href="{{url_for('faq_admin')}}">Tambah FAQ Chatbot</a>
+          <a href="{{url_for('customers')}}">Pelanggan</a>
+          <a href="{{url_for('vehicle_admin')}}">Kendaraan</a>
+          <a href="{{url_for('manual_transaction')}}">Transaksi</a>
+          {% if me.role=='owner' %}
+          <a href="{{url_for('report')}}">Laporan & analitik</a>
+          <a href="{{url_for('accounts')}}">Akun admin</a>
+          <a href="{{url_for('model_page')}}">Model ML</a>
+          <a href="{{url_for('audit_page')}}">Audit log</a>
+          {% endif %}
+          <a href="{{url_for('settings_admin')}}">Pengaturan bengkel</a>
+          <a href="{{url_for('profile')}}">Profil & kata sandi</a>
+        </nav>
+      </aside>
+
+      <div class="dashboard-main" data-booking-stats-url="{{url_for('dashboard_booking_stats')}}">
+        <div class="dashboard-metrics">
+          <article class="booking-load-card {{'metric-booking-busy' if summary.hari_ini >= summary.ambang_booking_padat else 'metric-booking-quiet'}}">
+            <span class="metric-icon">01</span>
+            <small>Total Booking Hari Ini</small>
+            <strong data-booking-today-count aria-live="polite">{{summary.hari_ini}}</strong>
+            <p><span class="booking-load-indicator" data-booking-load-label>{{'Ramai' if summary.hari_ini >= summary.ambang_booking_padat else 'Aman'}}</span> · Ambang ramai <span data-booking-threshold>{{summary.ambang_booking_padat}}</span> booking/hari</p>
+          </article>
+          <article><span class="metric-icon">02</span><small>Total Booking</small><strong data-booking-total aria-live="polite">{{summary.booking}}</strong><p>Semua pesanan tercatat</p></article>
+          <article class="metric-accent"><span class="metric-icon">03</span><small>Menunggu Konfirmasi</small><strong>{{summary.menunggu}}</strong><p>Menunggu tindak lanjut</p></article>
+          <article><span class="metric-icon">04</span><small>Layanan aktif</small><strong>{{summary.layanan}}</strong><p>Siap dipilih pelanggan</p></article>
+          <article><span class="metric-icon">05</span><small>Pelanggan</small><strong>{{summary.user}}</strong><p>Akun terdaftar</p></article>
+        </div>
+        {% if me.role=='owner' %}
+        <div class="revenue-strip"><div><small>TRANSAKSI TERCATAT</small><strong>Rp{{"{:,.0f}".format(summary.pendapatan).replace(",",".")}}</strong></div><span>Akumulasi pendapatan</span></div>
+        {% if forecast %}
+        {% include 'forecast_panel.html' %}
+        {% endif %}
+        {% endif %}
+
+        <div class="dashboard-panel" id="aktivitas-booking">
+          <div class="dashboard-panel-heading"><div><small>Aktivitas terbaru</small><h2>Booking masuk</h2></div><a href="{{url_for('manage_bookings')}}">Lihat semua ↗</a></div>
+          <div class="table-responsive">
+            <table class="dashboard-table">
+              <thead><tr><th>Pelanggan</th><th>Layanan</th><th>Kendaraan</th><th>Jadwal</th><th>Status</th></tr></thead>
+              <tbody>
+              {% for b in latest %}
+              <tr><td><strong>{{b.pelanggan}}</strong></td><td>{{b.layanan}}</td><td>{{b.kendaraan}}</td><td>{{b.tanggal}} · {{b.jam}}</td><td><span class="dashboard-status status-{{b.status}}">{{b.status|booking_status_label}}</span></td></tr>
+              {% else %}<tr><td colspan="5" class="dashboard-empty">Belum ada data booking.</td></tr>{% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {% if me.role=='owner' %}
+        <div class="dashboard-panel dashboard-top-services">
+          <div class="dashboard-panel-heading"><div><small>Pencapaian layanan</small><h2>Transaksi terbanyak</h2></div></div>
+          {% for x in top %}
+          <div class="top-service-row"><span>{{'%02d'|format(loop.index)}}</span><strong>{{x.nama}}</strong><b>{{x.jumlah}} transaksi</b></div>
+          {% else %}<p class="dashboard-empty">Belum ada transaksi.</p>{% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}{% if forecast %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>{% endif %}{% endblock %}

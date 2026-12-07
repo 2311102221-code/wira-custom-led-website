@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% block title %}Edit Layanan | Wira Custom{% endblock %}
+{% block content %}
+<section class="service-admin-page">
+  <div class="container">
+    {% include 'admin_breadcrumb.html' %}
+    <header class="service-admin-heading">
+      <span class="dashboard-kicker">PANEL OPERASIONAL</span>
+      <h1>Edit layanan: {{s.nama}}</h1>
+      <p>Perbarui informasi, harga, foto, dan daftar kendaraan yang kompatibel dengan layanan ini.</p>
+    </header>
+
+    <section class="service-admin-panel">
+      <div class="service-admin-panel-heading">
+        <div>
+          <small>PERBARUI LAYANAN</small>
+          <h2>Detail layanan #{{'%02d'|format(s.id)}}</h2>
+        </div>
+        <a class="btn btn-sm btn-outline-secondary" href="{{url_for('manage_services')}}">← Kembali ke daftar</a>
+      </div>
+      <form method="post" enctype="multipart/form-data" class="service-admin-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="service-admin-fields">
+          <div class="service-field">
+            <label for="edit-service-name">Nama layanan</label>
+            <input id="edit-service-name" name="nama" class="form-control" value="{{s.nama}}" required>
+          </div>
+          <div class="service-field">
+            <label for="edit-service-category">Kategori</label>
+            <select id="edit-service-category" class="form-select" name="category_id" required>
+              {% for c in categories %}
+              <option value="{{c.id}}" {{'selected' if c.id==s.category_id}}>{{c.nama}}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="service-field service-field-wide">
+            <label for="edit-service-description">Deskripsi</label>
+            <textarea id="edit-service-description" name="deskripsi" class="form-control" rows="3" required>{{s.deskripsi}}</textarea>
+          </div>
+          <div class="service-field service-field-wide">
+            <label for="edit-service-specification">Spesifikasi</label>
+            <textarea id="edit-service-specification" name="spesifikasi" class="form-control" rows="3">{{s.spesifikasi or ''}}</textarea>
+          </div>
+          <div class="service-field">
+            <label for="edit-service-price-min">Harga minimum</label>
+            <input id="edit-service-price-min" type="text" inputmode="numeric" name="harga_min" class="form-control" value="{{s.harga_min}}" required>
+          </div>
+          <div class="service-field">
+            <label for="edit-service-price-max">Harga maksimum</label>
+            <input id="edit-service-price-max" type="text" inputmode="numeric" name="harga_max" class="form-control" value="{{s.harga_max}}" required>
+          </div>
+          <div class="service-field">
+            <label for="edit-service-duration">Durasi</label>
+            <input id="edit-service-duration" name="durasi" class="form-control" value="{{s.durasi or ''}}">
+          </div>
+          <div class="service-field">
+            <label for="edit-service-warranty">Garansi</label>
+            <input id="edit-service-warranty" name="garansi" class="form-control" value="{{s.garansi or ''}}">
+          </div>
+          <div class="service-field service-field-wide">
+            <label for="edit-service-photo">Foto layanan (PNG, JPG, JPEG, WEBP · maks 5 MB)</label>
+            {% if s.photo %}
+            <div class="edit-photo-preview mb-2">
+              <img src="{{url_for('static',filename=s.photo)}}" alt="{{s.nama}}">
+              <label class="compat-check-item mt-2">
+                <input type="checkbox" name="remove_photo" value="1">
+                <span>Hapus foto saat ini</span>
+              </label>
+            </div>
+            {% endif %}
+            <input id="edit-service-photo" type="file" name="photo" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" class="form-control">
+          </div>
+          <div class="service-field service-field-wide">
+            <label>Kompatibilitas kendaraan</label>
+            <div class="compat-checkbox-grid">
+              {% for v in vehicles %}
+              <label class="compat-check-item">
+                <input type="checkbox" name="vehicle_ids" value="{{v.id}}" {{'checked' if v.id in compat_ids}}>
+                <span>{{v.jenis}} · {{v.merek}} {{v.model}}</span>
+              </label>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+        <div class="d-flex gap-2 mt-3">
+          <button type="submit" class="btn btn-primary">Simpan perubahan</button>
+          <a href="{{url_for('manage_services')}}" class="btn btn-outline-secondary">Batal</a>
+        </div>
+      </form>
+    </section>
+  </div>
+</section>
+{% endblock %}

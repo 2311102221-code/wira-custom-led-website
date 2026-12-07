@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Jasa Pemasangan & Wrapping | Wira Custom{% endblock %}
+{% block content %}
+<section class="catalog-hero">
+  <div class="container catalog-heading">
+    <div>
+      <span class="section-kicker light">LAYANAN BENGKEL</span>
+      <h1><span>Jasa pemasangan</span><br>& wrapping.</h1>
+      <p>Ongkos pasang dan estimasi waktu pengerjaan. Pilih jasa lalu booking jadwal kunjunganmu.</p>
+    </div>
+    <div class="catalog-badge"><strong>{{services|length}}</strong><small>jasa pemasangan</small></div>
+  </div>
+</section>
+<section class="catalog-section">
+  <div class="container">
+    <a class="services-to-products" href="{{url_for('products_page')}}">
+      <span><b>Cari barangnya?</b> Lampu, skotlet, dan paket terima beres ada di halaman Produk.</span>
+      <strong>Lihat {{jumlah_produk}} produk →</strong>
+    </a>
+    <form class="catalog-filter row g-3 align-items-end">
+      <div class="col-md-5">
+        <label>Kategori jasa</label>
+        <select class="form-select" name="kategori">
+          <option value="">Semua kategori</option>
+          {% for c in categories %}<option value="{{c.id}}" {{'selected' if selected==c.id|string}}>{{c.nama}}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="col-md-5">
+        <label>Harga maksimal</label>
+        <div class="catalog-price-input"><span>Rp</span><input class="form-control" name="maks" type="text" inputmode="numeric" value="{{maxp}}" placeholder="500.000"></div>
+      </div>
+      <div class="col-md-2"><button class="catalog-filter-button">Terapkan filter ↗</button></div>
+    </form>
+    <div class="row g-4 catalog-grid">
+      {% for s in services %}
+      <div class="col-md-6 col-lg-4">
+        <article class="catalog-card">
+          <div class="catalog-card-top"><span class="catalog-category">{{s.kategori}}</span><span class="catalog-number">#{{'%02d'|format(s.id)}}</span></div>
+          <div class="catalog-card-photo"><img src="{{service_img(s)}}" alt="{{s.nama}}" loading="lazy"></div>
+          <h2>{{s.nama}}</h2>
+          <p>{{s.deskripsi}}</p>
+          <div class="catalog-duration"><small>Estimasi waktu</small><strong>{{s.durasi or 'Konsultasi'}}</strong></div>
+          <div class="catalog-card-bottom">
+            <div><small>Mulai dari</small><strong>Rp{{"{:,.0f}".format(s.harga_min).replace(",",".")}}</strong></div>
+            <a href="{{url_for('service_detail',sid=s.id)}}">Lihat detail <span>↗</span></a>
+          </div>
+        </article>
+      </div>
+      {% else %}
+      <div class="col-12"><div class="catalog-empty">Belum ada layanan yang cocok dengan filter.</div></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

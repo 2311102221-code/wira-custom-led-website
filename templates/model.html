@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% block title %}Model Machine Learning | Wira Custom{% endblock %}
+{% block content %}
+{% set cb = m.chatbot %}{% set rk = m.rekomendasi %}{% set pb = m.prediksi_booking %}
+<section class="dashboard-page">
+  <div class="container">
+    {% include 'admin_breadcrumb.html' %}
+    <div class="dashboard-heading">
+      <div>
+        <span class="dashboard-kicker">OWNER / MACHINE LEARNING</span>
+        <h1>Model machine learning.</h1>
+        <p>Kinerja chatbot, sistem rekomendasi, dan prediksi booking. Terakhir dilatih {{m.dilatih_pada|replace('T',' ')}}.</p>
+      </div>
+      <a class="dashboard-primary-action" href="{{url_for('dashboard')}}">Kembali dashboard <span>↗</span></a>
+    </div>
+
+    <div class="dashboard-metrics model-metrics">
+      <article class="metric-accent"><span class="metric-icon">01</span><small>Chatbot · akurasi intent</small><strong>{{"%.1f"|format(cb.akurasi_uji*100)}}%</strong><p>{{cb.model_terpilih}} · macro-F1 {{"%.3f"|format(cb.macro_f1_uji)}} pada {{cb.jumlah_data_uji_manual}} pertanyaan uji</p></article>
+      <article><span class="metric-icon">02</span><small>Rekomendasi · NDCG@5</small><strong>{{"%.3f"|format(rk.varian[rk.model_aktif].ndcg)}}</strong><p>Precision@5 {{"%.2f"|format(rk.varian[rk.model_aktif].precision)}} · Recall@5 {{"%.2f"|format(rk.varian[rk.model_aktif].recall)}}</p></article>
+      {% set fc_model = pb.perbandingan_uji[pb.model_terpilih ~ ' (model)'] %}
+      <article><span class="metric-icon">03</span><small>Prediksi booking · MAPE</small><strong>{{"%.1f"|format(fc_model.MAPE)}}%</strong><p>{{pb.model_terpilih}} · MAE {{fc_model.MAE}} booking/minggu</p></article>
+    </div>
+
+    <div class="model-data-note"><b>Sumber data.</b> {{m.catatan_data}}</div>
+
+    {% if forecast %}{% include 'forecast_panel.html' %}{% endif %}
+
+    <div class="model-grid">
+      <div class="dashboard-panel">
+        <div class="dashboard-panel-heading"><div><small>Prediksi booking</small><h2>Perbandingan dengan baseline</h2></div></div>
+        <p class="model-help">Diuji pada {{pb.minggu_uji}} minggu terakhir ({{pb.periode[0]}} s.d. {{pb.periode[1]}}, {{pb.jumlah_minggu}} minggu total). Semakin kecil semakin baik.</p>
+        <div class="table-responsive"><table class="dashboard-table">
+          <thead><tr><th>Metode</th><th>MAE</th><th>RMSE</th><th>MAPE</th></tr></thead>
+          <tbody>{% for name, v in pb.perbandingan_uji.items() %}
+            <tr class="{{'model-row-best' if '(model)' in name}}"><td><strong>{{name}}</strong></td><td>{{v.MAE}}</td><td>{{v.RMSE}}</td><td>{{v.MAPE}}%</td></tr>
+          {% endfor %}</tbody>
+        </table></div>
+        <small class="model-subhead">Fitur paling berpengaruh</small>
+        {% for k, v in pb.pengaruh_fitur.items() %}{% if loop.index <= 6 %}
+        <div class="model-bar"><span>{{k|replace('_',' ')}}</span><i style="--w: {{ [v|abs * 300, 100]|min }}%"></i><b>{{"%.3f"|format(v)}}</b></div>
+        {% endif %}{% endfor %}
+      </div>
+
+      <div class="dashboard-panel">
+        <div class="dashboard-panel-heading"><div><small>Sistem rekomendasi · K = {{rk.k}}</small><h2>Uji {{rk.jumlah_skenario_uji}} skenario kebutuhan</h2></div></div>
+        <p class="model-help">{{rk.jumlah_item}} item katalog (produk + paket). Item relevan per skenario ditentukan manual dari katalog.</p>
+        <div class="table-responsive"><table class="dashboard-table">
+          <thead><tr><th>Varian</th><th>P@5</th><th>R@5</th><th>NDCG@5</th><th>MRR</th></tr></thead>
+          <tbody>{% for name, v in rk.varian.items() %}
+            <tr class="{{'model-row-best' if name == rk.model_aktif}}"><td><strong>{{name}}</strong></td><td>{{"%.2f"|format(v.precision)}}</td><td>{{"%.2f"|format(v.recall)}}</td><td>{{"%.3f"|format(v.ndcg)}}</td><td>{{"%.2f"|format(v.mrr)}}</td></tr>
+          {% endfor %}</tbody>
+        </table></div>
+        <p class="model-help">Permintaan rekomendasi tercatat di aplikasi: <b>{{stats.rekomendasi}}</b></p>
+      </div>
+    </div>
+
+    <div class="model-grid">
+      <div class="dashboard-panel">
+        <div class="dashboard-panel-heading"><div><small>Chatbot · {{cb.jumlah_intent}} intent · {{cb.jumlah_data_latih}} data latih</small><h2>Kinerja per intent</h2></div></div>
+        <p class="model-help">Model dipilih lewat validasi silang per template (macro-F1):
+          {% for name, v in cb.cv_macro_f1.items() %}{{name}} {{"%.3f"|format(v)}}{{ ', ' if not loop.last }}{% endfor %}.
+          Pada ambang keyakinan {{(cb.ambang_keyakinan*100)|int}}%, {{"%.0f"|format(cb.cakupan_di_atas_ambang*100)}}% pertanyaan dijawab otomatis dengan akurasi {{"%.1f"|format(cb.akurasi_di_atas_ambang*100)}}%; sisanya dialihkan ke WhatsApp.</p>
+        <div class="table-responsive"><table class="dashboard-table compact">
+          <thead><tr><th>Intent</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead>
+          <tbody>{% for k, v in cb.per_intent.items() %}
+            <tr><td><strong>{{intent_labels.get(k, k)}}</strong></td><td>{{"%.2f"|format(v.precision)}}</td><td>{{"%.2f"|format(v.recall)}}</td><td>{{"%.2f"|format(v['f1-score'])}}</td></tr>
+          {% endfor %}</tbody>
+        </table></div>
+      </div>
+
+      <div class="dashboard-panel">
+        <div class="dashboard-panel-heading"><div><small>Chatbot di aplikasi · {{stats.chat}} pesan</small><h2>Perlu perhatian</h2></div></div>
+        <small class="model-subhead">Salah prediksi pada data uji</small>
+        {% for s in cb.salah_prediksi %}
+        <div class="model-chatlog"><q>{{s.text}}</q><span>asli: {{intent_labels.get(s.asli, s.asli)}} → prediksi: {{intent_labels.get(s.prediksi, s.prediksi)}} ({{"%.0f"|format(s.keyakinan*100)}}%)</span></div>
+        {% else %}<p class="dashboard-empty">Tidak ada kesalahan pada data uji.</p>{% endfor %}
+        <small class="model-subhead">Pertanyaan pelanggan yang dialihkan (keyakinan rendah)</small>
+        {% for l in low_conf %}
+        <div class="model-chatlog"><q>{{l.pertanyaan}}</q><span>{{l.created_at}} · tebakan: {{intent_labels.get(l.intent, l.intent)}} ({{"%.0f"|format((l.keyakinan or 0)*100)}}%) · {{l.mode}}</span></div>
+        {% else %}<p class="dashboard-empty">Belum ada. Pertanyaan yang tidak dipahami model akan muncul di sini sebagai bahan tambahan FAQ/data latih.</p>{% endfor %}
+        {% if intent_counts %}
+        <small class="model-subhead">Topik yang paling sering ditanyakan</small>
+        {% for r in intent_counts %}{% if loop.index <= 6 %}
+        <div class="model-bar"><span>{{intent_labels.get(r.intent, r.intent)}}</span><i style="--w: {{ (r.n / intent_counts[0].n * 100)|round }}%"></i><b>{{r.n}}</b></div>
+        {% endif %}{% endfor %}
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="model-workbench">
+      <div class="dashboard-panel">
+        <div class="dashboard-panel-heading"><div><small>Riwayat</small><h2>Versi model</h2></div></div>
+        <div class="table-responsive"><table class="dashboard-table compact">
+          <thead><tr><th>Versi</th><th>Waktu</th><th>Model</th><th>Metrik</th></tr></thead>
+          <tbody>{% for v in versions %}
+            <tr><td><strong>{{v.versi}}</strong>{% if v.active %} <span class="model-live">aktif</span>{% endif %}</td><td>{{v.trained_at}}</td><td>{{v.algoritma}}</td><td>{{v.metrik}}</td></tr>
+          {% endfor %}</tbody>
+        </table></div>
+      </div>
+      <aside class="model-action-card">
+        <span class="model-action-label">PERAWATAN MODEL</span>
+        <h2>Latih ulang model</h2>
+        <p>Melatih ulang chatbot dan prediksi booking, lalu mengevaluasi ulang rekomendasi. Booking riil dari aplikasi ({{stats.booking_riil}} tercatat) ikut dipakai untuk prediksi. Proses ± 15 detik.</p>
+        <div class="model-warning">Ganti file di <code>dataset/generated</code> dengan data riil bengkel (format kolom sama) agar hasil makin akurat.</div>
+        <form method="post" action="{{url_for('retrain')}}" onsubmit="this.querySelector('button').disabled=true;this.querySelector('button').firstChild.textContent='Sedang melatih… ';">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="dashboard-primary-action" type="submit">Latih ulang sekarang <span>↗</span></button>
+        </form>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>{% endblock %}

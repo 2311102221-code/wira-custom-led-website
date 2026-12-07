@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}Laporan & Analitik{% endblock %}
+{% block content %}
+<section class="report-page">
+  <div class="container">
+    {% include 'admin_breadcrumb.html' %}
+    <header class="report-heading">
+      <div>
+        <span class="eyebrow blue">OWNER / INSIGHT</span>
+        <h1>Laporan operasional</h1>
+        <p>Ringkasan berdasarkan transaksi yang tercatat di aplikasi.</p>
+      </div>
+      <a class="report-export" href="{{url_for('export_csv')}}">Ekspor CSV / Excel <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <section class="report-panel" aria-labelledby="report-services-title">
+      <div class="report-panel-heading">
+        <div>
+          <span>RINGKASAN</span>
+          <h2 id="report-services-title">Rekap per layanan</h2>
+        </div>
+        <p>Jumlah transaksi dan pendapatan tercatat untuk tiap layanan.</p>
+      </div>
+      <div class="table-responsive">
+        <table class="table report-table">
+          <thead>
+            <tr><th scope="col">Layanan</th><th scope="col">Transaksi</th><th scope="col">Pendapatan tercatat</th></tr>
+          </thead>
+          <tbody>
+            {% for x in by %}
+            <tr>
+              <td class="report-service-name">{{x.nama}}</td>
+              <td><span class="report-count">{{x.jumlah}}</span></td>
+              <td class="report-amount">Rp{{"{:,.0f}".format(x.pendapatan).replace(",",".")}}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="3" class="report-empty">Belum ada transaksi untuk dianalisis.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="report-panel" aria-labelledby="report-transactions-title">
+      <div class="report-panel-heading">
+        <div>
+          <span>RIWAYAT</span>
+          <h2 id="report-transactions-title">Detail transaksi</h2>
+        </div>
+        <p>Daftar transaksi terbaru yang tercatat di aplikasi.</p>
+      </div>
+      <div class="table-responsive">
+        <table class="table report-table">
+          <thead>
+            <tr><th scope="col">Tanggal</th><th scope="col">Pelanggan</th><th scope="col">Layanan</th><th scope="col">Kendaraan</th><th scope="col">Nominal</th></tr>
+          </thead>
+          <tbody>
+            {% for r in rows %}
+            <tr>
+              <td>{{r.tanggal}}</td>
+              <td class="report-service-name">{{r.pelanggan}}</td>
+              <td>{{r.layanan}}</td>
+              <td>{{r.jenis}} {{r.merek}} {{r.model}}</td>
+              <td class="report-amount">Rp{{"{:,.0f}".format(r.total).replace(",",".")}}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" class="report-empty">Data transaksi belum tersedia.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard Pelanggan | Wira Custom{% endblock %}
+{% block content %}
+<section class="dashboard-page">
+  <div class="container">
+    <div class="dashboard-heading">
+      <div>
+        <span class="dashboard-kicker">AREA PELANGGAN</span>
+        <h1>Halo, {{me.nama.split(' ')[0]}}.</h1>
+        <p>Pantau rencana kunjungan dan layanan favoritmu dari satu dashboard.</p>
+      </div>
+    </div>
+
+    <div class="dashboard-metrics customer-metrics">
+      <article><span class="metric-icon">01</span><small>Booking tercatat</small><strong>{{bookings|length}}</strong><p>Riwayat kunjunganmu</p></article>
+      <article class="metric-accent"><span class="metric-icon">02</span><small>Layanan favorit</small><strong>{{fav}}</strong><p>Layanan tersimpan</p></article>
+      <article><span class="metric-icon">03</span><small>Status akun</small><strong class="customer-status">Aktif</strong><p>Akun siap digunakan</p></article>
+    </div>
+
+    <div class="dashboard-actions customer-actions">
+      <span>Akses cepat</span>
+      <div>
+        <a href="{{url_for('favorites')}}">♡ Layanan favorit</a>
+        <a href="{{url_for('profile')}}">Edit profil</a>
+        <a class="active" href="{{url_for('services')}}">Pesan layanan</a>
+      </div>
+    </div>
+
+    <div class="dashboard-panel">
+      <div class="dashboard-panel-heading">
+        <div><small>Riwayat kunjungan</small><h2>Booking saya</h2></div>
+        <a href="{{url_for('services')}}">Tambah booking ↗</a>
+      </div>
+      <div class="table-responsive">
+        <table class="dashboard-table customer-table">
+          <thead><tr><th>Layanan</th><th>Kendaraan</th><th>Jadwal</th><th>Status</th><th>Aksi</th></tr></thead>
+          <tbody>
+          {% for b in bookings %}
+          <tr>
+            <td><strong>{{b.layanan}}</strong></td>
+            <td>{{b.kendaraan}}</td>
+            <td>{{b.tanggal}} · {{b.jam}}</td>
+            <td><span class="dashboard-status status-{{b.status}}">{{b.status|booking_status_label}}</span></td>
+            <td>{% if b.status=='selesai' %}<a class="customer-review-link" href="{{url_for('review',bid=b.id)}}">Beri ulasan ↗</a>{% endif %}</td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5" class="dashboard-empty">Belum ada booking. Mulai dari katalog layanan.</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

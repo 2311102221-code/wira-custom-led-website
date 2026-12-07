@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% block title %}Kelola Galeri | Wira Custom{% endblock %}
+{% block content %}
+<section class="service-admin-page">
+  <div class="container">
+    {% include 'admin_breadcrumb.html' %}
+    <header class="service-admin-heading">
+      <span class="dashboard-kicker">PANEL OPERASIONAL</span>
+      <h1>Kelola galeri hasil kerja</h1>
+      <p>Unggah dokumentasi pengerjaan lampu motor maupun mobil untuk ditampilkan di halaman Galeri.</p>
+    </header>
+
+    <section class="service-admin-panel" aria-labelledby="add-gallery-heading">
+      <div class="service-admin-panel-heading">
+        <div>
+          <small>PORTOFOLIO BARU</small>
+          <h2 id="add-gallery-heading">Tambah foto dokumentasi</h2>
+        </div>
+      </div>
+      <form method="post" enctype="multipart/form-data" class="service-admin-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="service-admin-fields">
+          <div class="service-field">
+            <label for="gallery-title">Judul dokumentasi</label>
+            <input id="gallery-title" name="judul" class="form-control" placeholder="Contoh: Retrofit Bi-LED Vario 150" required>
+          </div>
+          <div class="service-field">
+            <label for="gallery-stage">Tahap pengerjaan</label>
+            <select id="gallery-stage" name="tahap" class="form-select">
+              {% for stage in stages %}
+              <option value="{{stage}}" {{'selected' if stage=='Sesudah Pengerjaan'}}>{{stage}}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="service-field">
+            <label for="gallery-vehicle">Kendaraan</label>
+            <input id="gallery-vehicle" name="kendaraan" class="form-control" placeholder="Contoh: Honda Vario 150 (2020)">
+          </div>
+          <div class="service-field">
+            <label for="gallery-service">Terkait layanan (opsional)</label>
+            <select id="gallery-service" name="service_id" class="form-select">
+              <option value="">Tidak ditautkan ke layanan</option>
+              {% for s in services %}
+              <option value="{{s.id}}">{{s.nama}}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="service-field service-field-wide">
+            <label for="gallery-photo">File foto (PNG, JPG, JPEG, WEBP · maks 5 MB)</label>
+            <input id="gallery-photo" type="file" name="photo" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" class="form-control" required>
+          </div>
+          <div class="service-field service-field-wide">
+            <label for="gallery-desc">Keterangan pengerjaan</label>
+            <textarea id="gallery-desc" name="deskripsi" class="form-control" rows="3" placeholder="Jelaskan kondisi lampu, komponen yang dipasang, atau hasil finishing."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary service-submit">Unggah ke galeri</button>
+      </form>
+    </section>
+
+    <section class="service-admin-panel service-catalog-panel" aria-labelledby="gallery-list-heading">
+      <div class="service-admin-panel-heading">
+        <div>
+          <small>DAFTAR DOKUMENTASI</small>
+          <h2 id="gallery-list-heading">Foto galeri terdaftar</h2>
+        </div>
+        <span>{{items|length}} item</span>
+      </div>
+      <div class="gallery-admin-list">
+        {% for item in items %}
+        <article class="gallery-admin-item">
+          <div class="gallery-admin-thumb">
+            <img src="{{url_for('static',filename=item.photo)}}" alt="{{item.judul}}">
+          </div>
+          <div class="gallery-admin-body">
+            <div class="gallery-admin-meta">
+              <span class="service-state {{'service-state-active' if item.status=='aktif' else 'service-state-inactive'}}">{{item.status|capitalize}}</span>
+              <span class="gallery-admin-stage">{{item.tahap}}</span>
+              {% if item.kendaraan %}<span class="gallery-admin-tag">{{item.kendaraan}}</span>{% endif %}
+              {% if item.layanan %}<span class="gallery-admin-tag">{{item.layanan}}</span>{% endif %}
+            </div>
+            <h3>{{item.judul}}</h3>
+            {% if item.deskripsi %}<p>{{item.deskripsi}}</p>{% endif %}
+
+            <details class="admin-inline-edit">
+              <summary class="btn btn-sm btn-outline-primary">Edit info / ganti foto</summary>
+              <form method="post" action="{{url_for('gallery_edit',gid=item.id)}}" enctype="multipart/form-data" class="admin-inline-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="service-admin-fields">
+                  <div class="service-field">
+                    <label>Judul dokumentasi</label>
+                    <input name="judul" class="form-control form-control-sm" value="{{item.judul}}" required>
+                  </div>
+                  <div class="service-field">
+                    <label>Tahap pengerjaan</label>
+                    <select name="tahap" class="form-select form-select-sm">
+                      {% for stage in stages %}
+                      <option value="{{stage}}" {{'selected' if item.tahap==stage}}>{{stage}}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                  <div class="service-field">
+                    <label>Kendaraan</label>
+                    <input name="kendaraan" class="form-control form-control-sm" value="{{item.kendaraan}}">
+                  </div>
+                  <div class="service-field">
+                    <label>Terkait layanan</label>
+                    <select name="service_id" class="form-select form-select-sm">
+                      <option value="">Tidak ditautkan</option>
+                      {% for s in services %}
+                      <option value="{{s.id}}" {{'selected' if item.service_id==s.id}}>{{s.nama}}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                  <div class="service-field service-field-wide">
+                    <label>Ganti foto (opsional)</label>
+                    <input type="file" name="photo" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" class="form-control form-control-sm">
+                  </div>
+                  <div class="service-field service-field-wide">
+                    <label>Keterangan</label>
+                    <textarea name="deskripsi" class="form-control form-control-sm" rows="2">{{item.deskripsi}}</textarea>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-sm btn-primary mt-2">Simpan perubahan</button>
+              </form>
+            </details>
+          </div>
+          <div class="gallery-admin-actions">
+            <form method="post" action="{{url_for('gallery_status',gid=item.id)}}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="btn btn-sm btn-outline-dark">{{'Sembunyikan' if item.status=='aktif' else 'Tampilkan'}}</button>
+            </form>
+            <form method="post" action="{{url_for('gallery_delete',gid=item.id)}}" onsubmit="return confirm('Hapus foto ini dari galeri?')">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="btn btn-sm btn-outline-danger">Hapus</button>
+            </form>
+          </div>
+        </article>
+        {% else %}
+        <div class="service-catalog-empty">
+          <strong>Belum ada foto di galeri</strong>
+          <span>Unggah dokumentasi pengerjaan menggunakan formulir di atas.</span>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</section>
+{% endblock %}

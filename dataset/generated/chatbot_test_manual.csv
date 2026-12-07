@@ -1,0 +1,76 @@
+text,intent
+selamat sore wira custom,salam
+hai kak mau nanya nih,salam
+assalamualaikum admin,salam
+halo selamat siang,salam
+pagiii,salam
+"siap kak, makasih banyak ya infonya",terima_kasih
+oke deh thanks,terima_kasih
+"baik, terimakasih atas jawabannya",terima_kasih
+"mantap, nuhun kak",terima_kasih
+kalau projie AES 2.5 inch harganya brp ya,harga
+skotlet carbon buat spakbor kena berapa?,harga
+full wrapping mobil avanza harganya kisaran berapa,harga
+lampu tembak d2 berapaan sekarang,harga
+biaya ganti bohlam led motor beat,harga
+ongkos pasang foglamp mobil brp min,harga
+harga lampu senja t10 satuan,harga
+devil eye harganya berapa sepasang,harga
+"motor vario saya lampunya redup banget kalo malem, enaknya diapain ya",rekomendasi
+"punya duit 300rb pengen lampu motor lebih terang, cocoknya apa",rekomendasi
+"mobil brio sering lewat jalan gelap pas hujan, saran lampu dong",rekomendasi
+"nmax pengen dibikin keren tampilannya, bagusnya skotlet apa",rekomendasi
+buat touring jauh lampu apa yang mantap,rekomendasi
+mending biled atau mini projie buat beat?,rekomendasi
+rekomen lampu utama paling terang buat innova,rekomendasi
+ada saran upgrade lampu buat motor bebek lama,rekomendasi
+bengkel wira custom itu di jalan apa ya,lokasi
+minta share loc kak,lokasi
+dari terminal purwokerto ke bengkel lewat mana,lokasi
+alamat lengkapnya tolong dikirim,lokasi
+tempatnya deket pasar sokaraja bukan,lokasi
+hari minggu tetap buka kak?,jam_buka
+kalau jam 8 malam masih bisa datang,jam_buka
+bukanya mulai jam brp,jam_buka
+tanggal merah buka gak,jam_buka
+operasional sampe jam berapa,jam_buka
+mau ambil antrian pasang projie hari sabtu,booking
+gimana caranya pesan jadwal lewat web,booking
+besok pagi ada slot kosong buat pasang lampu?,booking
+perlu janjian dulu gak sebelum ke bengkel,booking
+saya mau reservasi wrapping nmax minggu depan,booking
+retrofit biled mobil kelar berapa jam,durasi
+ganti bohlam doang lama gak kak,durasi
+full body motor bisa selesai sehari?,durasi
+kalau ditungguin kira kira berapa lama,durasi
+pengerjaan wrapping atap mobil makan waktu berapa,durasi
+lampunya ada garansinya gak,garansi
+kalau ada masalah setelah dipasang bisa balik lagi?,garansi
+"luximos katanya garansi setahun, bener?",garansi
+garansi jasa pasangnya berapa hari,garansi
+kalau berembun setelah buka mika ditanggung?,garansi
+osram t19 masih ada barang?,stok
+foglamp vinyx q5 ready gak kak,stok
+skotlet lembayung warna pink ada?,stok
+relay set biled lagi kosong ya,stok
+bisa beli barangnya aja tanpa dipasang?,stok
+ada paket hemat buat motor matic gak,paket_promo
+lagi ada diskon apa bulan ini,paket_promo
+paket foglamp mobil isinya apa aja,paket_promo
+ada bundling lampu + pasang?,paket_promo
+promo full body nmax berapa,paket_promo
+bisa bayar pake qris gak,pembayaran
+boleh dp dulu kak?,pembayaran
+pembayarannya bisa via transfer bank,pembayaran
+bisa pakai gopay atau ovo,pembayaran
+lunas di akhir boleh?,pembayaran
+lampu yang dipasang minggu lalu sekarang mati sebelah,keluhan
+kok skotletnya udah ngelupas padahal baru seminggu,keluhan
+setelah pasang biled aki jadi soak,keluhan
+mika saya jadi berembun dalamnya,keluhan
+lampu tembak kedap kedip sendiri,keluhan
+apakah bisa ganti oli sekalian,di_luar_layanan
+bengkel ini bisa servis rutin motor?,di_luar_layanan
+ban bocor bisa ditambal disana,di_luar_layanan
+mau cat ulang velg bisa?,di_luar_layanan
+terima perbaikan mesin mobil gak,di_luar_layanan

@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}Kelola FAQ | Wira Custom{% endblock %}
+{% block content %}
+<section class="faq-admin-page">
+  <div class="container">
+    {% include 'admin_breadcrumb.html' %}
+    <header class="faq-admin-heading">
+      <span class="dashboard-kicker">PANEL OPERASIONAL</span>
+      <h1>Knowledge base chatbot</h1>
+      <p>Kelola pertanyaan dan jawaban yang digunakan chatbot untuk membantu pelanggan.</p>
+    </header>
+
+    <section class="faq-admin-panel" aria-labelledby="faq-add-heading">
+      <div class="faq-admin-panel-heading">
+        <div><small>TAMBAHKAN INFORMASI</small><h2 id="faq-add-heading">Tambah FAQ</h2></div>
+      </div>
+      <form method="post" class="faq-admin-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="faq-admin-fields">
+          <div class="faq-field">
+            <label for="faq-question">Pertanyaan</label>
+            <input id="faq-question" name="pertanyaan" class="form-control" required>
+          </div>
+          <div class="faq-field">
+            <label for="faq-answer">Jawaban</label>
+            <textarea id="faq-answer" name="jawaban" class="form-control" rows="4" required></textarea>
+          </div>
+          <div class="faq-field">
+            <label for="faq-category">Kategori</label>
+            <input id="faq-category" name="kategori" class="form-control" value="Umum">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary faq-submit">Tambah FAQ</button>
+      </form>
+    </section>
+
+    <section class="faq-admin-panel faq-list-panel" aria-labelledby="faq-list-heading">
+      <div class="faq-admin-panel-heading">
+        <div><small>KNOWLEDGE BASE</small><h2 id="faq-list-heading">Daftar FAQ</h2></div>
+        <span>{{faqs|length}} FAQ</span>
+      </div>
+      <div class="faq-list">
+        {% for f in faqs %}
+        <article class="faq-item">
+          <div class="faq-item-copy">
+            <span class="faq-category">{{f.kategori or 'Umum'}}</span>
+            <h3>{{f.pertanyaan}}</h3>
+            <p>{{f.jawaban}}</p>
+            <details class="admin-inline-edit mt-2">
+              <summary class="btn btn-sm btn-outline-primary">Edit FAQ</summary>
+              <form method="post" action="{{url_for('faq_edit',fid=f.id)}}" class="admin-inline-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <div class="faq-admin-fields">
+                  <div class="faq-field">
+                    <label>Pertanyaan</label>
+                    <input name="pertanyaan" class="form-control form-control-sm" value="{{f.pertanyaan}}" required>
+                  </div>
+                  <div class="faq-field">
+                    <label>Jawaban</label>
+                    <textarea name="jawaban" class="form-control form-control-sm" rows="3" required>{{f.jawaban}}</textarea>
+                  </div>
+                  <div class="faq-field">
+                    <label>Kategori</label>
+                    <input name="kategori" class="form-control form-control-sm" value="{{f.kategori or 'Umum'}}">
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-sm btn-primary mt-2">Simpan perubahan</button>
+              </form>
+            </details>
+          </div>
+          <form method="post" action="{{url_for('faq_delete',fid=f.id)}}" onsubmit="return confirm('Hapus FAQ ini?')">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-outline-danger faq-delete">Hapus</button>
+          </form>
+        </article>
+        {% else %}
+        <div class="faq-empty"><strong>Belum ada FAQ</strong><span>Tambahkan pertanyaan dan jawaban melalui formulir di atas.</span></div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</section>
+{% endblock %}

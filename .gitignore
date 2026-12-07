@@ -1,0 +1,21 @@
+.env
+.venv/
+.venv310/
+__pycache__/
+*.pyc
+wira.db
+static/uploads/
+_backup_sebelum_ml/
+notebooks/.ipynb_checkpoints/
+
+# Data asli mitra (berisi harga modal & margin) - tidak dipublikasikan.
+# Salinan aman untuk publik ada di dataset/publik/.
+dataset/*.xlsx
+notebooks/*.html
+notebooks/_lokal/
+
+# File lokal lain yang bukan bagian aplikasi
+Desain Logo LED - Wira Costum Led.html
+Desain Logo LED - Wira Costum Led_files/
+~$*
+*.log

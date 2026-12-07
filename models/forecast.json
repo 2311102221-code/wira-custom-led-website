@@ -1,0 +1,326 @@
+{
+  "dibuat": "2026-12-04T17:19:39",
+  "model": "Random Forest",
+  "riwayat": [
+    {
+      "minggu_akhir": "2026-06-07",
+      "booking": 38,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-06-14",
+      "booking": 33,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-06-21",
+      "booking": 42,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-06-28",
+      "booking": 31,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-07-05",
+      "booking": 50,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-07-12",
+      "booking": 33,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-07-19",
+      "booking": 34,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-07-26",
+      "booking": 48,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-08-02",
+      "booking": 52,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-08-09",
+      "booking": 43,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-08-16",
+      "booking": 36,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-08-23",
+      "booking": 30,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-08-30",
+      "booking": 39,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-09-06",
+      "booking": 28,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-09-13",
+      "booking": 39,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-09-20",
+      "booking": 31,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-09-27",
+      "booking": 38,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-10-04",
+      "booking": 53,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-10-11",
+      "booking": 23,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-10-18",
+      "booking": 43,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-10-25",
+      "booking": 36,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-11-01",
+      "booking": 39,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-11-08",
+      "booking": 26,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-11-15",
+      "booking": 36,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-11-22",
+      "booking": 48,
+      "sumber": "simulasi"
+    },
+    {
+      "minggu_akhir": "2026-11-29",
+      "booking": 48,
+      "sumber": "simulasi"
+    }
+  ],
+  "uji": [
+    {
+      "minggu_akhir": "2026-06-07",
+      "aktual": 38,
+      "prediksi": 33.5
+    },
+    {
+      "minggu_akhir": "2026-06-14",
+      "aktual": 33,
+      "prediksi": 32.9
+    },
+    {
+      "minggu_akhir": "2026-06-21",
+      "aktual": 42,
+      "prediksi": 31.8
+    },
+    {
+      "minggu_akhir": "2026-06-28",
+      "aktual": 31,
+      "prediksi": 35.2
+    },
+    {
+      "minggu_akhir": "2026-07-05",
+      "aktual": 50,
+      "prediksi": 34.7
+    },
+    {
+      "minggu_akhir": "2026-07-12",
+      "aktual": 33,
+      "prediksi": 33.9
+    },
+    {
+      "minggu_akhir": "2026-07-19",
+      "aktual": 34,
+      "prediksi": 30.7
+    },
+    {
+      "minggu_akhir": "2026-07-26",
+      "aktual": 48,
+      "prediksi": 34.4
+    },
+    {
+      "minggu_akhir": "2026-08-02",
+      "aktual": 52,
+      "prediksi": 40.9
+    },
+    {
+      "minggu_akhir": "2026-08-09",
+      "aktual": 43,
+      "prediksi": 30.0
+    },
+    {
+      "minggu_akhir": "2026-08-16",
+      "aktual": 36,
+      "prediksi": 30.7
+    },
+    {
+      "minggu_akhir": "2026-08-23",
+      "aktual": 30,
+      "prediksi": 32.2
+    },
+    {
+      "minggu_akhir": "2026-08-30",
+      "aktual": 39,
+      "prediksi": 36.9
+    },
+    {
+      "minggu_akhir": "2026-09-06",
+      "aktual": 28,
+      "prediksi": 34.4
+    },
+    {
+      "minggu_akhir": "2026-09-13",
+      "aktual": 39,
+      "prediksi": 30.6
+    },
+    {
+      "minggu_akhir": "2026-09-20",
+      "aktual": 31,
+      "prediksi": 33.5
+    },
+    {
+      "minggu_akhir": "2026-09-27",
+      "aktual": 38,
+      "prediksi": 31.4
+    },
+    {
+      "minggu_akhir": "2026-10-04",
+      "aktual": 53,
+      "prediksi": 39.3
+    },
+    {
+      "minggu_akhir": "2026-10-11",
+      "aktual": 23,
+      "prediksi": 31.6
+    },
+    {
+      "minggu_akhir": "2026-10-18",
+      "aktual": 43,
+      "prediksi": 29.0
+    },
+    {
+      "minggu_akhir": "2026-10-25",
+      "aktual": 36,
+      "prediksi": 35.2
+    },
+    {
+      "minggu_akhir": "2026-11-01",
+      "aktual": 39,
+      "prediksi": 37.4
+    },
+    {
+      "minggu_akhir": "2026-11-08",
+      "aktual": 26,
+      "prediksi": 34.2
+    },
+    {
+      "minggu_akhir": "2026-11-15",
+      "aktual": 36,
+      "prediksi": 30.5
+    },
+    {
+      "minggu_akhir": "2026-11-22",
+      "aktual": 48,
+      "prediksi": 33.0
+    },
+    {
+      "minggu_akhir": "2026-11-29",
+      "aktual": 48,
+      "prediksi": 38.8
+    }
+  ],
+  "prediksi": [
+    {
+      "minggu_mulai": "2026-11-30",
+      "minggu_akhir": "2026-12-06",
+      "prediksi": 39.9,
+      "batas_bawah": 30.6,
+      "batas_atas": 49.2
+    },
+    {
+      "minggu_mulai": "2026-12-07",
+      "minggu_akhir": "2026-12-13",
+      "prediksi": 39.7,
+      "batas_bawah": 29.7,
+      "batas_atas": 49.7
+    },
+    {
+      "minggu_mulai": "2026-12-14",
+      "minggu_akhir": "2026-12-20",
+      "prediksi": 39.8,
+      "batas_bawah": 29.2,
+      "batas_atas": 50.4
+    },
+    {
+      "minggu_mulai": "2026-12-21",
+      "minggu_akhir": "2026-12-27",
+      "prediksi": 41.5,
+      "batas_bawah": 30.3,
+      "batas_atas": 52.7
+    },
+    {
+      "minggu_mulai": "2026-12-28",
+      "minggu_akhir": "2027-01-03",
+      "prediksi": 49.7,
+      "batas_bawah": 37.9,
+      "batas_atas": 61.5
+    },
+    {
+      "minggu_mulai": "2027-01-04",
+      "minggu_akhir": "2027-01-10",
+      "prediksi": 39.7,
+      "batas_bawah": 27.4,
+      "batas_atas": 52.0
+    },
+    {
+      "minggu_mulai": "2027-01-11",
+      "minggu_akhir": "2027-01-17",
+      "prediksi": 40.1,
+      "batas_bawah": 27.3,
+      "batas_atas": 52.9
+    },
+    {
+      "minggu_mulai": "2027-01-18",
+      "minggu_akhir": "2027-01-24",
+      "prediksi": 38.9,
+      "batas_bawah": 25.6,
+      "batas_atas": 52.2
+    }
+  ]
+}
