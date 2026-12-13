@@ -24,6 +24,12 @@ if app.secret_key==DEFAULT_DEV_SECRET:
 app.config["MAX_CONTENT_LENGTH"]=5*1024*1024
 app.config["SESSION_COOKIE_HTTPONLY"]=True
 app.config["SESSION_COOKIE_SAMESITE"]="Lax"
+# Di server (di belakang Nginx/Passenger dengan HTTPS): set BEHIND_PROXY=1 dan HTTPS=1 di .env
+if os.environ.get("BEHIND_PROXY")=="1":
+    from werkzeug.middleware.proxy_fix import ProxyFix
+    app.wsgi_app=ProxyFix(app.wsgi_app,x_for=1,x_proto=1,x_host=1)
+if os.environ.get("HTTPS")=="1":
+    app.config["SESSION_COOKIE_SECURE"]=True
 app.config["PERMANENT_SESSION_LIFETIME"]=timedelta(hours=8)
 BASE_DIR=os.path.dirname(__file__)
 DB=os.path.join(BASE_DIR,"wira.db")
