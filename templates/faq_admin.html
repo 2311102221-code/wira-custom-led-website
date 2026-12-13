@@ -43,7 +43,7 @@
         {% for f in faqs %}
         <article class="faq-item">
           <div class="faq-item-copy">
-            <span class="faq-category">{{f.kategori or 'Umum'}}</span>
+            <span class="faq-category">{{f.kategori or 'Umum'}}</span>{% if f.status=='menunggu' %} <span class="pending-badge">Menunggu persetujuan</span>{% endif %}
             <h3>{{f.pertanyaan}}</h3>
             <p>{{f.jawaban}}</p>
             {% if me.role=='owner' %}
@@ -71,6 +71,12 @@
             {% endif %}
           </div>
           {% if me.role=='owner' %}
+          {% if f.status=='menunggu' %}
+          <form method="post" action="{{url_for('faq_approve',fid=f.id)}}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn btn-success faq-delete">Setujui</button>
+          </form>
+          {% endif %}
           <form method="post" action="{{url_for('faq_delete',fid=f.id)}}" onsubmit="return confirm('Hapus FAQ ini?')">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <button type="submit" class="btn btn-outline-danger faq-delete">Hapus</button>

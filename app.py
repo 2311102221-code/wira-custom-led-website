@@ -256,6 +256,9 @@ def migrate_ml_schema(c):
     cols={r["name"] for r in c.execute("PRAGMA table_info(services)").fetchall()}
     if "kode" not in cols:
         c.execute("ALTER TABLE services ADD COLUMN kode TEXT")
+    for tbl in ("vehicles","faqs"):
+        if "status" not in {r["name"] for r in c.execute(f"PRAGMA table_info({tbl})").fetchall()}:
+            c.execute(f"ALTER TABLE {tbl} ADD COLUMN status TEXT DEFAULT 'aktif'")
     c.execute("CREATE TABLE IF NOT EXISTS chat_logs(id INTEGER PRIMARY KEY AUTOINCREMENT,user_id INTEGER,pertanyaan TEXT,intent TEXT,keyakinan REAL,mode TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP)")
     c.execute("""CREATE TABLE IF NOT EXISTS products(id INTEGER PRIMARY KEY AUTOINCREMENT,kode TEXT UNIQUE,lini TEXT,kategori TEXT,nama TEXT,merk TEXT DEFAULT '',
         spesifikasi TEXT DEFAULT '',peruntukan TEXT DEFAULT '',satuan TEXT DEFAULT '',catatan TEXT DEFAULT '',stok INTEGER DEFAULT 0,harga_modal INTEGER DEFAULT 0,
@@ -421,7 +424,7 @@ def dashboard():
       "user":c.execute("SELECT COUNT(*) FROM users WHERE role='user'").fetchone()[0],
       "pendapatan":c.execute("SELECT COALESCE(SUM(total),0) FROM transactions").fetchone()[0],
       "persetujuan":{k:c.execute(f"SELECT COUNT(*) FROM {t} WHERE status='menunggu'").fetchone()[0]
-                     for k,t in (("produk","products"),("layanan","services"),("galeri","gallery"))}}
+                     for k,t in (("produk","products"),("layanan","services"),("galeri","gallery"),("kendaraan","vehicles"),("faq","faqs"))}}
     latest=c.execute("SELECT b.*,u.nama pelanggan,s.nama layanan,v.model kendaraan FROM bookings b JOIN users u ON u.id=b.user_id JOIN services s ON s.id=b.service_id JOIN vehicles v ON v.id=b.vehicle_id ORDER BY b.id DESC LIMIT 8").fetchall()
     top=c.execute("SELECT s.nama,COUNT(t.id) jumlah FROM transactions t JOIN services s ON s.id=t.service_id GROUP BY s.id ORDER BY jumlah DESC LIMIT 5").fetchall()
     c.close()
@@ -472,7 +475,7 @@ def service_detail(sid):
     c=db();s=c.execute("SELECT s.*,cat.nama kategori FROM services s LEFT JOIN categories cat ON cat.id=s.category_id WHERE s.id=? AND s.status='aktif'",(sid,)).fetchone()
     if not s:c.close();return "Layanan tidak ditemukan",404
     rev=c.execute("SELECT r.*,u.nama FROM reviews r JOIN users u ON u.id=r.user_id WHERE r.service_id=? AND r.status='disetujui'",(sid,)).fetchall()
-    compat=c.execute("SELECT v.* FROM compatibility cm JOIN vehicles v ON v.id=cm.vehicle_id WHERE cm.service_id=? ORDER BY v.jenis,v.merek,v.model",(sid,)).fetchall()
+    compat=c.execute("SELECT v.* FROM compatibility cm JOIN vehicles v ON v.id=cm.vehicle_id WHERE cm.service_id=? AND v.status='aktif' ORDER BY v.jenis,v.merek,v.model",(sid,)).fetchall()
     u=current_user()
     is_fav=bool(u and c.execute("SELECT 1 FROM favorites WHERE user_id=? AND service_id=?",(u["id"],sid)).fetchone())
     c.close()
@@ -532,14 +535,14 @@ def booking(sid):
     c=db();s=c.execute("SELECT * FROM services WHERE id=? AND status='aktif'",(sid,)).fetchone()
     if not s:c.close();return "Layanan tidak ditemukan",404
     compat_vids={r["vehicle_id"] for r in c.execute("SELECT vehicle_id FROM compatibility WHERE service_id=?",(sid,)).fetchall()}
-    vehicles=c.execute("SELECT * FROM vehicles ORDER BY jenis,merek,model").fetchall()
+    vehicles=c.execute("SELECT * FROM vehicles WHERE status='aktif' ORDER BY jenis,merek,model").fetchall()
     if compat_vids:
         vehicles=[veh for veh in vehicles if veh["id"] in compat_vids]
     if request.method=="POST":
         v=request.form.get("vehicle");tanggal=request.form.get("tanggal");jam=request.form.get("jam");catatan=request.form.get("catatan","").strip()
         try:
             vid=int(v)
-            if compat_vids and vid not in compat_vids:raise ValueError()
+            if vid not in {veh["id"] for veh in vehicles}:raise ValueError()
             dt=date.fromisoformat(tanggal)
             if dt<date.today() or jam not in BOOKING_SLOTS:raise ValueError()
             exists=c.execute("SELECT id FROM bookings WHERE tanggal=? AND jam=? AND status IN ('menunggu','diterima','dijadwalkan_ulang')",(tanggal,jam)).fetchone()
@@ -579,12 +582,12 @@ def review(bid):
 @app.route("/rekomendasi",methods=["GET","POST"])
 def recommend():
     """Rekomendasi produk/paket dari katalog dataset memakai model content-based (ml/recommender.py)."""
-    c=db();vehicles=c.execute("SELECT * FROM vehicles ORDER BY jenis,merek,model").fetchall();results=[];explain="";over_budget=False
+    c=db();vehicles=c.execute("SELECT * FROM vehicles WHERE status='aktif' ORDER BY jenis,merek,model").fetchall();results=[];explain="";over_budget=False
     if request.method=="POST":
         vid=request.form.get("vehicle");need=request.form.get("kebutuhan","").strip()[:500]
         try:budget=parse_rupiah(request.form.get("budget"))
         except ValueError:budget=0
-        vehicle=c.execute("SELECT * FROM vehicles WHERE id=?",(vid,)).fetchone()
+        vehicle=c.execute("SELECT * FROM vehicles WHERE id=? AND status='aktif'",(vid,)).fetchone()
         if vehicle and need and budget>0:
             # Nama model kendaraan ikut dikirim karena relevan untuk ukuran skotlet (mis. Beat vs NMAX).
             results=get_ml(DB).recommend(f"{need} {vehicle['model']}",kendaraan=vehicle["jenis"],budget=budget,k=6)
@@ -655,7 +658,7 @@ def chat():
             return jsonify({"error":"Pesan belum diisi."}),400
         c=db()
         services=c.execute("SELECT nama,harga_min,harga_max,deskripsi FROM services WHERE status='aktif' ORDER BY nama").fetchall()
-        faqs=c.execute("SELECT pertanyaan,jawaban,kategori FROM faqs ORDER BY id").fetchall()
+        faqs=c.execute("SELECT pertanyaan,jawaban,kategori FROM faqs WHERE status='aktif' ORDER BY id").fetchall()
         site=get_settings(c)
         c.close()
         ml=get_ml(DB)
@@ -716,7 +719,7 @@ def _sync_service_compatibility(c, service_id, vehicle_ids):
 @roles("admin","owner")
 def manage_services():
     c=db();cats=c.execute("SELECT * FROM categories").fetchall()
-    vehicles=c.execute("SELECT * FROM vehicles ORDER BY jenis,merek,model").fetchall()
+    vehicles=c.execute("SELECT * FROM vehicles WHERE status='aktif' ORDER BY jenis,merek,model").fetchall()
     if request.method=="POST":
         try:
             data=_parse_service_form(request.form)
@@ -742,7 +745,7 @@ def edit_service(sid):
     if not service:
         c.close();return "Layanan tidak ditemukan",404
     cats=c.execute("SELECT * FROM categories").fetchall()
-    vehicles=c.execute("SELECT * FROM vehicles ORDER BY jenis,merek,model").fetchall()
+    vehicles=c.execute("SELECT * FROM vehicles WHERE status='aktif' ORDER BY jenis,merek,model").fetchall()
     if request.method=="POST":
         try:
             data=_parse_service_form(request.form)
@@ -1005,9 +1008,10 @@ def faq_admin():
         if not q or not a:
             flash("Pertanyaan dan jawaban wajib diisi.","danger")
         else:
-            c.execute("INSERT INTO faqs(pertanyaan,jawaban,kategori) VALUES(?,?,?)",(q,a,kat))
+            st=initial_status()
+            c.execute("INSERT INTO faqs(pertanyaan,jawaban,kategori,status) VALUES(?,?,?,?)",(q,a,kat,st))
             fid=c.execute("SELECT last_insert_rowid()").fetchone()[0]
-            c.commit();audit("create","faqs",fid);flash("FAQ ditambahkan.","success")
+            c.commit();audit("create","faqs",fid);flash("FAQ ditambahkan."+(PENDING_NOTE.replace("tampil di website","dipakai chatbot") if st=="menunggu" else ""),"success")
         c.close();return redirect(url_for("faq_admin"))
     rows=c.execute("SELECT * FROM faqs ORDER BY id DESC").fetchall();c.close();return render_template("faq_admin.html",faqs=rows)
 @app.post("/admin/faq/<int:fid>/edit")
@@ -1053,7 +1057,7 @@ def manual_transaction():
             flash("Periksa input transaksi. Pastikan nominal >= 0 dan tanggal valid.","danger")
         c.close();return redirect(url_for("manual_transaction"))
     ss=c.execute("SELECT id,nama FROM services WHERE status='aktif'").fetchall()
-    vs=c.execute("SELECT * FROM vehicles ORDER BY jenis,merek,model").fetchall()
+    vs=c.execute("SELECT * FROM vehicles WHERE status='aktif' ORDER BY jenis,merek,model").fetchall()
     rows=c.execute("""
         SELECT t.*,COALESCE(s.nama,'Layanan dihapus') layanan,
                COALESCE(u.nama,'Walk-in / Manual') pelanggan
@@ -1097,13 +1101,26 @@ def vehicle_admin():
             if jenis not in ("Motor","Mobil") or not merek or not model:
                 raise ValueError("Jenis, merek, dan model kendaraan wajib diisi.")
             t_awal,t_akhir=parse_year_range(request.form.get("tahun_awal"),request.form.get("tahun_akhir"))
-            c.execute("INSERT INTO vehicles(jenis,merek,model,tahun_awal,tahun_akhir) VALUES(?,?,?,?,?)",(jenis,merek,model,t_awal,t_akhir))
+            st=initial_status()
+            c.execute("INSERT INTO vehicles(jenis,merek,model,tahun_awal,tahun_akhir,status) VALUES(?,?,?,?,?,?)",(jenis,merek,model,t_awal,t_akhir,st))
             vid=c.execute("SELECT last_insert_rowid()").fetchone()[0]
-            c.commit();audit("create","vehicles",vid);flash("Data kendaraan ditambahkan.","success")
+            c.commit();audit("create","vehicles",vid);flash("Data kendaraan ditambahkan."+(PENDING_NOTE if st=="menunggu" else ""),"success")
         except ValueError as exc:
             flash(str(exc) or "Periksa rentang tahun kendaraan.","danger")
         c.close();return redirect(url_for("vehicle_admin"))
     rows=c.execute("SELECT * FROM vehicles ORDER BY jenis,merek,model").fetchall();c.close();return render_template("vehicles.html",vehicles=rows)
+@app.post("/admin/kendaraan/<int:vid>/setujui")
+@roles("owner")
+def vehicle_approve(vid):
+    c=db();c.execute("UPDATE vehicles SET status='aktif' WHERE id=?",(vid,));c.commit();c.close()
+    audit("approve","vehicles",vid);flash("Kendaraan disetujui dan sudah bisa dipilih pelanggan.","success")
+    return redirect(url_for("vehicle_admin"))
+@app.post("/admin/faq/<int:fid>/setujui")
+@roles("owner")
+def faq_approve(fid):
+    c=db();c.execute("UPDATE faqs SET status='aktif' WHERE id=?",(fid,));c.commit();c.close()
+    audit("approve","faqs",fid);flash("FAQ disetujui dan sudah dipakai chatbot.","success")
+    return redirect(url_for("faq_admin"))
 @app.post("/admin/kendaraan/<int:vid>/edit")
 @roles("owner")
 def vehicle_edit(vid):

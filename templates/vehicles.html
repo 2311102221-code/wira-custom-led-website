@@ -65,11 +65,17 @@
             <tr>
               <td data-label="Jenis"><strong>{{v.jenis}}</strong></td>
               <td data-label="Merek">{{v.merek}}</td>
-              <td data-label="Model">{{v.model}}</td>
+              <td data-label="Model">{{v.model}}{% if v.status=='menunggu' %} <span class="pending-badge">Menunggu persetujuan</span>{% endif %}</td>
               <td data-label="Rentang tahun">{{v.tahun_awal or '-'}}–{{v.tahun_akhir or '-'}}</td>
               <td data-label="Aksi">
                 {% if me.role=='owner' %}
                 <div class="service-row-actions">
+                  {% if v.status=='menunggu' %}
+                  <form method="post" action="{{url_for('vehicle_approve',vid=v.id)}}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button class="btn btn-sm btn-success">Setujui</button>
+                  </form>
+                  {% endif %}
                   <details class="admin-inline-edit">
                     <summary class="btn btn-sm btn-outline-primary">Edit</summary>
                     <form method="post" action="{{url_for('vehicle_edit',vid=v.id)}}" class="admin-inline-form">

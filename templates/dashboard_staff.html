@@ -68,13 +68,15 @@
           <article><span class="metric-icon">05</span><small>Pelanggan</small><strong>{{summary.user}}</strong><p>Akun terdaftar</p></article>
         </div>
         {% set ps = summary.persetujuan %}
-        {% if me.role=='owner' and (ps.produk or ps.layanan or ps.galeri) %}
+        {% if me.role=='owner' and (ps.produk or ps.layanan or ps.galeri or ps.kendaraan or ps.faq) %}
         <div class="approval-strip">
           <strong>Menunggu persetujuan owner</strong>
           <span>Data baru dari admin belum tampil di website:</span>
           {% if ps.produk %}<a href="{{url_for('manage_products')}}">{{ps.produk}} produk</a>{% endif %}
           {% if ps.layanan %}<a href="{{url_for('manage_services')}}">{{ps.layanan}} layanan</a>{% endif %}
           {% if ps.galeri %}<a href="{{url_for('manage_gallery')}}">{{ps.galeri}} foto galeri</a>{% endif %}
+          {% if ps.kendaraan %}<a href="{{url_for('vehicle_admin')}}">{{ps.kendaraan}} kendaraan</a>{% endif %}
+          {% if ps.faq %}<a href="{{url_for('faq_admin')}}">{{ps.faq}} FAQ</a>{% endif %}
         </div>
         {% endif %}
         {% if me.role=='owner' %}
