@@ -87,6 +87,29 @@
       </div>
     </div>
 
+    <div class="dashboard-panel" id="label-data">
+      <div class="dashboard-panel-heading"><div><small>Data riil · {{stats.berlabel}} pertanyaan berlabel · {{stats.belum_label}} belum</small><h2>Ajari chatbot dari pertanyaan pelanggan</h2></div></div>
+      <p class="model-help">Pilih topik yang benar untuk setiap pertanyaan pelanggan. Pertanyaan berlabel ikut dipakai melatih chatbot saat <strong>Latih ulang</strong> ditekan (bobot 3× data simulasi). Pilih <em>Abaikan</em> untuk pesan yang tidak relevan atau uji coba.</p>
+      {% if to_label %}
+      <form method="post" action="{{url_for('chat_label')}}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <div class="table-responsive"><table class="dashboard-table compact">
+          <thead><tr><th>Pertanyaan</th><th>Tebakan model</th><th>Label yang benar</th></tr></thead>
+          <tbody>{% for l in to_label %}
+            <tr><td><q>{{l.pertanyaan}}</q><br><small>{{l.created_at}} · {{l.mode}}</small></td>
+              <td>{{intent_labels.get(l.intent, l.intent)}} ({{"%.0f"|format((l.keyakinan or 0)*100)}}%)</td>
+              <td><select class="form-select form-select-sm" name="label_{{l.id}}">
+                <option value="">— lewati —</option>
+                {% for k, v in intent_labels.items() %}<option value="{{k}}">{{v}}{% if k == l.intent %} (sesuai tebakan){% endif %}</option>{% endfor %}
+                <option value="abaikan">Abaikan (tidak dipakai)</option>
+              </select></td></tr>
+          {% endfor %}</tbody>
+        </table></div>
+        <button class="btn btn-primary btn-sm mt-2" type="submit">Simpan label</button>
+      </form>
+      {% else %}<p class="dashboard-empty">Semua pertanyaan pelanggan sudah diberi label.</p>{% endif %}
+    </div>
+
     <div class="model-workbench">
       <div class="dashboard-panel">
         <div class="dashboard-panel-heading"><div><small>Riwayat</small><h2>Versi model</h2></div></div>
@@ -100,8 +123,14 @@
       <aside class="model-action-card">
         <span class="model-action-label">PERAWATAN MODEL</span>
         <h2>Latih ulang model</h2>
-        <p>Melatih ulang chatbot dan prediksi booking, lalu mengevaluasi ulang rekomendasi. Booking riil dari aplikasi ({{stats.booking_riil}} tercatat) ikut dipakai untuk prediksi. Proses ± 15 detik.</p>
-        <div class="model-warning">Ganti file di <code>dataset/generated</code> dengan data riil bengkel (format kolom sama) agar hasil makin akurat.</div>
+        <p>Melatih ulang chatbot dan prediksi booking, lalu mengevaluasi ulang rekomendasi. Data riil yang ikut dipakai: {{stats.berlabel}} pertanyaan pelanggan berlabel (chatbot) serta booking dan transaksi walk-in aplikasi (prediksi). Proses ± 15 detik.</p>
+        <form method="post" action="{{url_for('real_data_start')}}" class="model-warning">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <label for="data_riil_mulai"><strong>Data riil prediksi mulai tanggal</strong></label>
+          <div class="d-flex gap-2 mt-1"><input class="form-control form-control-sm" type="date" id="data_riil_mulai" name="data_riil_mulai" value="{{stats.data_riil_mulai}}">
+          <button class="btn btn-sm btn-outline-dark" type="submit">Simpan</button></div>
+          <small>{% if stats.data_riil_mulai %}Booking + transaksi walk-in sejak tanggal ini ikut melatih prediksi setelah terkumpul {{stats.min_minggu}} minggu lengkap ({{stats.minggu_riil}}/{{stats.min_minggu}} minggu). Catat juga pelanggan walk-in di menu Transaksi agar jumlahnya sesuai kondisi bengkel.{% else %}Belum diisi: booking uji coba belum dipakai. Isi dengan tanggal website mulai dipakai pelanggan.{% endif %}</small>
+        </form>
         <form method="post" action="{{url_for('retrain')}}" onsubmit="this.querySelector('button').disabled=true;this.querySelector('button').firstChild.textContent='Sedang melatih… ';">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           <button class="dashboard-primary-action" type="submit">Latih ulang sekarang <span>↗</span></button>

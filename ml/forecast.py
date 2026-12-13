@@ -26,6 +26,7 @@ from sklearn.preprocessing import StandardScaler
 from .synthetic import HISTORY_END, lebaran_phase
 
 LAGS = (1, 2, 3, 4)
+MIN_REAL_WEEKS = 8   # data riil baru dicampur setelah minimal 8 minggu lengkap terkumpul
 FEATURES = ["lag_1", "lag_2", "lag_3", "lag_4", "ma_4", "ma_8", "std_4", "woy_sin", "woy_cos", "bulan",
             "hari_gajian", "hari_mudik", "hari_libur_lebaran", "hari_akhir_tahun", "musim_hujan", "tren"]
 
@@ -50,8 +51,13 @@ def weekly_series(history_csv, db_path=None, today=None):
     """Deret jumlah booking mingguan.
 
     - Sampai HISTORY_END: dari riwayat (simulasi) ``booking_history.csv``.
-    - Setelah itu: dari tabel ``bookings`` aplikasi (status selain 'ditolak'),
-      hanya minggu yang sudah lengkap, dan hanya bila aplikasi sudah punya data riil.
+    - Setelah itu: data riil aplikasi = booking (status selain 'ditolak') + transaksi
+      walk-in (tanpa booking), hanya minggu yang sudah lengkap.
+    - Data riil baru dipakai mulai tanggal di pengaturan ``data_riil_mulai`` (diisi owner
+      saat website mulai dipakai pelanggan), agar booking uji coba saat pengembangan
+      tidak tercampur ke data latih. Data riil baru dipakai setelah terkumpul minimal
+      MIN_REAL_WEEKS minggu lengkap, agar satu-dua minggu awal (saat pelanggan belum
+      terbiasa memakai website) tidak merusak pola deret.
     """
     hist = pd.read_csv(history_csv, parse_dates=["tanggal"])
     s = hist.set_index("tanggal").resample("W-SUN").size().rename("booking")
@@ -60,20 +66,52 @@ def weekly_series(history_csv, db_path=None, today=None):
     if db_path:
         today = today or date.today()
         last_complete = today - timedelta(days=today.weekday() + 1)
-        try:
-            c = sqlite3.connect(db_path)
-            real = pd.read_sql_query("SELECT tanggal FROM bookings WHERE status!='ditolak'", c, parse_dates=["tanggal"])
-            c.close()
-        except Exception:
-            real = pd.DataFrame(columns=["tanggal"])
-        real = real[(real["tanggal"].dt.date > HISTORY_END) & (real["tanggal"].dt.date <= last_complete)]
-        if len(real):
+        start = real_data_start(db_path)
+        real = pd.DataFrame({"tanggal": pd.Series(dtype="datetime64[ns]")})
+        if start:
+            try:
+                c = sqlite3.connect(db_path)
+                real = pd.read_sql_query(
+                    "SELECT tanggal FROM bookings WHERE status!='ditolak' "
+                    "UNION ALL SELECT tanggal FROM transactions WHERE booking_id IS NULL",
+                    c, parse_dates=["tanggal"])
+                c.close()
+            except Exception:
+                pass
+            real = real.dropna()
+            real = real[(real["tanggal"].dt.date >= start) & (real["tanggal"].dt.date > HISTORY_END)
+                        & (real["tanggal"].dt.date <= last_complete)]
+        weeks = real_weeks_collected(db_path, today)
+        if len(real) and weeks >= MIN_REAL_WEEKS:
             idx = pd.date_range(HISTORY_END + timedelta(days=7), last_complete, freq="W-SUN")
             r = real.set_index("tanggal").resample("W-SUN").size().reindex(idx, fill_value=0)
             r.index = r.index.date
             s = pd.concat([s, r])
             source = pd.concat([source, pd.Series("aplikasi", index=r.index)])
     return pd.DataFrame({"booking": s.astype(float), "sumber": source})
+
+
+def real_data_start(db_path):
+    """Tanggal mulai data riil (pengaturan ``data_riil_mulai``), atau None bila belum diisi."""
+    try:
+        c = sqlite3.connect(db_path)
+        row = c.execute("SELECT value FROM settings WHERE key='data_riil_mulai'").fetchone()
+        c.close()
+        return date.fromisoformat(row[0]) if row and row[0] else None
+    except Exception:
+        return None
+
+
+def real_weeks_collected(db_path, today=None):
+    """Jumlah minggu lengkap (Senin–Minggu) sejak tanggal mulai data riil."""
+    start = real_data_start(db_path)
+    if not start:
+        return 0
+    today = today or date.today()
+    last_complete = today - timedelta(days=today.weekday() + 1)
+    first_monday = max(start, HISTORY_END + timedelta(days=1))
+    first_monday += timedelta(days=(7 - first_monday.weekday()) % 7)
+    return max(0, (last_complete - first_monday).days // 7 + 1)
 
 
 def make_features(series):

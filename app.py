@@ -266,6 +266,8 @@ def migrate_ml_schema(c):
         if "status" not in {r["name"] for r in c.execute(f"PRAGMA table_info({tbl})").fetchall()}:
             c.execute(f"ALTER TABLE {tbl} ADD COLUMN status TEXT DEFAULT 'aktif'")
     c.execute("CREATE TABLE IF NOT EXISTS chat_logs(id INTEGER PRIMARY KEY AUTOINCREMENT,user_id INTEGER,pertanyaan TEXT,intent TEXT,keyakinan REAL,mode TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP)")
+    if "label" not in {r["name"] for r in c.execute("PRAGMA table_info(chat_logs)").fetchall()}:
+        c.execute("ALTER TABLE chat_logs ADD COLUMN label TEXT")
     c.execute("""CREATE TABLE IF NOT EXISTS products(id INTEGER PRIMARY KEY AUTOINCREMENT,kode TEXT UNIQUE,lini TEXT,kategori TEXT,nama TEXT,merk TEXT DEFAULT '',
         spesifikasi TEXT DEFAULT '',peruntukan TEXT DEFAULT '',satuan TEXT DEFAULT '',catatan TEXT DEFAULT '',stok INTEGER DEFAULT 0,harga_modal INTEGER DEFAULT 0,
         harga_jual INTEGER DEFAULT 0,kode_jasa TEXT DEFAULT '',jasa INTEGER DEFAULT 0,waktu TEXT DEFAULT '',kendaraan TEXT DEFAULT 'Motor & Mobil',
@@ -907,9 +909,46 @@ def model_page():
     }
     intent_counts=c.execute("SELECT intent,COUNT(*) n FROM chat_logs GROUP BY intent ORDER BY n DESC").fetchall()
     low_conf=c.execute("SELECT * FROM chat_logs WHERE mode IN ('fallback','llm') ORDER BY id DESC LIMIT 10").fetchall()
+    to_label=c.execute("SELECT * FROM chat_logs WHERE label IS NULL OR label='' ORDER BY (mode='fallback') DESC,keyakinan,id DESC LIMIT 15").fetchall()
+    stats["berlabel"]=c.execute("SELECT COUNT(*) FROM chat_logs WHERE label IS NOT NULL AND label NOT IN ('','abaikan')").fetchone()[0]
+    stats["belum_label"]=c.execute("SELECT COUNT(*) FROM chat_logs WHERE label IS NULL OR label=''").fetchone()[0]
+    row=c.execute("SELECT value FROM settings WHERE key='data_riil_mulai'").fetchone()
+    stats["data_riil_mulai"]=row["value"] if row else ""
+    from ml.forecast import MIN_REAL_WEEKS, real_weeks_collected
+    stats["minggu_riil"]=real_weeks_collected(DB);stats["min_minggu"]=MIN_REAL_WEEKS
     c.close()
     return render_template("model.html",m=ml.metrics,versions=versions,stats=stats,intent_counts=intent_counts,
-        low_conf=low_conf,intent_labels=INTENT_LABELS,forecast=forecast_view())
+        low_conf=low_conf,to_label=to_label,intent_labels=INTENT_LABELS,forecast=forecast_view())
+
+@app.post("/owner/model/label")
+@roles("owner")
+def chat_label():
+    """Owner memberi label intent pada pertanyaan pelanggan riil -> dipakai saat latih ulang chatbot."""
+    allowed=set(INTENT_LABELS)|{"abaikan"};n=0;c=db()
+    for key,val in request.form.items():
+        if key.startswith("label_") and key[6:].isdigit() and val in allowed:
+            n+=c.execute("UPDATE chat_logs SET label=? WHERE id=?",(val,int(key[6:]))).rowcount
+    c.commit();c.close()
+    if n:
+        audit("label","chat_logs",n);flash(f"{n} pertanyaan diberi label. Tekan Latih ulang agar chatbot belajar dari data ini.","success")
+    else:
+        flash("Belum ada label yang dipilih.","warning")
+    return redirect(url_for("model_page")+"#label-data")
+
+@app.post("/owner/model/data-riil")
+@roles("owner")
+def real_data_start():
+    """Tanggal mulai booking & transaksi aplikasi dianggap data riil untuk prediksi."""
+    val=request.form.get("data_riil_mulai","").strip()
+    if val:
+        try:
+            datetime.strptime(val,"%Y-%m-%d")
+        except ValueError:
+            flash("Format tanggal tidak valid.","danger");return redirect(url_for("model_page"))
+    c=db();c.execute("INSERT OR REPLACE INTO settings(key,value) VALUES('data_riil_mulai',?)",(val,))
+    c.commit();c.close();audit("update","settings","data_riil_mulai")
+    flash(("Booking dan transaksi sejak "+val+" akan dipakai sebagai data riil saat latih ulang.") if val else "Data riil aplikasi tidak dipakai untuk prediksi.","success")
+    return redirect(url_for("model_page"))
 
 @app.post("/owner/model/retrain")
 @roles("owner")
@@ -927,7 +966,7 @@ def retrain():
     c.execute("UPDATE model_versions SET active=0")
     c.execute("INSERT INTO model_versions(versi,algoritma,metrik,active) VALUES(?,?,?,1)",(f"v2.{ver}",
         f"Chatbot: {cb['model_terpilih']} · Rekomendasi: TF-IDF + sinonim · Prediksi: {pb['model_terpilih']}",
-        f"Akurasi chatbot {cb['akurasi_uji']*100:.1f}% · NDCG@5 {aktif['ndcg']:.3f} · MAPE prediksi {model_fc['MAPE']:.1f}% ({pb['minggu_data_aplikasi']} minggu data aplikasi)"))
+        f"Akurasi chatbot {cb['akurasi_uji']*100:.1f}% · NDCG@5 {aktif['ndcg']:.3f} · MAPE prediksi {model_fc['MAPE']:.1f}% · data riil: {cb.get('jumlah_pertanyaan_riil',0)} pertanyaan berlabel, {pb['minggu_data_aplikasi']} minggu booking aplikasi"))
     c.commit();c.close();audit("retrain","model_versions",ver)
     flash("Model berhasil dilatih ulang dan dievaluasi. Metrik terbaru ditampilkan di bawah.","success")
     return redirect(url_for("model_page"))
