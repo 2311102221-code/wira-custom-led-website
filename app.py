@@ -338,10 +338,20 @@ def roles(*allowed):
         @wraps(f)
         def wrap(*a,**kw):
             u=current_user()
-            if not u or u["role"] not in allowed:flash("Halaman ini memerlukan hak akses yang sesuai.","danger");return redirect(url_for("index"))
+            if not u or u["role"] not in allowed:
+                if u and u["role"]=="admin":
+                    flash("Mengubah, menghapus, dan mengatur data hanya dapat dilakukan owner (super admin). Admin cukup menginput data.","warning")
+                    return redirect(url_for("dashboard"))
+                flash("Halaman ini memerlukan hak akses yang sesuai.","danger");return redirect(url_for("index"))
             return f(*a,**kw)
         return wrap
     return dec
+def is_owner():
+    u=current_user();return bool(u and u["role"]=="owner")
+def initial_status():
+    """Data master baru dari admin menunggu persetujuan owner; owner langsung aktif."""
+    return "aktif" if is_owner() else "menunggu"
+PENDING_NOTE=" Data menunggu persetujuan owner sebelum tampil di website."
 def audit(aksi,entitas,eid=None):
     u=current_user()
     if u:
@@ -409,7 +419,9 @@ def dashboard():
       "ambang_booking_padat":site["ambang_booking_padat_int"],
       "layanan":c.execute("SELECT COUNT(*) FROM services WHERE status='aktif'").fetchone()[0],
       "user":c.execute("SELECT COUNT(*) FROM users WHERE role='user'").fetchone()[0],
-      "pendapatan":c.execute("SELECT COALESCE(SUM(total),0) FROM transactions").fetchone()[0]}
+      "pendapatan":c.execute("SELECT COALESCE(SUM(total),0) FROM transactions").fetchone()[0],
+      "persetujuan":{k:c.execute(f"SELECT COUNT(*) FROM {t} WHERE status='menunggu'").fetchone()[0]
+                     for k,t in (("produk","products"),("layanan","services"),("galeri","gallery"))}}
     latest=c.execute("SELECT b.*,u.nama pelanggan,s.nama layanan,v.model kendaraan FROM bookings b JOIN users u ON u.id=b.user_id JOIN services s ON s.id=b.service_id JOIN vehicles v ON v.id=b.vehicle_id ORDER BY b.id DESC LIMIT 8").fetchall()
     top=c.execute("SELECT s.nama,COUNT(t.id) jumlah FROM transactions t JOIN services s ON s.id=t.service_id GROUP BY s.id ORDER BY jumlah DESC LIMIT 5").fetchall()
     c.close()
@@ -709,10 +721,11 @@ def manage_services():
         try:
             data=_parse_service_form(request.form)
             photo=save_uploaded_image(request.files.get("photo"),"services") or ""
-            c.execute("INSERT INTO services(category_id,nama,deskripsi,spesifikasi,harga_min,harga_max,durasi,garansi,photo) VALUES(?,?,?,?,?,?,?,?,?)",(*data,photo))
+            st=initial_status()
+            c.execute("INSERT INTO services(category_id,nama,deskripsi,spesifikasi,harga_min,harga_max,durasi,garansi,photo,status) VALUES(?,?,?,?,?,?,?,?,?,?)",(*data,photo,st))
             sid=c.execute("SELECT last_insert_rowid()").fetchone()[0]
             _sync_service_compatibility(c,sid,request.form.getlist("vehicle_ids"))
-            c.commit();audit("create","services",sid);flash("Layanan ditambahkan.","success")
+            c.commit();audit("create","services",sid);flash("Layanan ditambahkan."+(PENDING_NOTE if st=="menunggu" else ""),"success")
         except ValueError as exc:
             flash(str(exc) or "Periksa kembali data layanan dan nominal harga.","danger")
         except Exception:
@@ -722,7 +735,7 @@ def manage_services():
     c.close();return render_template("manage_services.html",services=rows,categories=cats,vehicles=vehicles)
 
 @app.route("/admin/layanan/<int:sid>/edit",methods=["GET","POST"])
-@roles("admin","owner")
+@roles("owner")
 def edit_service(sid):
     c=db()
     service=c.execute("SELECT * FROM services WHERE id=?",(sid,)).fetchone()
@@ -753,7 +766,7 @@ def edit_service(sid):
     c.close()
     return render_template("edit_service.html",s=service,categories=cats,vehicles=vehicles,compat_ids=compat_ids)
 @app.post("/admin/layanan/<int:sid>/status")
-@roles("admin","owner")
+@roles("owner")
 def service_status(sid):
     c=db();c.execute("UPDATE services SET status=CASE WHEN status='aktif' THEN 'nonaktif' ELSE 'aktif' END WHERE id=?",(sid,));c.commit();c.close();audit("toggle_status","services",sid);flash("Status layanan diperbarui.","success");return redirect(url_for("manage_services"))
 @app.route("/admin/booking")
@@ -929,9 +942,10 @@ def manage_gallery():
             photo=save_uploaded_image(request.files.get("photo"),"gallery")
             if not photo:
                 raise ValueError("Pilih file foto untuk diunggah ke galeri.")
-            c.execute("INSERT INTO gallery(service_id,judul,kendaraan,tahap,deskripsi,photo) VALUES(?,?,?,?,?,?)",(service_id,judul,kendaraan,tahap,deskripsi,photo))
+            st=initial_status()
+            c.execute("INSERT INTO gallery(service_id,judul,kendaraan,tahap,deskripsi,photo,status) VALUES(?,?,?,?,?,?,?)",(service_id,judul,kendaraan,tahap,deskripsi,photo,st))
             gid=c.execute("SELECT last_insert_rowid()").fetchone()[0]
-            c.commit();audit("create","gallery",gid);flash("Foto galeri ditambahkan.","success")
+            c.commit();audit("create","gallery",gid);flash("Foto galeri ditambahkan."+(PENDING_NOTE if st=="menunggu" else ""),"success")
         except ValueError as exc:
             flash(str(exc),"danger")
         c.close();return redirect(url_for("manage_gallery"))
@@ -940,7 +954,7 @@ def manage_gallery():
     return render_template("manage_gallery.html",items=items,services=services_list,stages=GALLERY_STAGES)
 
 @app.post("/admin/galeri/<int:gid>/edit")
-@roles("admin","owner")
+@roles("owner")
 def gallery_edit(gid):
     c=db();item=c.execute("SELECT * FROM gallery WHERE id=?",(gid,)).fetchone()
     if not item:
@@ -968,12 +982,12 @@ def gallery_edit(gid):
     c.close();return redirect(url_for("manage_gallery"))
 
 @app.post("/admin/galeri/<int:gid>/status")
-@roles("admin","owner")
+@roles("owner")
 def gallery_status(gid):
     c=db();c.execute("UPDATE gallery SET status=CASE WHEN status='aktif' THEN 'nonaktif' ELSE 'aktif' END WHERE id=?",(gid,));c.commit();c.close();audit("toggle_status","gallery",gid);flash("Status publikasi galeri diperbarui.","success");return redirect(url_for("manage_gallery"))
 
 @app.post("/admin/galeri/<int:gid>/delete")
-@roles("admin","owner")
+@roles("owner")
 def gallery_delete(gid):
     c=db();item=c.execute("SELECT photo FROM gallery WHERE id=?",(gid,)).fetchone()
     if item:
@@ -997,7 +1011,7 @@ def faq_admin():
         c.close();return redirect(url_for("faq_admin"))
     rows=c.execute("SELECT * FROM faqs ORDER BY id DESC").fetchall();c.close();return render_template("faq_admin.html",faqs=rows)
 @app.post("/admin/faq/<int:fid>/edit")
-@roles("admin","owner")
+@roles("owner")
 def faq_edit(fid):
     q=request.form.get("pertanyaan","").strip();a=request.form.get("jawaban","").strip();kat=request.form.get("kategori","Umum").strip() or "Umum"
     if not q or not a:
@@ -1006,7 +1020,7 @@ def faq_edit(fid):
         c=db();c.execute("UPDATE faqs SET pertanyaan=?,jawaban=?,kategori=? WHERE id=?",(q,a,kat,fid));c.commit();c.close();audit("update","faqs",fid);flash("FAQ diperbarui.","success")
     return redirect(url_for("faq_admin"))
 @app.post("/admin/faq/<int:fid>/delete")
-@roles("admin","owner")
+@roles("owner")
 def faq_delete(fid):
     c=db();c.execute("DELETE FROM faqs WHERE id=?",(fid,));c.commit();c.close();audit("delete","faqs",fid);flash("FAQ dihapus.","info");return redirect(url_for("faq_admin"))
 @app.route("/admin/pelanggan")
@@ -1014,7 +1028,7 @@ def faq_delete(fid):
 def customers():
     c=db();rows=c.execute("SELECT id,nama,email,no_hp,status,created_at FROM users WHERE role='user' ORDER BY id DESC").fetchall();c.close();return render_template("customers.html",users=rows)
 @app.post("/admin/pelanggan/<int:uid>")
-@roles("admin","owner")
+@roles("owner")
 def customer_status(uid):
     c=db();c.execute("UPDATE users SET status=CASE WHEN status='aktif' THEN 'nonaktif' ELSE 'aktif' END WHERE id=? AND role='user'",(uid,));c.commit();c.close();audit("toggle_customer","users",uid);return redirect(url_for("customers"))
 @app.route("/admin/transaksi",methods=["GET","POST"])
@@ -1052,7 +1066,7 @@ def manual_transaction():
     c.close();return render_template("transactions.html",services=ss,vehicles=vs,rows=rows,today=date.today().isoformat())
 
 @app.post("/admin/transaksi/<int:tid>/edit")
-@roles("admin","owner")
+@roles("owner")
 def transaction_edit(tid):
     try:
         total=parse_rupiah(request.form.get("total"))
@@ -1091,7 +1105,7 @@ def vehicle_admin():
         c.close();return redirect(url_for("vehicle_admin"))
     rows=c.execute("SELECT * FROM vehicles ORDER BY jenis,merek,model").fetchall();c.close();return render_template("vehicles.html",vehicles=rows)
 @app.post("/admin/kendaraan/<int:vid>/edit")
-@roles("admin","owner")
+@roles("owner")
 def vehicle_edit(vid):
     jenis=request.form.get("jenis","Motor").strip()
     merek=request.form.get("merek","").strip()
@@ -1106,7 +1120,7 @@ def vehicle_edit(vid):
         flash(str(exc) or "Periksa rentang tahun kendaraan.","danger")
     return redirect(url_for("vehicle_admin"))
 @app.post("/admin/kendaraan/<int:vid>/delete")
-@roles("admin","owner")
+@roles("owner")
 def vehicle_delete(vid):
     c=db()
     used_booking=c.execute("SELECT 1 FROM bookings WHERE vehicle_id=? LIMIT 1",(vid,)).fetchone()
@@ -1118,7 +1132,7 @@ def vehicle_delete(vid):
     audit("delete","vehicles",vid);flash("Data kendaraan dihapus.","info")
     return redirect(url_for("vehicle_admin"))
 @app.route("/admin/pengaturan",methods=["GET","POST"])
-@roles("admin","owner")
+@roles("owner")
 def settings_admin():
     c=db()
     if request.method=="POST":
@@ -1300,9 +1314,10 @@ def manage_products():
             if c.execute("SELECT 1 FROM products WHERE kode=?",(data["kode"],)).fetchone():
                 raise ValueError(f"Kode {data['kode']} sudah dipakai produk lain.")
             data["photo"]=save_uploaded_image(request.files.get("photo"),"produk") or ""
+            data["status"]=initial_status()
             cols=",".join(data);c.execute(f"INSERT INTO products({cols}) VALUES({','.join('?'*len(data))})",tuple(data.values()))
             pid=c.execute("SELECT last_insert_rowid()").fetchone()[0];c.commit();audit("create","products",pid)
-            refresh_ml_catalog();flash(f"Produk {data['nama']} ditambahkan.","success")
+            refresh_ml_catalog();flash(f"Produk {data['nama']} ditambahkan."+(PENDING_NOTE if data["status"]=="menunggu" else ""),"success")
         except ValueError as exc:
             flash(str(exc),"danger")
         c.close();return redirect(url_for("manage_products"))
@@ -1329,7 +1344,7 @@ def _update_photo(c,table,item_id,current):
     c.execute(f"UPDATE {table} SET photo=? WHERE id=?",(photo,item_id))
 
 @app.post("/admin/produk/<int:pid>/edit")
-@roles("admin","owner")
+@roles("owner")
 def product_edit(pid):
     c=db();item=c.execute("SELECT * FROM products WHERE id=?",(pid,)).fetchone()
     if not item:c.close();return render_template("404.html"),404
@@ -1343,14 +1358,14 @@ def product_edit(pid):
     c.close();return redirect(url_for("manage_products",q=request.args.get("q",""),lini=request.args.get("lini",""))+f"#produk-{pid}")
 
 @app.post("/admin/produk/<int:pid>/status")
-@roles("admin","owner")
+@roles("owner")
 def product_status(pid):
     c=db();c.execute("UPDATE products SET status=CASE WHEN status='aktif' THEN 'nonaktif' ELSE 'aktif' END WHERE id=?",(pid,));c.commit();c.close()
     audit("toggle_status","products",pid);refresh_ml_catalog();flash("Status produk diperbarui.","success")
     return redirect(url_for("manage_products")+f"#produk-{pid}")
 
 @app.post("/admin/paket/<int:kid>/edit")
-@roles("admin","owner")
+@roles("owner")
 def package_edit(kid):
     c=db();item=c.execute("SELECT * FROM packages WHERE id=?",(kid,)).fetchone()
     if not item:c.close();return render_template("404.html"),404
@@ -1370,7 +1385,7 @@ def package_edit(kid):
     c.close();return redirect(url_for("manage_products")+f"#paket-{kid}")
 
 @app.post("/admin/paket/<int:kid>/status")
-@roles("admin","owner")
+@roles("owner")
 def package_status(kid):
     c=db();c.execute("UPDATE packages SET status=CASE WHEN status='aktif' THEN 'nonaktif' ELSE 'aktif' END WHERE id=?",(kid,));c.commit();c.close()
     audit("toggle_status","packages",kid);refresh_ml_catalog();flash("Status paket diperbarui.","success")
@@ -1472,6 +1487,8 @@ def photo_quick_save(jenis,item_id):
     if not table:return jsonify({"error":"Jenis tidak dikenal."}),404
     c=db();item=c.execute(f"SELECT id,photo FROM {table} WHERE id=?",(item_id,)).fetchone()
     if not item:c.close();return jsonify({"error":"Produk tidak ditemukan."}),404
+    if not is_owner() and (request.form.get("hapus")=="1" or item["photo"]):
+        c.close();return jsonify({"error":"Foto yang sudah ada hanya dapat diganti atau dihapus oleh owner."}),403
     try:
         if request.form.get("hapus")=="1":
             delete_uploaded_image(item["photo"]);c.execute(f"UPDATE {table} SET photo='' WHERE id=?",(item_id,));c.commit()

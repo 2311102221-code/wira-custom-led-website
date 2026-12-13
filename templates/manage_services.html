@@ -109,13 +109,15 @@
               <td data-label="Kisaran harga">Rp{{"{:,.0f}".format(s.harga_min).replace(",",".")}}–{{"{:,.0f}".format(s.harga_max).replace(",",".")}}</td>
               <td data-label="Status"><span class="service-state {{'service-state-active' if s.status=='aktif' else 'service-state-inactive'}}">{{s.status|capitalize}}</span></td>
               <td data-label="Aksi">
+                {% if me.role=='owner' %}
                 <div class="service-row-actions">
                   <a class="btn btn-sm btn-outline-primary" href="{{url_for('edit_service',sid=s.id)}}">Edit</a>
                   <form method="post" action="{{url_for('service_status',sid=s.id)}}">
                     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                    <button class="btn btn-sm btn-outline-dark service-toggle">{{'Nonaktifkan' if s.status=='aktif' else 'Aktifkan'}}</button>
+                    <button class="btn btn-sm btn-outline-dark service-toggle">{{'Nonaktifkan' if s.status=='aktif' else ('Setujui' if s.status=='menunggu' else 'Aktifkan')}}</button>
                   </form>
                 </div>
+                {% else %}<small class="text-muted">Hanya owner</small>{% endif %}
               </td>
             </tr>
             {% else %}

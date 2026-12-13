@@ -855,3 +855,23 @@ a { color: inherit; text-decoration: none; }
 .nav-profile:hover{color:#fff;border-color:#4da3ff}
 
 .detail-favorite-button.is-fav{color:#d6336c;border-color:#f3b6cb;background:#fff0f5}
+
+/* Sidebar dashboard: grup harian / master / owner */
+.dashboard-sidebar>span:not(:first-child){margin-top:18px}
+.sidebar-group summary{list-style:none;cursor:pointer;padding:8px 11px;border-radius:8px;color:#1d2636;font-size:12px;font-weight:800}
+.sidebar-group summary::-webkit-details-marker{display:none}
+.sidebar-group summary::after{content:"▾";float:right;color:#8993a5}
+.sidebar-group:not([open]) summary::after{content:"▸"}
+.sidebar-group summary:hover{background:#f2f6ff}
+.sidebar-group a{margin-left:12px;padding-left:12px;border-left:2px solid #edf0f5!important;border-radius:0 8px 8px 0}
+.sidebar-badge{display:inline-block;min-width:20px;margin-left:6px;padding:1px 6px;border-radius:999px;color:#fff;background:#e5484d;font-size:10px;text-align:center}
+.sidebar-note{margin:16px 8px 0;color:#8993a5;font-size:11px;line-height:1.5}
+.approval-strip{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 18px;padding:14px 18px;border:1px solid #f5c26b;border-radius:12px;background:#fff8e8;font-size:13px}
+.approval-strip strong{color:#8a5a00}
+.approval-strip a{padding:3px 10px;border-radius:999px;color:#8a5a00;background:#ffe7b3;font-weight:700}
+@media(max-width:991px){
+  .sidebar-group{display:contents}
+  .sidebar-group summary{display:none}
+  .sidebar-group a{margin-left:0;border-left:1px solid #edf0f5!important;border-radius:8px}
+  .sidebar-note{display:none}
+}

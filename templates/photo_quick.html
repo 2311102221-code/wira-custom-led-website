@@ -12,7 +12,7 @@
     <input class="form-control form-control-sm pq-paste" placeholder="Klik di sini lalu Ctrl+V (gambar atau link gambar)">
     <div class="pq-actions">
       <label class="btn btn-outline-dark btn-sm mb-0">Pilih file<input type="file" accept="image/*" hidden class="pq-file"></label>
-      <button type="button" class="btn btn-outline-danger btn-sm pq-del" {{'hidden' if not it.photo}}>Hapus foto</button>
+      {% if me.role=='owner' %}<button type="button" class="btn btn-outline-danger btn-sm pq-del" {{'hidden' if not it.photo}}>Hapus foto</button>{% endif %}
       <span class="pq-status {{'ok' if it.photo}}">{{'✓ sudah ada foto asli' if it.photo else 'masih ilustrasi'}}</span>
     </div>
   </div>

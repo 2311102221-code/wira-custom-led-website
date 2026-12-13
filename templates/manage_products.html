@@ -60,8 +60,9 @@
             <div class="pa-num"><small>Jasa</small>{{rp(p.jasa)}}</div>
             <div class="pa-num"><small>Stok</small><span class="{{'text-danger' if p.stok<=0 else ('text-warning' if p.stok<=5)}}">{{p.stok}}</span></div>
             <span class="service-state {{'service-state-active' if p.status=='aktif' else 'service-state-inactive'}}">{{p.status|capitalize}}</span>
-            <span class="pa-edit">Edit ▾</span>
+            {% if me.role=='owner' %}<span class="pa-edit">Edit ▾</span>{% endif %}
           </summary>
+          {% if me.role=='owner' %}
           <form method="post" action="{{url_for('product_edit', pid=p.id, q=cari, lini=lini)}}" enctype="multipart/form-data" class="product-form-grid">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <label class="span-2">Nama produk<input name="nama" class="form-control" value="{{p.nama}}" required></label>
@@ -79,10 +80,11 @@
             {% if p.photo %}<label class="pa-check"><input type="checkbox" name="remove_photo" value="1"> Hapus foto (kembali ke ilustrasi)</label>{% endif %}
             <div class="span-3 pa-actions">
               <button class="btn btn-primary btn-sm">Simpan perubahan</button>
-              <button class="btn btn-outline-dark btn-sm" formaction="{{url_for('product_status', pid=p.id)}}" formenctype="application/x-www-form-urlencoded" formnovalidate>{{'Nonaktifkan (sembunyikan)' if p.status=='aktif' else 'Aktifkan kembali'}}</button>
+              <button class="btn btn-outline-dark btn-sm" formaction="{{url_for('product_status', pid=p.id)}}" formenctype="application/x-www-form-urlencoded" formnovalidate>{{'Nonaktifkan (sembunyikan)' if p.status=='aktif' else ('Setujui & aktifkan' if p.status=='menunggu' else 'Aktifkan kembali')}}</button>
               {% if p.harga_modal %}<small>Margin: {{rp(p.harga_jual - p.harga_modal)}} ({{ ((p.harga_jual - p.harga_modal) / p.harga_jual * 100)|round(1) if p.harga_jual else 0 }}%)</small>{% endif %}
             </div>
           </form>
+          {% endif %}
         </details>
         {% else %}
         <div class="service-catalog-empty"><strong>Tidak ada produk</strong><span>Ubah kata kunci pencarian.</span></div>
@@ -102,8 +104,9 @@
             <div class="pa-num"><small>Paket</small>{{rp(k.harga_paket)}}</div>
             <div class="pa-num"><small>Waktu</small>{{k.waktu}}</div>
             <span class="service-state {{'service-state-active' if k.status=='aktif' else 'service-state-inactive'}}">{{k.status|capitalize}}</span>
-            <span class="pa-edit">Edit ▾</span>
+            {% if me.role=='owner' %}<span class="pa-edit">Edit ▾</span>{% endif %}
           </summary>
+          {% if me.role=='owner' %}
           <form method="post" action="{{url_for('package_edit', kid=k.id)}}" enctype="multipart/form-data" class="product-form-grid">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <label class="span-2">Nama paket<input name="nama" class="form-control" value="{{k.nama}}" required></label>
@@ -115,9 +118,10 @@
             {% if k.photo %}<label class="pa-check"><input type="checkbox" name="remove_photo" value="1"> Hapus foto</label>{% endif %}
             <div class="span-3 pa-actions">
               <button class="btn btn-primary btn-sm">Simpan perubahan</button>
-              <button class="btn btn-outline-dark btn-sm" formaction="{{url_for('package_status', kid=k.id)}}" formenctype="application/x-www-form-urlencoded" formnovalidate>{{'Nonaktifkan (sembunyikan)' if k.status=='aktif' else 'Aktifkan kembali'}}</button>
+              <button class="btn btn-outline-dark btn-sm" formaction="{{url_for('package_status', kid=k.id)}}" formenctype="application/x-www-form-urlencoded" formnovalidate>{{'Nonaktifkan (sembunyikan)' if k.status=='aktif' else ('Setujui & aktifkan' if k.status=='menunggu' else 'Aktifkan kembali')}}</button>
             </div>
           </form>
+          {% endif %}
         </details>
         {% endfor %}
       </div>

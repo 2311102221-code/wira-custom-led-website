@@ -68,6 +68,7 @@
               <td data-label="Model">{{v.model}}</td>
               <td data-label="Rentang tahun">{{v.tahun_awal or '-'}}–{{v.tahun_akhir or '-'}}</td>
               <td data-label="Aksi">
+                {% if me.role=='owner' %}
                 <div class="service-row-actions">
                   <details class="admin-inline-edit">
                     <summary class="btn btn-sm btn-outline-primary">Edit</summary>
@@ -105,6 +106,7 @@
                     <button class="btn btn-sm btn-outline-danger">Hapus</button>
                   </form>
                 </div>
+                {% else %}<small class="text-muted">Hanya owner</small>{% endif %}
               </td>
             </tr>
             {% else %}

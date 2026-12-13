@@ -82,6 +82,7 @@
             <h3>{{item.judul}}</h3>
             {% if item.deskripsi %}<p>{{item.deskripsi}}</p>{% endif %}
 
+            {% if me.role=='owner' %}
             <details class="admin-inline-edit">
               <summary class="btn btn-sm btn-outline-primary">Edit info / ganti foto</summary>
               <form method="post" action="{{url_for('gallery_edit',gid=item.id)}}" enctype="multipart/form-data" class="admin-inline-form">
@@ -124,17 +125,20 @@
                 <button type="submit" class="btn btn-sm btn-primary mt-2">Simpan perubahan</button>
               </form>
             </details>
+            {% endif %}
           </div>
+          {% if me.role=='owner' %}
           <div class="gallery-admin-actions">
             <form method="post" action="{{url_for('gallery_status',gid=item.id)}}">
               <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-              <button class="btn btn-sm btn-outline-dark">{{'Sembunyikan' if item.status=='aktif' else 'Tampilkan'}}</button>
+              <button class="btn btn-sm btn-outline-dark">{{'Sembunyikan' if item.status=='aktif' else ('Setujui & tampilkan' if item.status=='menunggu' else 'Tampilkan')}}</button>
             </form>
             <form method="post" action="{{url_for('gallery_delete',gid=item.id)}}" onsubmit="return confirm('Hapus foto ini dari galeri?')">
               <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
               <button class="btn btn-sm btn-outline-danger">Hapus</button>
             </form>
           </div>
+          {% endif %}
         </article>
         {% else %}
         <div class="service-catalog-empty">

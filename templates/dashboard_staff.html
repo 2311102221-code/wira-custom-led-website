@@ -14,25 +14,42 @@
 
     <div class="dashboard-workspace">
       <aside class="dashboard-sidebar" aria-label="Menu operasional">
-        <span>MENU OPERASIONAL</span>
+        <span>TRANSAKSI HARIAN</span>
         <nav>
-          <a href="{{url_for('manage_products')}}">Produk & paket</a>
-          <a href="{{url_for('photo_quick')}}">Foto cepat produk</a>
-          <a href="{{url_for('manage_services')}}">Katalog jasa</a>
-          <a href="{{url_for('manage_gallery')}}">Galeri</a>
-          <a href="{{url_for('manage_bookings')}}">Booking</a>
-          <a href="{{url_for('moderate_reviews')}}">Moderasi ulasan</a>
-          <a href="{{url_for('faq_admin')}}">Tambah FAQ Chatbot</a>
-          <a href="{{url_for('customers')}}">Pelanggan</a>
-          <a href="{{url_for('vehicle_admin')}}">Kendaraan</a>
+          <a href="{{url_for('manage_bookings')}}">Booking{% if summary.menunggu %} <b class="sidebar-badge">{{summary.menunggu}}</b>{% endif %}</a>
           <a href="{{url_for('manual_transaction')}}">Transaksi</a>
-          {% if me.role=='owner' %}
+          <a href="{{url_for('moderate_reviews')}}">Moderasi ulasan</a>
+          <a href="{{url_for('customers')}}">Pelanggan</a>
+        </nav>
+        <span>DATA MASTER</span>
+        <nav>
+          <details class="sidebar-group" open>
+            <summary>Produk & katalog</summary>
+            <a href="{{url_for('manage_products')}}">Produk & paket</a>
+            <a href="{{url_for('photo_quick')}}">Foto produk</a>
+            <a href="{{url_for('manage_services')}}">Katalog jasa</a>
+          </details>
+          <details class="sidebar-group" open>
+            <summary>Data pendukung</summary>
+            <a href="{{url_for('vehicle_admin')}}">Kendaraan</a>
+            <a href="{{url_for('manage_gallery')}}">Galeri</a>
+            <a href="{{url_for('faq_admin')}}">FAQ chatbot</a>
+          </details>
+        </nav>
+        {% if me.role=='owner' %}
+        <span>OWNER · SUPER ADMIN</span>
+        <nav>
           <a href="{{url_for('report')}}">Laporan & analitik</a>
           <a href="{{url_for('accounts')}}">Akun admin</a>
+          <a href="{{url_for('settings_admin')}}">Pengaturan bengkel</a>
           <a href="{{url_for('model_page')}}">Model ML</a>
           <a href="{{url_for('audit_page')}}">Audit log</a>
-          {% endif %}
-          <a href="{{url_for('settings_admin')}}">Pengaturan bengkel</a>
+        </nav>
+        {% else %}
+        <p class="sidebar-note">Admin dapat menginput data. Perubahan, penghapusan, dan persetujuan dilakukan owner.</p>
+        {% endif %}
+        <span>AKUN</span>
+        <nav>
           <a href="{{url_for('profile')}}">Profil & kata sandi</a>
         </nav>
       </aside>
@@ -50,6 +67,16 @@
           <article><span class="metric-icon">04</span><small>Layanan aktif</small><strong>{{summary.layanan}}</strong><p>Siap dipilih pelanggan</p></article>
           <article><span class="metric-icon">05</span><small>Pelanggan</small><strong>{{summary.user}}</strong><p>Akun terdaftar</p></article>
         </div>
+        {% set ps = summary.persetujuan %}
+        {% if me.role=='owner' and (ps.produk or ps.layanan or ps.galeri) %}
+        <div class="approval-strip">
+          <strong>Menunggu persetujuan owner</strong>
+          <span>Data baru dari admin belum tampil di website:</span>
+          {% if ps.produk %}<a href="{{url_for('manage_products')}}">{{ps.produk}} produk</a>{% endif %}
+          {% if ps.layanan %}<a href="{{url_for('manage_services')}}">{{ps.layanan}} layanan</a>{% endif %}
+          {% if ps.galeri %}<a href="{{url_for('manage_gallery')}}">{{ps.galeri}} foto galeri</a>{% endif %}
+        </div>
+        {% endif %}
         {% if me.role=='owner' %}
         <div class="revenue-strip"><div><small>TRANSAKSI TERCATAT</small><strong>Rp{{"{:,.0f}".format(summary.pendapatan).replace(",",".")}}</strong></div><span>Akumulasi pendapatan</span></div>
         {% if forecast %}

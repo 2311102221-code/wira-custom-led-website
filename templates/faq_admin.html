@@ -46,6 +46,7 @@
             <span class="faq-category">{{f.kategori or 'Umum'}}</span>
             <h3>{{f.pertanyaan}}</h3>
             <p>{{f.jawaban}}</p>
+            {% if me.role=='owner' %}
             <details class="admin-inline-edit mt-2">
               <summary class="btn btn-sm btn-outline-primary">Edit FAQ</summary>
               <form method="post" action="{{url_for('faq_edit',fid=f.id)}}" class="admin-inline-form">
@@ -67,11 +68,14 @@
                 <button type="submit" class="btn btn-sm btn-primary mt-2">Simpan perubahan</button>
               </form>
             </details>
+            {% endif %}
           </div>
+          {% if me.role=='owner' %}
           <form method="post" action="{{url_for('faq_delete',fid=f.id)}}" onsubmit="return confirm('Hapus FAQ ini?')">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <button type="submit" class="btn btn-outline-danger faq-delete">Hapus</button>
           </form>
+          {% endif %}
         </article>
         {% else %}
         <div class="faq-empty"><strong>Belum ada FAQ</strong><span>Tambahkan pertanyaan dan jawaban melalui formulir di atas.</span></div>

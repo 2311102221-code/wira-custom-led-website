@@ -69,6 +69,7 @@
               <td data-label="Layanan">{{r.layanan}}</td>
               <td data-label="Total"><strong>Rp{{"{:,.0f}".format(r.total).replace(",",".")}}</strong></td>
               <td data-label="Aksi">
+                {% if me.role=='owner' %}
                 <details class="admin-inline-edit">
                   <summary class="btn btn-sm btn-outline-primary">Edit nominal</summary>
                   <form method="post" action="{{url_for('transaction_edit',tid=r.id)}}" class="admin-inline-form">
@@ -86,6 +87,7 @@
                     <button type="submit" class="btn btn-sm btn-primary mt-2">Simpan</button>
                   </form>
                 </details>
+                {% else %}<small class="text-muted">Hanya owner</small>{% endif %}
               </td>
             </tr>
             {% else %}
